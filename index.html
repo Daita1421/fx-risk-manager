@@ -22,6 +22,8 @@
 .stop-times[hidden],.stop-chart-tools[hidden]{display:none}
 .stop-chart-tools{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0}
 .stop-chart-tools button{flex:1;min-width:54px;min-height:44px;padding:8px}
+#stopRefresh{background:#1762b0;color:white}
+#stopRefresh:focus-visible{outline:2px solid #164c81;outline-offset:2px}
 .stop-chart-tools button[aria-pressed=true]{background:#164c81;color:white}
 .stop-chart-setup{margin:8px 0;padding:10px;background:white;border:1px solid #d1ddef;border-radius:9px}
 .stop-chart-setup summary{font-size:13px}
@@ -42,10 +44,8 @@
 <button type="button" class="secondary" data-tf="5" aria-pressed="false">5分</button>
 <button type="button" class="secondary" data-tf="30" aria-pressed="false">30分</button>
 <button type="button" class="secondary" data-tf="60" aria-pressed="true">1時間</button>
-<button type="button" id="stopRefresh" class="secondary">更新</button>
+<button type="button" id="stopRefresh" class="secondary" aria-label="チャートを更新" aria-controls="stopPlot">更新</button>
 </div>
-<p id="stopDataNote" class="note" role="status">開くとローソク足を取得します。</p>
-<p class="note">価格データ：<a href="https://biquote.io/" target="_blank" rel="noopener noreferrer">biquote</a>の参考値。BigBossの取引価格とは異なる場合があります。</p>
 <div id="stopPlot" class="stop-plot" hidden>
 <svg id="stopGraph" viewBox="0 0 400 216" preserveAspectRatio="none" aria-hidden="true">
 <path d="M0 36H400 M0 72H400 M0 108H400 M0 144H400 M0 180H400" fill="none" stroke="#dbe4ef" vector-effect="non-scaling-stroke"/>
@@ -58,6 +58,8 @@
 <button id="stopHandle" type="button" class="stop-handle" aria-label="損切り価格を調整。上下矢印で0.1 pips、Shiftと矢印で1 pip" disabled>↕ 損切り</button>
 </div>
 <div id="stopTimes" class="stop-times" aria-hidden="true" hidden></div>
+<p id="stopDataNote" class="note" role="status">開くとローソク足を取得します。</p>
+<p class="note">価格データ：<a href="https://biquote.io/" target="_blank" rel="noopener noreferrer">biquote</a>の参考値。BigBossの取引価格とは異なる場合があります。</p>
 <details class="stop-chart-setup">
 <summary>別のデータを使う（任意）</summary>
 <button type="button" class="secondary" id="stopAuto">自動取得に戻す</button>
@@ -379,26 +381,35 @@ $('export').onclick=()=>{save();const blob=new Blob([JSON.stringify(state,null,2
     catch{$('copyStopStatus').textContent='コピーできません。損切り価格欄の '+v+' を手動で入力してください。';}
   };
   function cancelRequest(){request?.abort();request=undefined;}
+  const seriesId=()=>mode+":"+pairField.value+"/"+tf;
+  let displayedSeries;
   function showBars(bars, source){
     candles=bars;
+    displayedSeries=seriesId();
     const last=bars.at(-1);
     dataNote.textContent=last
       ? pairField.value+'｜'+source+'｜最新足 '+stamp(last.t,mode==='csv')+(mode==='csv'?'（CSVの時刻）':' JST（足の開始）')+(mode==='auto'&&Date.now()-last.t>(tf+15)*60000?'｜古いデータ：休場または配信停止の可能性':'')
       : '表示できる足がありません。より長い期間の1分足か5分足CSVを読み込んでください。';
     soon();
   }
-  async function load(force=false){
+  async function load(force=false, inlineRefresh=false){
     cancelRequest();
     const pair=pairField.value, k=pair+'/'+tf;
     const csv=localSeries.get(pair);
-    if(mode==='csv'&&csv){showBars(aggregate(csv,tf),'MT4 CSVの参考データ');return;}
+    const keep=inlineRefresh&&candles.length>0&&displayedSeries===seriesId();
+    if(mode==='csv'&&csv){
+      showBars(aggregate(csv,tf),'MT4 CSVの参考データ');
+      if(inlineRefresh)dataNote.textContent+='｜最新データへの更新には新しいCSVが必要です。';
+      return;
+    }
     if(mode==='auto'){
       const interval=tf===60?'1h':tf+'m', symbol=pair.replace('/','');
       if(!/^[A-Z]{6}$/.test(symbol))return;
       const key='auto/'+k;
       const hit=cache.get(key);
       if(!force&&hit&&Date.now()-hit.at<30000){showBars(hit.bars,'biquote 参考値');return;}
-      candles=[];dataNote.textContent=pair+' のローソク足を取得中…';soon();
+      if(!keep){candles=[];soon();}
+      dataNote.textContent=pair+(inlineRefresh?' のチャートを更新中…':' のローソク足を取得中…');
       const controller=new AbortController();request=controller;
       const timeout=setTimeout(()=>controller.abort(),10000);
       try{
@@ -421,7 +432,8 @@ $('export').onclick=()=>{save();const blob=new Blob([JSON.stringify(state,null,2
       }catch{
         if(request===controller&&pair===pairField.value){
           dataNote.textContent='ローソク足を取得できませんでした。「更新」で再試行できます。損切り価格は手入力できます。';
-          soon();
+          if(keep)dataNote.textContent+=' 前回取得したチャートを表示中です。';
+          else soon();
         }
       }finally{clearTimeout(timeout);if(request===controller)request=undefined;}
       return;
@@ -434,7 +446,7 @@ $('export').onclick=()=>{save();const blob=new Blob([JSON.stringify(state,null,2
     const key=$('stopApiKey').value.trim();
     if(!key){candles=[];dataNote.textContent='Twelve DataのAPIキーが未入力です。';soon();return;}
     if(!/^[a-zA-Z0-9_-]{8,128}$/.test(key)){candles=[];dataNote.textContent='APIキーの形式を確認してください。';soon();return;}
-    candles=[];soon();
+    if(!keep){candles=[];soon();}
     const controller=new AbortController();request=controller;
     const timeout=setTimeout(()=>controller.abort(),12000);
     dataNote.textContent=pair+' のローソク足を取得中…';
@@ -493,7 +505,7 @@ $('export').onclick=()=>{save();const blob=new Blob([JSON.stringify(state,null,2
   };
   $('stopApiKey').addEventListener('input',()=>{cancelRequest();cache.clear();if(mode==='api'){mode='auto';$('stopRefresh').hidden=false;load();}});
   $('stopConnect').onclick=()=>{++csvVersion;resetDrag();mode='api';$('stopRefresh').hidden=false;load(true);};
-  $('stopRefresh').onclick=()=>{resetDrag();load(true);};
+  $('stopRefresh').onclick=()=>{void load(true,true);};
   pairField.addEventListener('change',soon);
   sideField.addEventListener('change',soon);
   $('stopScale').addEventListener('change',()=>{resetDrag();soon();});
