@@ -22,6 +22,7 @@
 .stop-times[hidden],.stop-chart-tools[hidden]{display:none}
 .stop-chart-tools{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0}
 .stop-chart-tools button{flex:1;min-width:54px;min-height:44px;padding:8px}
+@media(max-width:400px){.stop-chart-tools button{min-width:44px;padding:7px 4px;font-size:14px}}
 #stopRefresh{background:#1762b0;color:white}
 #stopRefresh:focus-visible{outline:2px solid #164c81;outline-offset:2px}
 .stop-chart-tools button[aria-pressed=true]{background:#164c81;color:white}
@@ -39,6 +40,7 @@
 
 </div>
 <div class="stop-chart-tools" role="group" aria-label="ローソク足の時間足">
+<button type="button" class="secondary" data-tf="1" aria-pressed="false">1分</button>
 <button type="button" class="secondary" data-tf="5" aria-pressed="false">5分</button>
 <button type="button" class="secondary" data-tf="30" aria-pressed="false">30分</button>
 <button type="button" class="secondary" data-tf="60" aria-pressed="true">1時間</button>
@@ -403,6 +405,11 @@ $('export').onclick=()=>{save();const blob=new Blob([JSON.stringify(state,null,2
     const csv=localSeries.get(pair);
     const keep=inlineRefresh&&candles.length>0&&displayedSeries===seriesId();
     if(mode==='csv'&&csv){
+      if(tf<csv.step){
+        candles=[];displayedSeries=undefined;
+        dataNote.textContent='5分足のCSVから1分足は作れません。1分足（M1）のCSVを読み込むか、自動取得に戻ってください。';
+        soon();return;
+      }
       showBars(aggregate(csv,tf),'MT4 CSVの参考データ');
       if(inlineRefresh)dataNote.textContent+='｜最新データへの更新には新しいCSVが必要です。';
       return;
