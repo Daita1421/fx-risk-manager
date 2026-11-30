@@ -37,9 +37,10 @@
 <button type="button" class="secondary" data-tf="5" aria-pressed="false">5分</button>
 <button type="button" class="secondary" data-tf="30" aria-pressed="false">30分</button>
 <button type="button" class="secondary" data-tf="60" aria-pressed="true">1時間</button>
-<button type="button" id="stopRefresh" class="secondary" hidden>更新</button>
+<button type="button" id="stopRefresh" class="secondary">更新</button>
 </div>
-<p id="stopDataNote" class="note" role="status">ローソク足の表示には、下の「チャートデータ」から価格データを読み込んでください。</p>
+<p id="stopDataNote" class="note" role="status">開くとローソク足を取得します。</p>
+<p class="note">価格データ：<a href="https://biquote.io/" target="_blank" rel="noopener noreferrer">biquote</a>の参考値。BigBossの取引価格とは異なる場合があります。</p>
 <div id="stopPlot" class="stop-plot" hidden>
 <svg id="stopGraph" viewBox="0 0 400 216" preserveAspectRatio="none" aria-hidden="true">
 <path d="M0 36H400 M0 72H400 M0 108H400 M0 144H400 M0 180H400" fill="none" stroke="#dbe4ef" vector-effect="non-scaling-stroke"/>
@@ -52,7 +53,8 @@
 </div>
 <div id="stopTimes" class="stop-times" aria-hidden="true" hidden></div>
 <details class="stop-chart-setup">
-<summary>チャートデータ（MT4のCSV／Twelve Data）</summary>
+<summary>別のデータを使う（任意）</summary>
+<button type="button" class="secondary" id="stopAuto">自動取得に戻す</button>
 <p class="note">CSVは、表示したい通貨ペアを選んでから読み込んでください。PC版MT4で「F2 → ヒストリーセンター → 対象ペアの1分足（M1）または5分足（M5）→ エクスポート」。CSVは端末内だけで処理します。時刻はCSVの表記のままです。</p>
 <button type="button" class="secondary" id="stopCsvButton">MT4のCSVを読み込む</button>
 <input id="stopCsv" type="file" accept=".csv,.txt,text/csv,text/plain" hidden>
@@ -143,7 +145,7 @@ $('export').onclick=()=>{save();const blob=new Blob([JSON.stringify(state,null,2
   const $ = id => document.getElementById(id);
   const planner = $('stopPlanner'), plot = $('stopPlot'), handle = $('stopHandle');
   const entryField = $('entry'), stopField = $('stop'), pairField = $('pair'), sideField = $('side');
-  let scaleState, drag, frame, nextY, request, csvVersion=0, tf=60, mode='none', candles=[];
+  let scaleState, drag, frame, nextY, request, csvVersion=0, tf=60, mode='auto', candles=[];
   const localSeries=new Map(), cache=new Map();
   let renderedPair=pairField.value, renderedSide=sideField.value;
   const tfButtons=[...planner.querySelectorAll('[data-tf]')];
@@ -246,7 +248,7 @@ $('export').onclick=()=>{save();const blob=new Blob([JSON.stringify(state,null,2
     if(renderedPair!==pairField.value){
       renderedPair=pairField.value;
       ++csvVersion;resetDrag();
-      if(mode!=='api')mode=localSeries.has(renderedPair)?'csv':'none';
+      if(mode==='csv'&&!localSeries.has(renderedPair))mode='auto';
       load();
     }
     if(renderedSide!==sideField.value){renderedSide=sideField.value;resetDrag();}
@@ -339,7 +341,7 @@ $('export').onclick=()=>{save();const blob=new Blob([JSON.stringify(state,null,2
     candles=bars;
     const last=bars.at(-1);
     dataNote.textContent=last
-      ? pairField.value+'｜'+source+'｜最新足 '+stamp(last.t,mode==='csv')+(mode==='csv'?'（CSVの時刻）':' JST（時刻は足の開始）')
+      ? pairField.value+'｜'+source+'｜最新足 '+stamp(last.t,mode==='csv')+(mode==='csv'?'（CSVの時刻）':' JST（足の開始）')+(mode==='auto'&&Date.now()-last.t>(tf+15)*60000?'｜古いデータ：休場または配信停止の可能性':'')
       : '表示できる足がありません。より長い期間の1分足か5分足CSVを読み込んでください。';
     soon();
   }
@@ -348,6 +350,40 @@ $('export').onclick=()=>{save();const blob=new Blob([JSON.stringify(state,null,2
     const pair=pairField.value, k=pair+'/'+tf;
     const csv=localSeries.get(pair);
     if(mode==='csv'&&csv){showBars(aggregate(csv,tf),'MT4 CSVの参考データ');return;}
+    if(mode==='auto'){
+      const interval=tf===60?'1h':tf+'m', symbol=pair.replace('/','');
+      if(!/^[A-Z]{6}$/.test(symbol))return;
+      const key='auto/'+k;
+      const hit=cache.get(key);
+      if(!force&&hit&&Date.now()-hit.at<30000){showBars(hit.bars,'biquote 参考値');return;}
+      candles=[];dataNote.textContent=pair+' のローソク足を取得中…';soon();
+      const controller=new AbortController();request=controller;
+      const timeout=setTimeout(()=>controller.abort(),10000);
+      try{
+        const u=new URL('https://biquote.io/api/'+symbol+'/ohlc');
+        u.search=new URLSearchParams({interval,limit:'64'});
+        const res=await fetch(u,{signal:controller.signal,credentials:'omit',referrerPolicy:'no-referrer',cache:'no-store'});
+        if(!res.ok)throw Error('response');
+        const data=await res.json();
+        if(request!==controller||pair!==pairField.value)return;
+        if(data.symbol!==symbol||data.interval!==interval||!Array.isArray(data.bars))throw Error('mismatch');
+        const ceiling=Date.now()+60000;
+        const bars=uniqueBars(data.bars.slice(0,100).map(v=>{
+          if(!/Z$/.test(v.openTime))return null;
+          const t=Date.parse(v.openTime);
+          if(t>ceiling||t%(tf*60000)!==0)return null;
+          return normalized(t,v.open,v.high,v.low,v.close);
+        }).filter(Boolean)).slice(-64);
+        if(bars.length<2)throw Error('missing');
+        cache.set(key,{bars,at:Date.now()});showBars(bars,'biquote 参考値');
+      }catch{
+        if(request===controller&&pair===pairField.value){
+          dataNote.textContent='ローソク足を取得できませんでした。「更新」で再試行できます。損切り価格は手入力できます。';
+          soon();
+        }
+      }finally{clearTimeout(timeout);if(request===controller)request=undefined;}
+      return;
+    }
     if(mode!=='api'){
       candles=[];dataNote.textContent=csv?'チャートデータを読み直してください。':'この通貨ペアのデータは未読込です。下の「チャートデータ」から読み込めます。';soon();return;
     }
@@ -409,17 +445,24 @@ $('export').onclick=()=>{save();const blob=new Blob([JSON.stringify(state,null,2
       if(symbol&&symbol!==pair.replace('/',''))throw Error('ファイル名の通貨ペアと、上で選択した通貨ペアが一致しません。');
       const data=parseCsv(await file.text());
       if(version!==csvVersion||pair!==pairField.value)return;
-      resetDrag();mode='csv';$('stopRefresh').hidden=true;
+      resetDrag();mode='csv';$('stopRefresh').hidden=false;
       localSeries.set(pair,data);load();
     }catch(err){if(version===csvVersion&&pair===pairField.value)dataNote.textContent=err.message;}
   };
-  $('stopApiKey').addEventListener('input',()=>{cancelRequest();cache.clear();if(mode==='api'){mode='none';$('stopRefresh').hidden=true;load();}});
+  $('stopApiKey').addEventListener('input',()=>{cancelRequest();cache.clear();if(mode==='api'){mode='auto';$('stopRefresh').hidden=false;load();}});
   $('stopConnect').onclick=()=>{++csvVersion;resetDrag();mode='api';$('stopRefresh').hidden=false;load(true);};
   $('stopRefresh').onclick=()=>{resetDrag();load(true);};
   pairField.addEventListener('change',soon);
   sideField.addEventListener('change',soon);
   $('stopScale').addEventListener('change',soon);
-  planner.addEventListener('toggle',soon);
+  $('stopAuto').onclick=()=>{++csvVersion;resetDrag();mode='auto';$('stopRefresh').hidden=false;load(true);};
+  planner.addEventListener('toggle',()=>{
+    if(!planner.open){cancelRequest();return;}
+    renderedPair=pairField.value;
+    if(mode==='csv'&&!localSeries.has(renderedPair))mode='auto';
+    load();soon();
+  });
+  if(planner.open)load();
   for(const id of ['entry','stop','side','pair','initial','credit','risk','fx']){
     $(id).addEventListener('input',()=>{$('copyStopStatus').textContent='';soon();});
   }
