@@ -26,6 +26,10 @@
 .stop-chart-setup{margin:8px 0;padding:10px;background:white;border:1px solid #d1ddef;border-radius:9px}
 .stop-chart-setup summary{font-size:13px}
 .stop-mark[hidden]{display:none}
+.stop-last{--line:#6942a2;border-top:1px dotted var(--line)}
+.stop-last span{left:auto;right:5px;background:#f0e7fc;color:#522887;font-size:11px}
+.stop-last span.bump{transform:translateY(-145%)}
+.stop-last span.bump-down{transform:translateY(55%)}
 .stop-mark.outside{border-top-color:transparent}.stop-mark.outside span{left:6px;font-size:11px}.stop-planner .stop-handle.outside{font-size:12px;min-width:86px}
 </style></head><body><header><div style="max-width:850px;margin:auto"><h1>FX ロット計算・リスク管理</h1><small>28通貨ペア｜円建て｜1lot = 100,000通貨｜データはこの端末に保存</small></div></header><main><section class="card"><h2>口座資金・リスク設定</h2><div class="grid"><div class="field"><label>初期口座資金・現金（円）</label><input id="initial" type="number" min="0" step="1"></div><div class="field"><label>初期クレジットボーナス（円）</label><input id="credit" type="number" min="0" step="1" placeholder="例 50000"></div><div class="field"><label>損失許容率</label><select id="risk"></select></div></div><div class="grid"><div class="metric"><small>トレード用資金合計（現金＋クレジット）</small><strong id="balanceOut">—</strong></div><div class="metric"><small>許容損失額</small><strong id="allowOut">—</strong></div></div><div class="grid"><div class="metric"><small>現在の現金残高（出金可能額とは限りません）</small><strong id="cashOut">—</strong></div><div class="metric"><small>現在のクレジット残高</small><strong id="creditOut">—</strong></div></div><details class="item" id="creditEditor"><summary style="cursor:pointer;font-weight:700;color:#16436d">クレジットを追加・減額する</summary><p class="note">現在のクレジット残高に加算・減算します。損益履歴には反映しません。初期クレジット欄は開始時の金額として残ります。</p><div class="grid"><div class="field"><label>変更日</label><input id="creditDate" type="date"></div><div class="field"><label>変更種別</label><select id="creditType"><option value="add">追加（＋）</option><option value="subtract">減額（−）</option></select></div><div class="field"><label>変更額（円・正の数）</label><input id="creditAmount" type="number" min="1" step="1" placeholder="例 10000"></div><div class="field"><label>理由・メモ（任意）</label><input id="creditMemo" placeholder="例 入金ボーナス付与"></div></div><button id="addCredit" type="button">クレジットの変更を記録</button></details><div class="metric"><small>クレジット増減履歴</small><div id="creditHistory" class="small"></div></div><p class="note">利益は現金に加算。損失は現金から優先的に差し引き、不足分のみクレジットから差し引きます。一度減ったクレジットは利益で復活しません。トレード用資金＝現在の現金＋現在のクレジット。クレジットは損益に加算せず、出金可能な現金としても扱いません。入出金は初期現金欄を調整し、クレジット増減は上の履歴に記録してください。含み損益は未反映です。</p><div class="warn">⚠ ボーナスの損失充当・消滅・証拠金への算入条件は業者や口座で異なります。入力したクレジットが全額利用できることを保証しません。実際の有効証拠金と照合してください。損失が現金とクレジットの合計を超えた場合は計算上0円で止め、超過額は履歴の整合性を確認してください。</div><div class="warn">⚠ 10〜50%の許容損失率は極めて高リスクです。連敗時に口座資金が急減する可能性があります。</div></section><section class="card"><h2>新規エントリー・最大ロット</h2><div class="grid"><div class="field"><label>通貨ペア</label><select id="pair"></select></div><div class="field"><label>売買方向</label><select id="side"><option value="buy">買い（ロング）</option><option value="sell">売り（ショート）</option></select></div><div class="field"><label>エントリー価格</label><input id="entry" type="number" step="any" placeholder="例 155.000"></div><div class="field"><label>損切り価格</label><input id="stop" type="number" step="any" placeholder="例 154.500"></div></div><div id="fxBox" class="field"><label id="fxLabel">決済通貨/JPY 換算レート</label><div class="row"><input id="fx" type="number" step="any" placeholder="円換算レート"><button id="fetch" type="button">自動取得</button></div><p id="fxStatus" class="note">参考レート。更新日を確認してください。</p></div><details id="stopPlanner" class="stop-planner">
 <summary>チャートで損切りを調整</summary>
@@ -48,6 +52,7 @@
 <g id="stopCandles"></g>
 </svg>
 <div id="stopAxis" class="stop-axis" aria-hidden="true"></div>
+<div id="lastMark" class="stop-mark stop-last" hidden><span></span></div>
 <div id="entryMark" class="stop-mark stop-entry"><span></span></div>
 <div id="lossMark" class="stop-mark stop-loss"><span></span></div>
 <button id="stopHandle" type="button" class="stop-handle" aria-label="損切り価格を調整。上下矢印で0.1 pips、Shiftと矢印で1 pip" disabled>↕ 損切り</button>
@@ -279,6 +284,17 @@ $('export').onclick=()=>{save();const blob=new Blob([JSON.stringify(state,null,2
     const s=drag?.scale??(hasLine?scaleFor(m,displayed,bars):scaleFor({...m,entry:candles.at(-1).c},candles.at(-1).c,bars));
     scaleState=hasLine?s:undefined;
     const entryY=coord(m.entry,s), stopY=coord(displayed,s);
+    const lastMark=$('lastMark'), last=bars.at(-1), label=lastMark.firstElementChild;
+    const y=last?coord(last.c,s):NaN;
+    lastMark.hidden=!Number.isFinite(y)||y<0||y>216;
+    if(!lastMark.hidden){
+      lastMark.style.top=y/216*100+'%';
+      label.textContent=(mode==='csv'?'CSV最終値 ':'最新参考値 ')+last.c.toFixed(m.digits);
+      const handleY=Math.min(194,Math.max(22,stopY));
+      const close=hasLine&&Math.abs(handleY-y)<23;
+      label.classList.toggle('bump',close&&y>=23);
+      label.classList.toggle('bump-down',close&&y<23);
+    }
     if(hasLine){
     const entryOutside=entryY<0||entryY>216, stopOutside=stopY<0||stopY>216;
     const edge=y=>y<0?13:203;
