@@ -4,7 +4,7 @@
 .stop-tools{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:8px 0}
 .stop-tools select,.stop-tools button{width:auto;min-height:42px;margin:0}
 .stop-tools label{font-size:.84rem;margin:0}
-.stop-plot{position:relative;height:216px;background:#fff;border:1px solid #d1ddef;border-radius:9px;margin:12px 0 8px;overflow:hidden;isolation:isolate}
+.stop-plot{position:relative;height:288px;background:#fff;border:1px solid #d1ddef;border-radius:9px;margin:12px 0 8px;overflow:hidden;isolation:isolate}
 .stop-plot[hidden]{display:none!important}
 .stop-plot svg{position:absolute;width:100%;height:100%;inset:0}
 .stop-axis span{position:absolute;left:6px;color:#506a81;font-size:11px;font-variant-numeric:tabular-nums;transform:translateY(-50%);background:#fff9;padding:1px 2px;pointer-events:none}
@@ -17,24 +17,49 @@
 .stop-readout{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 8px;margin:8px 0;color:#455b73;font-size:13px}
 .stop-readout b{color:#172e4b;font-variant-numeric:tabular-nums}
 @media(max-width:400px){.stop-planner{padding:10px}.stop-tools button{padding-inline:8px}.stop-mark span{left:47px;font-size:11px}}
+ 
+.stop-times{display:flex;justify-content:space-between;gap:8px;color:#526980;font-size:11px;font-variant-numeric:tabular-nums}
+.stop-times[hidden],.stop-chart-tools[hidden]{display:none}
+.stop-chart-tools{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0}
+.stop-chart-tools button{flex:1;min-width:54px;min-height:44px;padding:8px}
+.stop-chart-tools button[aria-pressed=true]{background:#164c81;color:white}
+.stop-chart-setup{margin:8px 0;padding:10px;background:white;border:1px solid #d1ddef;border-radius:9px}
+.stop-chart-setup summary{font-size:13px}
+.stop-mark[hidden]{display:none}
 </style></head><body><header><div style="max-width:850px;margin:auto"><h1>FX ロット計算・リスク管理</h1><small>28通貨ペア｜円建て｜1lot = 100,000通貨｜データはこの端末に保存</small></div></header><main><section class="card"><h2>口座資金・リスク設定</h2><div class="grid"><div class="field"><label>初期口座資金・現金（円）</label><input id="initial" type="number" min="0" step="1"></div><div class="field"><label>初期クレジットボーナス（円）</label><input id="credit" type="number" min="0" step="1" placeholder="例 50000"></div><div class="field"><label>損失許容率</label><select id="risk"></select></div></div><div class="grid"><div class="metric"><small>トレード用資金合計（現金＋クレジット）</small><strong id="balanceOut">—</strong></div><div class="metric"><small>許容損失額</small><strong id="allowOut">—</strong></div></div><div class="grid"><div class="metric"><small>現在の現金残高（出金可能額とは限りません）</small><strong id="cashOut">—</strong></div><div class="metric"><small>現在のクレジット残高</small><strong id="creditOut">—</strong></div></div><details class="item" id="creditEditor"><summary style="cursor:pointer;font-weight:700;color:#16436d">クレジットを追加・減額する</summary><p class="note">現在のクレジット残高に加算・減算します。損益履歴には反映しません。初期クレジット欄は開始時の金額として残ります。</p><div class="grid"><div class="field"><label>変更日</label><input id="creditDate" type="date"></div><div class="field"><label>変更種別</label><select id="creditType"><option value="add">追加（＋）</option><option value="subtract">減額（−）</option></select></div><div class="field"><label>変更額（円・正の数）</label><input id="creditAmount" type="number" min="1" step="1" placeholder="例 10000"></div><div class="field"><label>理由・メモ（任意）</label><input id="creditMemo" placeholder="例 入金ボーナス付与"></div></div><button id="addCredit" type="button">クレジットの変更を記録</button></details><div class="metric"><small>クレジット増減履歴</small><div id="creditHistory" class="small"></div></div><p class="note">利益は現金に加算。損失は現金から優先的に差し引き、不足分のみクレジットから差し引きます。一度減ったクレジットは利益で復活しません。トレード用資金＝現在の現金＋現在のクレジット。クレジットは損益に加算せず、出金可能な現金としても扱いません。入出金は初期現金欄を調整し、クレジット増減は上の履歴に記録してください。含み損益は未反映です。</p><div class="warn">⚠ ボーナスの損失充当・消滅・証拠金への算入条件は業者や口座で異なります。入力したクレジットが全額利用できることを保証しません。実際の有効証拠金と照合してください。損失が現金とクレジットの合計を超えた場合は計算上0円で止め、超過額は履歴の整合性を確認してください。</div><div class="warn">⚠ 10〜50%の許容損失率は極めて高リスクです。連敗時に口座資金が急減する可能性があります。</div></section><section class="card"><h2>新規エントリー・最大ロット</h2><div class="grid"><div class="field"><label>通貨ペア</label><select id="pair"></select></div><div class="field"><label>売買方向</label><select id="side"><option value="buy">買い（ロング）</option><option value="sell">売り（ショート）</option></select></div><div class="field"><label>エントリー価格</label><input id="entry" type="number" step="any" placeholder="例 155.000"></div><div class="field"><label>損切り価格</label><input id="stop" type="number" step="any" placeholder="例 154.500"></div></div><div id="fxBox" class="field"><label id="fxLabel">決済通貨/JPY 換算レート</label><div class="row"><input id="fx" type="number" step="any" placeholder="円換算レート"><button id="fetch" type="button">自動取得</button></div><p id="fxStatus" class="note">参考レート。更新日を確認してください。</p></div><details id="stopPlanner" class="stop-planner">
 <summary>チャートで損切りを調整</summary>
 <p class="note">建値を入力して、赤いハンドルを上下に動かすと、下のロット計算にも即反映します。ロットは損失額からの逆算で、必要証拠金・スプレッドは含みません。MT4への発注・変更は行いません。</p>
 <div class="stop-tools">
 <label for="stopScale">表示幅</label><select id="stopScale"><option value="20">20 pips</option><option value="50" selected>50 pips</option><option value="100">100 pips</option><option value="200">200 pips</option><option value="500">500 pips</option></select>
-<button id="stopReference" class="secondary" type="button">日次参考チャートを表示</button>
+
 </div>
-<p id="stopDataNote" class="note">価格目盛りのみ。日次参考チャートは任意で表示できます。</p>
+<div class="stop-chart-tools" role="group" aria-label="ローソク足の時間足">
+<button type="button" class="secondary" data-tf="5" aria-pressed="false">5分</button>
+<button type="button" class="secondary" data-tf="30" aria-pressed="false">30分</button>
+<button type="button" class="secondary" data-tf="60" aria-pressed="true">1時間</button>
+<button type="button" id="stopRefresh" class="secondary" hidden>更新</button>
+</div>
+<p id="stopDataNote" class="note" role="status">ローソク足の表示には、下の「チャートデータ」から価格データを読み込んでください。</p>
 <div id="stopPlot" class="stop-plot" hidden>
 <svg id="stopGraph" viewBox="0 0 400 216" preserveAspectRatio="none" aria-hidden="true">
 <path d="M0 36H400 M0 72H400 M0 108H400 M0 144H400 M0 180H400" fill="none" stroke="#dbe4ef" vector-effect="non-scaling-stroke"/>
-<path id="stopTrace" fill="none" stroke="#364f91" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<g id="stopCandles"></g>
 </svg>
 <div id="stopAxis" class="stop-axis" aria-hidden="true"></div>
 <div id="entryMark" class="stop-mark stop-entry"><span></span></div>
 <div id="lossMark" class="stop-mark stop-loss"><span></span></div>
 <button id="stopHandle" type="button" class="stop-handle" aria-label="損切り価格を調整。上下矢印で0.1 pips、Shiftと矢印で1 pip" disabled>↕ 損切り</button>
 </div>
+<div id="stopTimes" class="stop-times" aria-hidden="true" hidden></div>
+<details class="stop-chart-setup">
+<summary>チャートデータ（MT4のCSV／Twelve Data）</summary>
+<p class="note">CSVは、表示したい通貨ペアを選んでから読み込んでください。PC版MT4で「F2 → ヒストリーセンター → 対象ペアの1分足（M1）または5分足（M5）→ エクスポート」。CSVは端末内だけで処理します。時刻はCSVの表記のままです。</p>
+<button type="button" class="secondary" id="stopCsvButton">MT4のCSVを読み込む</button>
+<input id="stopCsv" type="file" accept=".csv,.txt,text/csv,text/plain" hidden>
+<p class="note"><a href="https://twelvedata.com/exchanges/physical_currency?group=reference" target="_blank" rel="noopener noreferrer">Twelve Data</a>のデータを使う場合は、個人利用が許可された自分のAPIキーをこの欄に入力してください。キーはページを閉じると消えます（履歴・バックアップには保存しません）。参考価格でありBigBossの約定価格ではありません。</p>
+<label for="stopApiKey">Twelve DataのAPIキー（任意）</label>
+<div class="row"><input id="stopApiKey" type="password" autocomplete="off" autocapitalize="none" spellcheck="false"><button type="button" id="stopConnect">取得</button></div>
+</details>
 <p id="stopPlannerHint" class="note">先にエントリー価格を入力してください。</p>
 <div class="stop-readout" aria-label="ドラッグ中の計算結果">
 <span>損切り <b id="dragStop">—</b></span><span>幅 <b id="dragPips">—</b></span><span>最大ロット <b id="dragLot">—</b></span><span>想定損失 <b id="dragLoss">—</b></span>
@@ -118,7 +143,72 @@ $('export').onclick=()=>{save();const blob=new Blob([JSON.stringify(state,null,2
   const $ = id => document.getElementById(id);
   const planner = $('stopPlanner'), plot = $('stopPlot'), handle = $('stopHandle');
   const entryField = $('entry'), stopField = $('stop'), pairField = $('pair'), sideField = $('side');
-  let scaleState, drag, frame, nextY, referenceOn = false, request, refBars = [];
+  let scaleState, drag, frame, nextY, request, csvVersion=0, tf=60, mode='none', candles=[];
+  const localSeries=new Map(), cache=new Map();
+  let renderedPair=pairField.value, renderedSide=sideField.value;
+  const tfButtons=[...planner.querySelectorAll('[data-tf]')];
+  const dataNote=$('stopDataNote');
+  const nowFmt=new Intl.DateTimeFormat('ja-JP',{timeZone:'Asia/Tokyo',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
+  const csvFmt=new Intl.DateTimeFormat('ja-JP',{timeZone:'UTC',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
+  const stamp=(t,local)=> (local?csvFmt:nowFmt).format(new Date(t));
+  function normalized(t,o,h,l,c){
+    const prices=[o,h,l,c].map(x=>String(x??'').trim() ? Number(x) : NaN);
+    [o,h,l,c]=prices;
+    return Number.isFinite(t)&&prices.every(x=>Number.isFinite(x)&&x>0)&&h>=Math.max(o,l,c)&&l<=Math.min(o,c)?{t,o,h,l,c}:null;
+  }
+  function uniqueBars(bars){return [...new Map(bars.map(b=>[b.t,b])).values()].sort((a,b)=>a.t-b.t);}
+  function timestamp(date,time){
+    const m=/^(\d{4})[-./](\d{2})[-./](\d{2})(?:[ T](\d{2}):(\d{2})(?::(\d{2}))?)?$/.exec(time ? date+' '+time : date);
+    if(!m||m[4]===undefined)return NaN;
+    const [y,mon,d,h,min,sec]=m.slice(1).map(x=>Number(x??0));
+    const t=Date.UTC(y,mon-1,d,h,min,sec), dt=new Date(t);
+    return dt.getUTCFullYear()===y&&dt.getUTCMonth()===mon-1&&dt.getUTCDate()===d&&h<24&&min<60&&sec===0?t:NaN;
+  }
+  function parseCsv(raw){
+    const bars=[];
+    for (const line of raw.split(/\r?\n/)){
+      const a=line.split(/[,;\t]/).map(x=>x.trim().replace(/^"|"$/g,''));
+      const split=/^\d{2}:\d{2}/.test(a[1]??'');
+      const t=timestamp(a[0],split?a[1]:undefined), start=split?2:1;
+      const b=normalized(t,...a.slice(start,start+4)); if(b)bars.push(b);
+    }
+    const series=uniqueBars(bars);
+    if(series.length<2)throw Error('CSV内に、日時と始値・高値・安値・終値を持つローソク足が見つかりません。');
+    const gaps=new Map();
+    for(let i=1;i<series.length;i++){const gap=(series[i].t-series[i-1].t)/60000;if(gap>0&&gap<=60)gaps.set(gap,(gaps.get(gap)??0)+1);}
+    const step=[...gaps].sort((a,b)=>b[1]-a[1]||a[0]-b[0])[0]?.[0];
+    if((step!==1&&step!==5)||series.some(b=>b.t%(step*60000)!==0))throw Error('MT4の1分足（M1）か5分足（M5）のCSVを選んでください。');
+    return {series,step};
+  }
+  function aggregate({series,step},minutes){
+    const duration=minutes*60000, groups=new Map();
+    for(const b of series){
+      const t=Math.floor(b.t/duration)*duration, g=groups.get(t);
+      if(g){g.h=Math.max(g.h,b.h);g.l=Math.min(g.l,b.l);g.c=b.c;g.count++;}
+      else groups.set(t,{...b,t,count:1});
+    }
+    return [...groups.values()].filter(b=>b.count===minutes/step).slice(-64);
+  }
+  const candleGroup=$('stopCandles');
+  function draw(s){
+    candleGroup.replaceChildren();
+    const times=$('stopTimes');times.hidden=!candles.length;
+    if(!candles.length){times.replaceChildren();return;}
+    const dx=320/candles.length, make=(tag,attrs)=>{
+      const e=document.createElementNS('http://www.w3.org/2000/svg',tag);
+      for(const [k,v] of Object.entries(attrs))e.setAttribute(k,v);
+      return e;
+    };
+    const els=[];
+    candles.forEach((b,i)=>{
+      const x=57+(i+.5)*dx, y1=coord(b.o,s), y2=coord(b.c,s);
+      const color=b.c>=b.o?'#087a66':'#ad3950', w=Math.min(12,dx*.66);
+      els.push(make('line',{x1:x,x2:x,y1:coord(b.h,s),y2:coord(b.l,s),stroke:color,'vector-effect':'non-scaling-stroke'}));
+      els.push(make('rect',{x:x-w/2,y:Math.min(y1,y2),width:w,height:Math.max(1.2,Math.abs(y1-y2)),fill:color}));
+    });
+    candleGroup.replaceChildren(...els);
+    times.replaceChildren(...[candles[0].t,candles.at(-1).t].map(t=>{const el=document.createElement('span');el.textContent=stamp(t,mode==='csv')+(mode==='csv'?'':' JST');return el;}));
+  }
   let chartScheduled = false;
   const number = field => field.value !== '' && Number.isFinite(Number(field.value)) ? Number(field.value) : NaN;
   const ie = () => {
@@ -143,33 +233,43 @@ $('export').onclick=()=>{save();const blob=new Blob([JSON.stringify(state,null,2
     let low = Math.min(m.entry-width*.35,displayed-width*.13);
     let high = Math.max(m.entry+width*.35,displayed+width*.13);
     if (high-low<width){const pad=(width-high+low)/2;low-=pad;high+=pad;}
-    if(referenceOn && refBars.length){
-      for(const b of refBars){low=Math.min(low,b.price); high=Math.max(high,b.price);}
+    if(candles.length){
+      for(const b of candles){low=Math.min(low,b.l); high=Math.max(high,b.h);}
       const pad=(high-low)*.065;
       low-=pad;high+=pad;
     }
     low=Math.max(0,low);
-    return {low,high,pair:pairField.value,side:sideField.value,entry:m.entry,displayed,width,referenceOn};
+    return {low,high,pair:pairField.value,side:sideField.value,entry:m.entry,displayed,width};
   }
   function render() {
     if(!planner.open) return;
+    if(renderedPair!==pairField.value){
+      renderedPair=pairField.value;
+      ++csvVersion;resetDrag();
+      if(mode!=='api')mode=localSeries.has(renderedPair)?'csv':'none';
+      load();
+    }
+    if(renderedSide!==sideField.value){renderedSide=sideField.value;resetDrag();}
     const m=ie(), ready=positive(m.entry)&&Math.abs(m.entry/m.step)<Number.MAX_SAFE_INTEGER;
     const actual=ready&&validStop(m), defaultStop=ready?inSide(m,m.entry+(m.buy?-1:1)*Number($('stopScale').value)*m.pip*.2):null;
     const displayed=actual?m.stop:Number(defaultStop);
-    plot.hidden=!ready||!positive(displayed);
-    handle.disabled=plot.hidden;
+    const hasLine=ready&&positive(displayed);
+    plot.hidden=!hasLine&&!candles.length;
+    handle.hidden=handle.disabled=!hasLine;
+    $('entryMark').hidden=$('lossMark').hidden=!hasLine;
     $('copyStop').disabled=!actual;
     $('dragStop').textContent=actual?stopField.value:'—';
     $('dragPips').textContent=actual?(Math.abs(m.entry-m.stop)/m.pip).toFixed(1)+' pips':'—';
     $('dragLot').textContent=$('lotOut').textContent;
     $('dragLoss').textContent=$('lossOut').textContent;
-    $('stopPlannerHint').textContent=plot.hidden?'先に有効なエントリー価格を入力してください。':actual?
+    $('stopPlannerHint').textContent=!hasLine?'損切りラインを動かすにはエントリー価格を入力してください。':actual?
       '数字で入力してもラインに反映します。表示幅は目盛りの目安です。':
       '点線は操作用の仮の位置です。ドラッグまたは上下キーを使うまで損切り価格は変更しません。';
-    if(plot.hidden) return;
-    const s=drag?.scale??scaleFor(m,displayed);
-    scaleState=s;
+    if(plot.hidden){scaleState=undefined;draw();return;}
+    const s=drag?.scale??(hasLine?scaleFor(m,displayed):scaleFor({...m,entry:candles.at(-1).c},candles.at(-1).c));
+    scaleState=hasLine?s:undefined;
     const entryY=coord(m.entry,s), stopY=coord(displayed,s);
+    if(hasLine){
     $('entryMark').style.top=entryY/216*100+'%';
     $('entryMark').firstElementChild.textContent='建値 '+entryField.value;
     $('lossMark').style.top=stopY/216*100+'%';
@@ -179,9 +279,9 @@ $('export').onclick=()=>{save();const blob=new Blob([JSON.stringify(state,null,2
     $('entryMark').firstElementChild.style.top=near?(stopY>entryY?'-9px':'9px'):'0';
     $('lossMark').firstElementChild.style.top=near?(stopY>entryY?'9px':'-9px'):'0';
     handle.style.top=Math.min(194,Math.max(22,stopY))/216*100+'%';
+    }
     $('stopAxis').replaceChildren(...[0.17,0.5,0.83].map(f=>{const el=document.createElement('span');el.style.top=f*100+'%';el.textContent=(s.high-f*(s.high-s.low)).toFixed(m.digits);return el;}));
-    $('stopTrace').setAttribute('d',referenceOn&&refBars.length>1?
-      refBars.map((b,i)=>(i?'L':'M')+(i/(refBars.length-1)*378+8).toFixed(1)+' '+coord(b.price,s).toFixed(1)).join(' '):'');
+    draw(s);
   }
   function soon(){if(chartScheduled)return;chartScheduled=true;requestAnimationFrame(()=>{chartScheduled=false;render();});}
   function setStop(m,p){
@@ -234,46 +334,90 @@ $('export').onclick=()=>{save();const blob=new Blob([JSON.stringify(state,null,2
     try{await navigator.clipboard.writeText(v);$('copyStopStatus').textContent='損切り価格をコピーしました。';}
     catch{$('copyStopStatus').textContent='コピーできません。損切り価格欄の '+v+' を手動で入力してください。';}
   };
-  function clearReference(){
-    request?.abort();request=undefined;refBars=[];
-    $('stopDataNote').textContent='価格目盛りのみ。日次参考チャートは任意で表示できます。';
+  function cancelRequest(){request?.abort();request=undefined;}
+  function showBars(bars, source){
+    candles=bars;
+    const last=bars.at(-1);
+    dataNote.textContent=last
+      ? pairField.value+'｜'+source+'｜最新足 '+stamp(last.t,mode==='csv')+(mode==='csv'?'（CSVの時刻）':' JST（時刻は足の開始）')
+      : '表示できる足がありません。より長い期間の1分足か5分足CSVを読み込んでください。';
+    soon();
   }
-  async function loadReference(){
-    clearReference();
-    if(!referenceOn)return;
-    const [base,quote]=pairField.value.split('/');
-    if(!base||!quote)return;
-    const c=new AbortController();request=c;
-    const now=new Date(), start=new Date(now.getTime()-30*86400000);
-    const date=d=>d.toISOString().slice(0,10);
-    const u=new URL('https://api.frankfurter.dev/v1/'+date(start)+'..'+date(now));
-    u.searchParams.set('base',base);u.searchParams.set('symbols',quote);
-    $('stopDataNote').textContent='Frankfurterの日次参考レートを取得中…';
-    const timeout=setTimeout(()=>c.abort(),10000);
-    try {
-      const res=await fetch(u,{signal:c.signal});
-      if(!res.ok)throw new Error();
-      const data=await res.json();
-      if(request!==c)return;
-      const points=Object.entries(data.rates??{})
-        .filter(([d,v])=>/^\d{4}-\d{2}-\d{2}$/.test(d)&&positive(v?.[quote]))
-        .map(([d,v])=>({date:d,price:v[quote]})).sort((a,b)=>a.date.localeCompare(b.date));
-      if(points.length<2)throw new Error();
-      refBars=points.slice(-20);
-      $('stopDataNote').textContent='Frankfurterの日次参考レート（'+refBars[0].date+'〜'+refBars.at(-1).date+'）。リアルタイム価格・ローソク足・MT4の約定価格ではありません。';
-    } catch {
-      if(request===c)$('stopDataNote').textContent='日次参考レートを取得できません。目盛りとドラッグ計算は引き続き使えます。';
-    } finally {
-      clearTimeout(timeout);
-      if(request===c){request=undefined;soon();}
+  async function load(force=false){
+    cancelRequest();
+    const pair=pairField.value, k=pair+'/'+tf;
+    const csv=localSeries.get(pair);
+    if(mode==='csv'&&csv){showBars(aggregate(csv,tf),'MT4 CSVの参考データ');return;}
+    if(mode!=='api'){
+      candles=[];dataNote.textContent=csv?'チャートデータを読み直してください。':'この通貨ペアのデータは未読込です。下の「チャートデータ」から読み込めます。';soon();return;
     }
+    const hit=cache.get(k);
+    if(!force&&hit&&Date.now()-hit.at<60000){showBars(hit.bars,'Twelve Data 参考値');return;}
+    const key=$('stopApiKey').value.trim();
+    if(!key){candles=[];dataNote.textContent='Twelve DataのAPIキーが未入力です。';soon();return;}
+    if(!/^[a-zA-Z0-9_-]{8,128}$/.test(key)){candles=[];dataNote.textContent='APIキーの形式を確認してください。';soon();return;}
+    candles=[];soon();
+    const controller=new AbortController();request=controller;
+    const timeout=setTimeout(()=>controller.abort(),12000);
+    dataNote.textContent=pair+' のローソク足を取得中…';
+    const u=new URL('https://api.twelvedata.com/time_series');
+    u.search=new URLSearchParams({symbol:pair,interval:tf===60?'1h':tf+'min',outputsize:'64',timezone:'UTC'});
+    try {
+      const res=await fetch(u,{signal:controller.signal,headers:{Authorization:'apikey '+key},credentials:'omit',referrerPolicy:'no-referrer',cache:'no-store'});
+      const data=await res.json();
+      if(request!==controller)return;
+      if(!res.ok||!Array.isArray(data.values)||data.meta?.symbol!==pair){
+        const code=Number(data.code)||res.status;
+        throw Error(code===429?'取得回数の上限です。しばらく待ってから更新してください。':
+          code===401||code===403?'APIキーまたはデータ利用権限を確認してください。':'この足の価格データを取得できませんでした。');
+      }
+      const bars=uniqueBars(data.values.map(v=>normalized(timestamp(v.datetime),v.open,v.high,v.low,v.close)).filter(Boolean));
+      if(!bars.length)throw Error('有効な価格データがありません。');
+      cache.set(k,{bars,at:Date.now()});showBars(bars,'Twelve Data 参考値');
+    } catch(err){
+      if(request===controller){
+        const msg=err.name==='AbortError'||err instanceof TypeError||err instanceof SyntaxError?
+          '価格データに接続できませんでした。通信状態を確認するか、CSVを読み込んでください。':err.message;
+        dataNote.textContent=msg+' 損切りの目盛りと計算は引き続き使えます。';
+      }
+    } finally{clearTimeout(timeout);if(request===controller)request=undefined;}
   }
-  $('stopReference').onclick=()=>{
-    referenceOn=!referenceOn;
-    $('stopReference').textContent=referenceOn?'日次参考チャートを隠す':'日次参考チャートを表示';
-    loadReference();soon();
+  function resetDrag(){
+    if(!drag)return;
+    const prev=drag;drag=undefined;
+    if(frame){cancelAnimationFrame(frame);frame=0;}
+    if(prev.moved&&prev.model.buy===(sideField.value==='buy')&&prev.scale.pair===pairField.value){
+      stopField.value=prev.original;stopField.dispatchEvent(new Event('input',{bubbles:true}));
+    }
+    if(handle.hasPointerCapture(prev.id))handle.releasePointerCapture(prev.id);
+  }
+  tfButtons.forEach(b=>b.onclick=()=>{
+    const next=Number(b.dataset.tf);
+    if(next===tf)return;
+    resetDrag();tf=next;
+    tfButtons.forEach(v=>v.setAttribute('aria-pressed',String(v===b)));load();
+  });
+  $('stopCsvButton').onclick=()=>$('stopCsv').click();
+  $('stopCsv').onchange=async e=>{
+    const file=e.target.files[0];e.target.value='';
+    if(!file)return;
+    const pair=pairField.value, version=++csvVersion;
+    try{
+      if(file.size>20_000_000)throw Error('CSVは20 MB以下にしてください。');
+      const name=file.name.toUpperCase(), codes='EUR|GBP|AUD|NZD|USD|CAD|CHF|JPY';
+      const symbol=name.match(new RegExp('(?:'+codes+')(?:'+codes+')'))?.[0];
+      if(symbol&&symbol!==pair.replace('/',''))throw Error('ファイル名の通貨ペアと、上で選択した通貨ペアが一致しません。');
+      const data=parseCsv(await file.text());
+      if(version!==csvVersion||pair!==pairField.value)return;
+      resetDrag();mode='csv';$('stopRefresh').hidden=true;
+      localSeries.set(pair,data);load();
+    }catch(err){if(version===csvVersion&&pair===pairField.value)dataNote.textContent=err.message;}
   };
-  pairField.addEventListener('input',()=>{if(referenceOn)loadReference();});
+  $('stopApiKey').addEventListener('input',()=>{cancelRequest();cache.clear();if(mode==='api'){mode='none';$('stopRefresh').hidden=true;load();}});
+  $('stopConnect').onclick=()=>{++csvVersion;resetDrag();mode='api';$('stopRefresh').hidden=false;load(true);};
+  $('stopRefresh').onclick=()=>{resetDrag();load(true);};
+  pairField.addEventListener('change',soon);
+  sideField.addEventListener('change',soon);
   $('stopScale').addEventListener('change',soon);
   planner.addEventListener('toggle',soon);
   for(const id of ['entry','stop','side','pair','initial','credit','risk','fx']){
