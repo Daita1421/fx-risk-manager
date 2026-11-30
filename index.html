@@ -26,11 +26,12 @@
 .stop-chart-setup{margin:8px 0;padding:10px;background:white;border:1px solid #d1ddef;border-radius:9px}
 .stop-chart-setup summary{font-size:13px}
 .stop-mark[hidden]{display:none}
+.stop-mark.outside{border-top-color:transparent}.stop-mark.outside span{left:6px;font-size:11px}.stop-planner .stop-handle.outside{font-size:12px;min-width:86px}
 </style></head><body><header><div style="max-width:850px;margin:auto"><h1>FX ロット計算・リスク管理</h1><small>28通貨ペア｜円建て｜1lot = 100,000通貨｜データはこの端末に保存</small></div></header><main><section class="card"><h2>口座資金・リスク設定</h2><div class="grid"><div class="field"><label>初期口座資金・現金（円）</label><input id="initial" type="number" min="0" step="1"></div><div class="field"><label>初期クレジットボーナス（円）</label><input id="credit" type="number" min="0" step="1" placeholder="例 50000"></div><div class="field"><label>損失許容率</label><select id="risk"></select></div></div><div class="grid"><div class="metric"><small>トレード用資金合計（現金＋クレジット）</small><strong id="balanceOut">—</strong></div><div class="metric"><small>許容損失額</small><strong id="allowOut">—</strong></div></div><div class="grid"><div class="metric"><small>現在の現金残高（出金可能額とは限りません）</small><strong id="cashOut">—</strong></div><div class="metric"><small>現在のクレジット残高</small><strong id="creditOut">—</strong></div></div><details class="item" id="creditEditor"><summary style="cursor:pointer;font-weight:700;color:#16436d">クレジットを追加・減額する</summary><p class="note">現在のクレジット残高に加算・減算します。損益履歴には反映しません。初期クレジット欄は開始時の金額として残ります。</p><div class="grid"><div class="field"><label>変更日</label><input id="creditDate" type="date"></div><div class="field"><label>変更種別</label><select id="creditType"><option value="add">追加（＋）</option><option value="subtract">減額（−）</option></select></div><div class="field"><label>変更額（円・正の数）</label><input id="creditAmount" type="number" min="1" step="1" placeholder="例 10000"></div><div class="field"><label>理由・メモ（任意）</label><input id="creditMemo" placeholder="例 入金ボーナス付与"></div></div><button id="addCredit" type="button">クレジットの変更を記録</button></details><div class="metric"><small>クレジット増減履歴</small><div id="creditHistory" class="small"></div></div><p class="note">利益は現金に加算。損失は現金から優先的に差し引き、不足分のみクレジットから差し引きます。一度減ったクレジットは利益で復活しません。トレード用資金＝現在の現金＋現在のクレジット。クレジットは損益に加算せず、出金可能な現金としても扱いません。入出金は初期現金欄を調整し、クレジット増減は上の履歴に記録してください。含み損益は未反映です。</p><div class="warn">⚠ ボーナスの損失充当・消滅・証拠金への算入条件は業者や口座で異なります。入力したクレジットが全額利用できることを保証しません。実際の有効証拠金と照合してください。損失が現金とクレジットの合計を超えた場合は計算上0円で止め、超過額は履歴の整合性を確認してください。</div><div class="warn">⚠ 10〜50%の許容損失率は極めて高リスクです。連敗時に口座資金が急減する可能性があります。</div></section><section class="card"><h2>新規エントリー・最大ロット</h2><div class="grid"><div class="field"><label>通貨ペア</label><select id="pair"></select></div><div class="field"><label>売買方向</label><select id="side"><option value="buy">買い（ロング）</option><option value="sell">売り（ショート）</option></select></div><div class="field"><label>エントリー価格</label><input id="entry" type="number" step="any" placeholder="例 155.000"></div><div class="field"><label>損切り価格</label><input id="stop" type="number" step="any" placeholder="例 154.500"></div></div><div id="fxBox" class="field"><label id="fxLabel">決済通貨/JPY 換算レート</label><div class="row"><input id="fx" type="number" step="any" placeholder="円換算レート"><button id="fetch" type="button">自動取得</button></div><p id="fxStatus" class="note">参考レート。更新日を確認してください。</p></div><details id="stopPlanner" class="stop-planner">
 <summary>チャートで損切りを調整</summary>
 <p class="note">建値を入力して、赤いハンドルを上下に動かすと、下のロット計算にも即反映します。ロットは損失額からの逆算で、必要証拠金・スプレッドは含みません。MT4への発注・変更は行いません。</p>
 <div class="stop-tools">
-<label for="stopScale">表示幅</label><select id="stopScale"><option value="20">20 pips</option><option value="50" selected>50 pips</option><option value="100">100 pips</option><option value="200">200 pips</option><option value="500">500 pips</option></select>
+<label for="stopScale">チャート表示</label><select id="stopScale"><option value="auto" selected>値動きに合わせる</option><option value="50">建値・損切りも表示</option></select>
 
 </div>
 <div class="stop-chart-tools" role="group" aria-label="ローソク足の時間足">
@@ -192,24 +193,25 @@ $('export').onclick=()=>{save();const blob=new Blob([JSON.stringify(state,null,2
     return [...groups.values()].filter(b=>b.count===minutes/step).slice(-64);
   }
   const candleGroup=$('stopCandles');
-  function draw(s){
+  function visibleBars(){return plot.clientWidth<430?candles.slice(-40):candles;}
+  function draw(s,bars=[]){
     candleGroup.replaceChildren();
-    const times=$('stopTimes');times.hidden=!candles.length;
-    if(!candles.length){times.replaceChildren();return;}
-    const dx=320/candles.length, make=(tag,attrs)=>{
+    const times=$('stopTimes');times.hidden=!bars.length;
+    if(!bars.length){times.replaceChildren();return;}
+    const dx=320/bars.length, make=(tag,attrs)=>{
       const e=document.createElementNS('http://www.w3.org/2000/svg',tag);
       for(const [k,v] of Object.entries(attrs))e.setAttribute(k,v);
       return e;
     };
     const els=[];
-    candles.forEach((b,i)=>{
+    bars.forEach((b,i)=>{
       const x=57+(i+.5)*dx, y1=coord(b.o,s), y2=coord(b.c,s);
       const color=b.c>=b.o?'#087a66':'#ad3950', w=Math.min(12,dx*.66);
       els.push(make('line',{x1:x,x2:x,y1:coord(b.h,s),y2:coord(b.l,s),stroke:color,'vector-effect':'non-scaling-stroke'}));
       els.push(make('rect',{x:x-w/2,y:Math.min(y1,y2),width:w,height:Math.max(1.2,Math.abs(y1-y2)),fill:color}));
     });
     candleGroup.replaceChildren(...els);
-    times.replaceChildren(...[candles[0].t,candles.at(-1).t].map(t=>{const el=document.createElement('span');el.textContent=stamp(t,mode==='csv')+(mode==='csv'?'':' JST');return el;}));
+    times.replaceChildren(...[bars[0].t,bars.at(-1).t].map(t=>{const el=document.createElement('span');el.textContent=stamp(t,mode==='csv')+(mode==='csv'?'':' JST');return el;}));
   }
   let chartScheduled = false;
   const number = field => field.value !== '' && Number.isFinite(Number(field.value)) ? Number(field.value) : NaN;
@@ -230,13 +232,18 @@ $('export').onclick=()=>{save();const blob=new Blob([JSON.stringify(state,null,2
     if (!Number.isSafeInteger(min) || min > max || !Number.isFinite(p)) return null;
     return (Math.max(min,Math.min(max,Math.round(p/m.step)))*m.step).toFixed(m.digits);
   }
-  function scaleFor(m, displayed) {
-    const width = Number($('stopScale').value)*m.pip;
+  function scaleFor(m, displayed, bars) {
+    const width = 50*m.pip;
+    if($('stopScale').value==='auto'&&bars.length){
+      const l=Math.min(...bars.map(b=>b.l)), h=Math.max(...bars.map(b=>b.h));
+      const pad=Math.max(m.pip*2,(h-l)*.14);
+      return {low:Math.max(0,l-pad),high:h+pad,displayed,market:true};
+    }
     let low = Math.min(m.entry-width*.35,displayed-width*.13);
     let high = Math.max(m.entry+width*.35,displayed+width*.13);
     if (high-low<width){const pad=(width-high+low)/2;low-=pad;high+=pad;}
     if(candles.length){
-      for(const b of candles){low=Math.min(low,b.l); high=Math.max(high,b.h);}
+      for(const b of bars){low=Math.min(low,b.l); high=Math.max(high,b.h);}
       const pad=(high-low)*.065;
       low-=pad;high+=pad;
     }
@@ -253,7 +260,7 @@ $('export').onclick=()=>{save();const blob=new Blob([JSON.stringify(state,null,2
     }
     if(renderedSide!==sideField.value){renderedSide=sideField.value;resetDrag();}
     const m=ie(), ready=positive(m.entry)&&Math.abs(m.entry/m.step)<Number.MAX_SAFE_INTEGER;
-    const actual=ready&&validStop(m), defaultStop=ready?inSide(m,m.entry+(m.buy?-1:1)*Number($('stopScale').value)*m.pip*.2):null;
+    const actual=ready&&validStop(m), defaultStop=ready?inSide(m,m.entry+(m.buy?-1:1)*10*m.pip):null;
     const displayed=actual?m.stop:Number(defaultStop);
     const hasLine=ready&&positive(displayed);
     plot.hidden=!hasLine&&!candles.length;
@@ -265,25 +272,39 @@ $('export').onclick=()=>{save();const blob=new Blob([JSON.stringify(state,null,2
     $('dragLot').textContent=$('lotOut').textContent;
     $('dragLoss').textContent=$('lossOut').textContent;
     $('stopPlannerHint').textContent=!hasLine?'損切りラインを動かすにはエントリー価格を入力してください。':actual?
-      '数字で入力してもラインに反映します。表示幅は目盛りの目安です。':
+      '価格を手入力してもラインに反映します。':
       '点線は操作用の仮の位置です。ドラッグまたは上下キーを使うまで損切り価格は変更しません。';
     if(plot.hidden){scaleState=undefined;draw();return;}
-    const s=drag?.scale??(hasLine?scaleFor(m,displayed):scaleFor({...m,entry:candles.at(-1).c},candles.at(-1).c));
+    const bars=visibleBars();
+    const s=drag?.scale??(hasLine?scaleFor(m,displayed,bars):scaleFor({...m,entry:candles.at(-1).c},candles.at(-1).c,bars));
     scaleState=hasLine?s:undefined;
     const entryY=coord(m.entry,s), stopY=coord(displayed,s);
     if(hasLine){
-    $('entryMark').style.top=entryY/216*100+'%';
-    $('entryMark').firstElementChild.textContent='建値 '+entryField.value;
-    $('lossMark').style.top=stopY/216*100+'%';
+    const entryOutside=entryY<0||entryY>216, stopOutside=stopY<0||stopY>216;
+    const edge=y=>y<0?13:203;
+    const ay=entryOutside?edge(entryY):entryY, by=stopOutside?edge(stopY):stopY;
+    $('entryMark').style.top=ay/216*100+'%';
+    $('entryMark').classList.toggle('outside',entryOutside);
+    $('entryMark').firstElementChild.textContent=(entryOutside?(entryY<0?'↑ ':'↓ '):'')+'建値 '+entryField.value;
+    $('lossMark').style.top=by/216*100+'%';
     $('lossMark').classList.toggle('preview',!actual);
-    $('lossMark').firstElementChild.textContent=(actual?'損切り ':'仮 ')+(actual?stopField.value:defaultStop);
-    const near=Math.abs(entryY-stopY)<18;
-    $('entryMark').firstElementChild.style.top=near?(stopY>entryY?'-9px':'9px'):'0';
-    $('lossMark').firstElementChild.style.top=near?(stopY>entryY?'9px':'-9px'):'0';
-    handle.style.top=Math.min(194,Math.max(22,stopY))/216*100+'%';
+    $('lossMark').classList.toggle('outside',stopOutside);
+    $('lossMark').firstElementChild.textContent=(stopOutside?(stopY<0?'↑ ':'↓ '):'')+(actual?'損切り ':'仮 ')+(actual?stopField.value:defaultStop);
+    const near=Math.abs(ay-by)<18;
+    $('entryMark').firstElementChild.style.top=near?(by>ay?'-9px':'9px'):'0';
+    $('lossMark').firstElementChild.style.top=near?(by>ay?'9px':'-9px'):'0';
+    handle.classList.toggle('outside',stopOutside);
+    handle.textContent=stopOutside?(stopY<0?'↑ 損切り':'↓ 損切り'):'↕ 損切り';
+    handle.style.top=Math.min(194,Math.max(22,by))/216*100+'%';
+    if(stopOutside){
+      const canPull=m.buy?s.low<m.entry:s.high>m.entry;
+      $('stopPlannerHint').textContent=canPull
+        ? '損切りは画面外です。赤いつまみを内側に引くと変更できます。「建値・損切りも表示」で全体を確認できます。'
+        : '建値と損切りは表示範囲外です。「建値・損切りも表示」に切り替えると調整できます。';
+    }
     }
     $('stopAxis').replaceChildren(...[0.17,0.5,0.83].map(f=>{const el=document.createElement('span');el.style.top=f*100+'%';el.textContent=(s.high-f*(s.high-s.low)).toFixed(m.digits);return el;}));
-    draw(s);
+    draw(s,bars);
   }
   function soon(){if(chartScheduled)return;chartScheduled=true;requestAnimationFrame(()=>{chartScheduled=false;render();});}
   function setStop(m,p){
@@ -295,15 +316,20 @@ $('export').onclick=()=>{save();const blob=new Blob([JSON.stringify(state,null,2
   }
   function updateY(y){
     if(!drag)return;
-    const {scale:s, rect, model:m, offset}=drag;
+    const {scale:s, rect, model:m, offset, outside,originY}=drag;
+    if(outside&&(y-originY)*outside<12)return;
     const part=Math.max(0,Math.min(1,(y-rect.top+offset)/rect.height));
-    setStop(m,s.high-part*(s.high-s.low));
+    const price=s.high-part*(s.high-s.low);
+    if(outside&&(m.buy?price>=m.entry:price<=m.entry))return;
+    setStop(m,price);
   }
   handle.addEventListener('pointerdown',e=>{
     if(!e.isPrimary||e.button!==0||!scaleState||drag||handle.disabled)return;
     const m=ie(), rect=plot.getBoundingClientRect(), s=scaleState;
-    drag={id:e.pointerId, original:stopField.value, originY:e.clientY, model:m, scale:s, rect,
-      offset:(coord(s.displayed,s)/216*rect.height+rect.top)-e.clientY,moved:false};
+    const y=coord(s.displayed,s), outside=y<0?1:y>216?-1:0;
+    if(outside&&(m.buy?s.low>=m.entry:s.high<=m.entry))return;
+    drag={id:e.pointerId, original:stopField.value, originY:e.clientY, model:m, scale:s, rect,outside,
+      offset:((outside?Math.max(22,Math.min(194,y)):y)/216*rect.height+rect.top)-e.clientY,moved:false};
     handle.setPointerCapture(e.pointerId);
     e.preventDefault();
   });
@@ -454,7 +480,8 @@ $('export').onclick=()=>{save();const blob=new Blob([JSON.stringify(state,null,2
   $('stopRefresh').onclick=()=>{resetDrag();load(true);};
   pairField.addEventListener('change',soon);
   sideField.addEventListener('change',soon);
-  $('stopScale').addEventListener('change',soon);
+  $('stopScale').addEventListener('change',()=>{resetDrag();soon();});
+  new ResizeObserver(soon).observe(plot);
   $('stopAuto').onclick=()=>{++csvVersion;resetDrag();mode='auto';$('stopRefresh').hidden=false;load(true);};
   planner.addEventListener('toggle',()=>{
     if(!planner.open){cancelRequest();return;}
