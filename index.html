@@ -48,7 +48,7 @@
 .quick-result small{display:block;color:#53647b;font-size:11px}
 .quick-result strong{display:block;color:#104c93;font-size:18px;line-height:1.28;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
 .quick-result>div:first-child strong{font-size:22px}
-.margin-panel{margin:12px 0 0;padding:12px;border:1px solid #dce4ee;border-radius:10px;background:#f8fbff}
+.margin-panel{margin:8px 0 6px;padding:12px;border:1px solid #dce4ee;border-radius:10px;background:#f8fbff}
 .margin-panel h3{font-size:15px;margin:0 0 8px}
 .margin-panel .field{margin-bottom:6px}
 .margin-panel details summary{font-size:13px;cursor:pointer;margin:6px 0}
@@ -75,7 +75,13 @@
  .quick .stop-plot{height:clamp(168px,29svh,230px)}
  .quick-result strong{font-size:16px}
 }
-</style></head><body><header><div style="max-width:850px;margin:auto"><h1>FX ロット計算・リスク管理</h1><small>28通貨ペア｜円建て｜1lot = 100,000通貨｜データはこの端末に保存</small></div></header><main><section class="card quick"><div class="quick-heading"><h2>新規エントリー</h2><a id="accountJump" href="#accountSettings">資金・リスク設定</a></div><div class="grid quick-inputs"><div class="field"><label for="pair">通貨ペア</label><select id="pair"></select></div><div class="field"><label for="side">売買方向</label><select id="side"><option value="buy">買い（ロング）</option><option value="sell">売り（ショート）</option></select></div><div class="field"><label for="entry">エントリー価格（建値）</label><input id="entry" type="number" step="any" placeholder="例 155.000"></div><div class="field"><label for="stop">損切り価格</label><input id="stop" type="number" step="any" placeholder="例 154.500"></div></div><div class="field"><label for="entryLot">使用ロット（必須）</label><input id="entryLot" type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="例 0.10" required aria-describedby="entryLotHelp"><p id="entryLotHelp" class="note">0.01 lot刻みで入力。</p></div><div id="fxBox" class="field"><label id="fxLabel">決済通貨/JPY 換算レート</label><div class="row"><input id="fx" type="number" step="any" placeholder="円換算レート"><button id="fetch" type="button">自動取得</button></div><p id="fxStatus" class="note">参考レート。更新日を確認してください。</p></div><details id="stopPlanner" class="stop-planner"><summary>チャートで損切りを調整</summary><div class="stop-chart-tools" role="group" aria-label="ローソク足の時間足">
+</style></head><body><header><div style="max-width:850px;margin:auto"><h1>FX ロット計算・リスク管理</h1><small>28通貨ペア｜円建て｜1lot = 100,000通貨｜データはこの端末に保存</small></div></header><main><section class="card quick"><div class="quick-heading"><h2>新規エントリー</h2><a id="accountJump" href="#accountSettings">資金・リスク設定</a></div><div class="grid quick-inputs"><div class="field"><label for="pair">通貨ペア</label><select id="pair"></select></div><div class="field"><label for="side">売買方向</label><select id="side"><option value="buy">買い（ロング）</option><option value="sell">売り（ショート）</option></select></div><div class="field"><label for="entry">エントリー価格（建値）</label><input id="entry" type="number" step="any" placeholder="例 155.000"></div><div class="field"><label for="stop">損切り価格</label><input id="stop" type="number" step="any" placeholder="例 154.500"></div></div><div class="field"><label for="entryLot">使用ロット（必須）</label><input id="entryLot" type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="例 0.10" required aria-describedby="entryLotHelp"><p id="entryLotHelp" class="note">0.01 lot刻みで入力。</p></div><div id="fxBox" class="field"><label id="fxLabel">決済通貨/JPY 換算レート</label><div class="row"><input id="fx" type="number" step="any" placeholder="円換算レート"><button id="fetch" type="button">自動取得</button></div><p id="fxStatus" class="note">参考レート。更新日を確認してください。</p></div><section class="margin-panel" aria-labelledby="marginTitle"><h3 id="marginTitle">証拠金維持率の試算</h3>
+<div class="field"><label for="marginLeverage">この取引に適用されるレバレッジ（倍）</label><input id="marginLeverage" type="number" min="1" step="any" inputmode="decimal" placeholder="適用倍率を入力"></div>
+<div class="grid"><div class="metric"><small>今回の必要証拠金（概算）</small><strong id="newMargin">—</strong></div><div class="metric margin-rate" id="marginCard" aria-live="polite"><small>エントリー後の推定維持率</small><strong id="marginPct">—</strong><div id="marginBand" class="small"></div></div></div>
+<div class="margin-legend" aria-label="証拠金維持率の色分け"><span class="margin-rate" data-band="red">100%未満</span><span class="margin-rate" data-band="orange">100〜199%台</span><span class="margin-rate" data-band="yellow">200〜299%台</span><span class="margin-rate" data-band="green">300%以上</span></div>
+<p class="note" id="marginStatus"></p>
+<details id="marginExisting"><summary>保有中の取引がある場合：MT4の数値を入力</summary><div class="grid"><div class="field"><label for="marginEquity">現在の有効証拠金（円）</label><input id="marginEquity" type="number" step="any" inputmode="decimal" autocomplete="off"></div><div class="field"><label for="marginUsed">現在の使用証拠金（円）</label><input id="marginUsed" type="number" min="0" step="any" inputmode="decimal" autocomplete="off"></div></div><p class="note">MT4の同じ時点の数値を入力。未入力のまま試算する場合、既存ポジションはないと仮定します。</p></details>
+<p class="note">色は目安で、安全性や発注可否を示すものではありません。新規のスプレッド・手数料や業者側の証拠金調整は含みません。実際の値はMT4で確認してください。</p></section><details id="stopPlanner" class="stop-planner"><summary>チャートで損切りを調整</summary><div class="stop-chart-tools" role="group" aria-label="ローソク足の時間足">
 <button type="button" class="secondary" data-tf="1" aria-pressed="false">1分</button>
 <button type="button" class="secondary" data-tf="5" aria-pressed="false">5分</button>
 <button type="button" class="secondary" data-tf="30" aria-pressed="false">30分</button>
@@ -98,13 +104,7 @@
 <div><small>使用ロット</small><strong id="usedLotOut">—</strong></div>
 <div><small>損切り幅</small><strong id="pipsOut">—</strong></div>
 <div><small>想定損失額</small><strong id="lossOut">—</strong></div>
-</div><section class="margin-panel" aria-labelledby="marginTitle"><h3 id="marginTitle">証拠金維持率の試算</h3>
-<div class="field"><label for="marginLeverage">この取引に適用されるレバレッジ（倍）</label><input id="marginLeverage" type="number" min="1" step="any" inputmode="decimal" placeholder="適用倍率を入力"></div>
-<div class="grid"><div class="metric"><small>今回の必要証拠金（概算）</small><strong id="newMargin">—</strong></div><div class="metric margin-rate" id="marginCard" aria-live="polite"><small>エントリー後の推定維持率</small><strong id="marginPct">—</strong><div id="marginBand" class="small"></div></div></div>
-<div class="margin-legend" aria-label="証拠金維持率の色分け"><span class="margin-rate" data-band="red">100%未満</span><span class="margin-rate" data-band="orange">100〜199%台</span><span class="margin-rate" data-band="yellow">200〜299%台</span><span class="margin-rate" data-band="green">300%以上</span></div>
-<p class="note" id="marginStatus"></p>
-<details id="marginExisting"><summary>保有中の取引がある場合：MT4の数値を入力</summary><div class="grid"><div class="field"><label for="marginEquity">現在の有効証拠金（円）</label><input id="marginEquity" type="number" step="any" inputmode="decimal" autocomplete="off"></div><div class="field"><label for="marginUsed">現在の使用証拠金（円）</label><input id="marginUsed" type="number" min="0" step="any" inputmode="decimal" autocomplete="off"></div></div><p class="note">MT4の同じ時点の数値を入力。未入力のまま試算する場合、既存ポジションはないと仮定します。</p></details>
-<p class="note">色は目安で、安全性や発注可否を示すものではありません。新規のスプレッド・手数料や業者側の証拠金調整は含みません。実際の値はMT4で確認してください。</p></section><div id="validation" class="err hidden"></div><p id="stopDataNote" class="note" role="status">開くとローソク足を取得します。</p>
+</div><div id="validation" class="err hidden"></div><p id="stopDataNote" class="note" role="status">開くとローソク足を取得します。</p>
 <p class="note">価格データ：<a href="https://biquote.io/" target="_blank" rel="noopener noreferrer">biquote</a>の参考値。BigBossの取引価格とは異なる場合があります。</p>
 <p id="stopPlannerHint" class="note">先にエントリー価格を入力してください。</p>
 <details class="stop-chart-setup" id="chartSettings">
