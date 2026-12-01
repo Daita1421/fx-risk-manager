@@ -1,42 +1,42 @@
-<!doctype html><html lang="ja"><head><link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" href="fx_chart_icon.png"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#14263e"><title>FXロット計算・リスク管理ツール 正式版 Ver.1.0</title><style>:root{font-family:system-ui,-apple-system,sans-serif;color:#18263a;background:#eef2f6}*{box-sizing:border-box}body{margin:0}header{background:#14263e;color:white;padding:20px 16px}header h1{margin:0;font-size:22px}header small{color:#cbd8e7}main{max-width:850px;margin:auto;padding:12px 12px 50px}.card{background:white;border-radius:15px;padding:17px;margin:12px 0;box-shadow:0 2px 12px #172b4210}h2{font-size:18px;margin:0 0 14px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}label{display:block;font-size:12px;font-weight:650;color:#53647b;margin-bottom:5px}input,select,button{font:inherit}input,select{width:100%;border:1px solid #cad4e0;border-radius:9px;padding:11px;background:white;color:#18263a;min-width:0}button{border:0;background:#1762b0;color:white;border-radius:10px;padding:11px 14px;font-weight:700;cursor:pointer}button.secondary{background:#e8eff7;color:#16436d}button.danger{background:#fff0ee;color:#a72e2e}button:disabled{opacity:.5}.field{margin-bottom:12px}.metric{background:#f1f5fa;border-radius:10px;padding:12px}.metric small{display:block;color:#65768b;font-size:12px}.metric strong{font-size:20px;overflow-wrap:anywhere}.hero{background:#e5f0ff;padding:16px;border-radius:12px;text-align:center}.hero strong{font-size:33px;color:#104c93}.note{font-size:12px;color:#617187;line-height:1.6}.warn{background:#fff4dd;color:#805200;padding:11px;border-radius:9px;font-size:13px;margin:10px 0}.err{background:#ffebea;color:#a32626;padding:11px;border-radius:9px;font-size:13px;margin:10px 0}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.row>*{flex:1}.item{border:1px solid #dce4ee;border-radius:10px;padding:12px;margin:8px 0}.item p{margin:6px 0}.small{font-size:13px}hr{border:0;border-top:1px solid #e0e6ed;margin:16px 0}.tag{font-size:12px;background:#e9f2ff;padding:4px 8px;border-radius:30px;color:#125397}.hidden{display:none!important}@media(max-width:440px){.grid3{grid-template-columns:1fr 1fr}.metric strong{font-size:17px}header h1{font-size:20px}} </style><style>
-.stop-planner{border:1px solid #c5d7e9;border-radius:12px;background:#f3f8fd;margin:14px 0;padding:12px;color:#172e4b}
-.stop-planner summary{cursor:pointer;font-weight:750;color:#16436d;min-height:32px}
+<!doctype html><html lang="ja"><head><link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" href="fx_chart_icon.png"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#14263e"><title>FXロット計算・リスク管理ツール 正式版 Ver.1.0</title><style>:root{font-family:system-ui,-apple-system,sans-serif;color:var(--fx-c-18263a,#18263a);background:var(--fx-c-eef2f6,#eef2f6)}*{box-sizing:border-box}body{margin:0}header{background:var(--fx-c-14263e,#14263e);color:white;padding:20px 16px}header h1{margin:0;font-size:22px}header small{color:#cbd8e7}main{max-width:850px;margin:auto;padding:12px 12px 50px}.card{background:var(--fx-surface,white);border-radius:15px;padding:17px;margin:12px 0;box-shadow:0 2px 12px var(--fx-c-172b4210,#172b4210)}h2{font-size:18px;margin:0 0 14px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}label{display:block;font-size:12px;font-weight:650;color:var(--fx-c-53647b,#53647b);margin-bottom:5px}input,select,button{font:inherit}input,select{width:100%;border:1px solid var(--fx-c-cad4e0,#cad4e0);border-radius:9px;padding:11px;background:var(--fx-surface,white);color:var(--fx-c-18263a,#18263a);min-width:0}button{border:0;background:var(--fx-c-1762b0,#1762b0);color:white;border-radius:10px;padding:11px 14px;font-weight:700;cursor:pointer}button.secondary{background:var(--fx-c-e8eff7,#e8eff7);color:var(--fx-c-16436d,#16436d)}button.danger{background:var(--fx-c-fff0ee,#fff0ee);color:var(--fx-c-a72e2e,#a72e2e)}button:disabled{opacity:.5}.field{margin-bottom:12px}.metric{background:var(--fx-c-f1f5fa,#f1f5fa);border-radius:10px;padding:12px}.metric small{display:block;color:var(--fx-c-65768b,#65768b);font-size:12px}.metric strong{font-size:20px;overflow-wrap:anywhere}.hero{background:var(--fx-c-e5f0ff,#e5f0ff);padding:16px;border-radius:12px;text-align:center}.hero strong{font-size:33px;color:var(--fx-c-104c93,#104c93)}.note{font-size:12px;color:var(--fx-c-617187,#617187);line-height:1.6}.warn{background:var(--fx-c-fff4dd,#fff4dd);color:var(--fx-c-805200,#805200);padding:11px;border-radius:9px;font-size:13px;margin:10px 0}.err{background:var(--fx-c-ffebea,#ffebea);color:var(--fx-c-a32626,#a32626);padding:11px;border-radius:9px;font-size:13px;margin:10px 0}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.row>*{flex:1}.item{border:1px solid var(--fx-c-dce4ee,#dce4ee);border-radius:10px;padding:12px;margin:8px 0}.item p{margin:6px 0}.small{font-size:13px}hr{border:0;border-top:1px solid var(--fx-c-e0e6ed,#e0e6ed);margin:16px 0}.tag{font-size:12px;background:var(--fx-c-e9f2ff,#e9f2ff);padding:4px 8px;border-radius:30px;color:var(--fx-c-125397,#125397)}.hidden{display:none!important}@media(max-width:440px){.grid3{grid-template-columns:1fr 1fr}.metric strong{font-size:17px}header h1{font-size:20px}} </style><style>
+.stop-planner{border:1px solid var(--fx-c-c5d7e9,#c5d7e9);border-radius:12px;background:var(--fx-c-f3f8fd,#f3f8fd);margin:14px 0;padding:12px;color:var(--fx-c-172e4b,#172e4b)}
+.stop-planner summary{cursor:pointer;font-weight:750;color:var(--fx-c-16436d,#16436d);min-height:32px}
 .stop-tools{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:8px 0}
 .stop-tools select,.stop-tools button{width:auto;min-height:42px;margin:0}
 .stop-tools label{font-size:.84rem;margin:0}
-.stop-plot{position:relative;height:288px;background:#fff;border:1px solid #d1ddef;border-radius:9px;margin:12px 0 8px;overflow:hidden;isolation:isolate}
+.stop-plot{position:relative;height:288px;background:var(--fx-surface,#fff);border:1px solid var(--fx-c-d1ddef,#d1ddef);border-radius:9px;margin:12px 0 8px;overflow:hidden;isolation:isolate}
 .stop-plot[hidden]{display:none!important}
 .stop-plot svg{position:absolute;width:100%;height:100%;inset:0}
-.stop-axis span{position:absolute;left:6px;color:#506a81;font-size:11px;font-variant-numeric:tabular-nums;transform:translateY(-50%);background:#fff9;padding:1px 2px;pointer-events:none}
-.stop-mark{--line:#22598c;position:absolute;left:0;right:0;border-top:2px dashed var(--line);color:var(--line);pointer-events:none}
-.stop-mark span{position:absolute;left:62px;right:auto;transform:translateY(-50%);border-radius:4px;padding:1px 4px;background:#fff;font-size:12px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.stop-axis span{position:absolute;left:6px;color:var(--fx-c-506a81,#506a81);font-size:11px;font-variant-numeric:tabular-nums;transform:translateY(-50%);background:var(--fx-c-fff9,#fff9);padding:1px 2px;pointer-events:none}
+.stop-mark{--line:var(--fx-c-22598c,#22598c);position:absolute;left:0;right:0;border-top:2px dashed var(--line);color:var(--line);pointer-events:none}
+.stop-mark span{position:absolute;left:62px;right:auto;transform:translateY(-50%);border-radius:4px;padding:1px 4px;background:var(--fx-surface,#fff);font-size:12px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
 .stop-loss{--line:#a82838;border-top-style:solid}
 .stop-loss.preview{border-top-style:dotted}
-.stop-planner .stop-handle{position:absolute;right:5px;transform:translateY(-50%);z-index:2;min-height:44px;min-width:80px;padding:0 10px;margin:0;border:2px solid #fff;border-radius:24px;background:#a82838;color:#fff;touch-action:none;cursor:ns-resize;user-select:none;-webkit-user-select:none;box-shadow:0 1px 5px #36131a38}
-.stop-planner .stop-handle:focus-visible{outline:2px solid #14263e;outline-offset:1px}
-.stop-readout{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 8px;margin:8px 0;color:#455b73;font-size:13px}
-.stop-readout b{color:#172e4b;font-variant-numeric:tabular-nums}
+.stop-planner .stop-handle{position:absolute;right:5px;transform:translateY(-50%);z-index:2;min-height:44px;min-width:80px;padding:0 10px;margin:0;border:2px solid #fff;border-radius:24px;background:#a82838;color:#fff;touch-action:none;cursor:ns-resize;user-select:none;-webkit-user-select:none;box-shadow:0 1px 5px var(--fx-c-36131a38,#36131a38)}
+.stop-planner .stop-handle:focus-visible{outline:2px solid var(--fx-c-14263e,#14263e);outline-offset:1px}
+.stop-readout{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 8px;margin:8px 0;color:var(--fx-c-455b73,#455b73);font-size:13px}
+.stop-readout b{color:var(--fx-c-172e4b,#172e4b);font-variant-numeric:tabular-nums}
 @media(max-width:400px){.stop-planner{padding:10px}.stop-tools button{padding-inline:8px}.stop-mark span{left:47px;font-size:11px}}
  
-.stop-times{display:flex;justify-content:space-between;gap:8px;color:#526980;font-size:11px;font-variant-numeric:tabular-nums}
+.stop-times{display:flex;justify-content:space-between;gap:8px;color:var(--fx-c-526980,#526980);font-size:11px;font-variant-numeric:tabular-nums}
 .stop-times[hidden],.stop-chart-tools[hidden]{display:none}
-.stop-chart-pair{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:6px 0;color:#16436d}.stop-chart-pair small{font-size:.78rem;color:#526980}.stop-chart-pair strong{font-size:1rem}
+.stop-chart-pair{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:6px 0;color:var(--fx-c-16436d,#16436d)}.stop-chart-pair small{font-size:.78rem;color:var(--fx-c-526980,#526980)}.stop-chart-pair strong{font-size:1rem}
 .stop-chart-tools{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0}
 .stop-chart-tools button{flex:1;min-width:54px;min-height:44px;padding:8px}
 @media(max-width:400px){.stop-chart-tools button{min-width:44px;padding:7px 4px;font-size:14px}}
-#stopRefresh{background:#1762b0;color:white}
-#stopRefresh:focus-visible{outline:2px solid #164c81;outline-offset:2px}
-.stop-chart-tools button[aria-pressed=true]{background:#164c81;color:white}
-.stop-chart-setup{margin:8px 0;padding:10px;background:white;border:1px solid #d1ddef;border-radius:9px}
+#stopRefresh{background:var(--fx-c-1762b0,#1762b0);color:white}
+#stopRefresh:focus-visible{outline:2px solid var(--fx-c-164c81,#164c81);outline-offset:2px}
+.stop-chart-tools button[aria-pressed=true]{background:var(--fx-c-164c81,#164c81);color:white}
+.stop-chart-setup{margin:8px 0;padding:10px;background:var(--fx-surface,white);border:1px solid var(--fx-c-d1ddef,#d1ddef);border-radius:9px}
 .stop-chart-setup summary{font-size:13px}
 .stop-mark[hidden]{display:none}
-.stop-last{--line:#6942a2;border-top:1px dotted var(--line)}
-.stop-last span{background:#f0e7fc;color:#522887;font-size:11px}
+.stop-last{--line:var(--fx-c-6942a2,#6942a2);border-top:1px dotted var(--line)}
+.stop-last span{background:var(--fx-c-f0e7fc,#f0e7fc);color:var(--fx-c-522887,#522887);font-size:11px}
 .stop-mark.outside{border-top-color:transparent}.stop-mark.outside span{left:6px;font-size:11px}.stop-planner .stop-handle.outside{font-size:12px;min-width:86px}
 
-.fold>summary,.quick-fold>summary{min-height:44px;cursor:pointer;font-weight:750;color:#16436d;align-content:center}
+.fold>summary,.quick-fold>summary{min-height:44px;cursor:pointer;font-weight:750;color:var(--fx-c-16436d,#16436d);align-content:center}
 .fold-body{padding-top:10px}
-.quick-fold{margin:8px 0;border-top:1px solid #e0e6ed}
+.quick-fold{margin:8px 0;border-top:1px solid var(--fx-c-e0e6ed,#e0e6ed)}
 .quick-inputs{gap:6px 12px}
 .quick-inputs .field{margin-bottom:0}
 .quick-inputs input,.quick-inputs select{min-height:44px;padding:8px 10px}
@@ -44,27 +44,27 @@
 .quick .stop-planner>summary{min-height:29px}
 .quick .stop-chart-tools{margin:4px 0}
 .quick .stop-plot{margin:6px 0 3px;height:260px}
-.quick-result{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;background:#e8f2ff;border-radius:10px;padding:8px}
+.quick-result{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;background:var(--fx-c-e8f2ff,#e8f2ff);border-radius:10px;padding:8px}
 .quick-result>div{text-align:center;min-width:0}
-.quick-result small{display:block;color:#53647b;font-size:11px}
-.quick-result strong{display:block;color:#104c93;font-size:18px;line-height:1.28;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.quick-result small{display:block;color:var(--fx-c-53647b,#53647b);font-size:11px}
+.quick-result strong{display:block;color:var(--fx-c-104c93,#104c93);font-size:18px;line-height:1.28;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
 .quick-result>div:first-child strong{font-size:22px}
-.margin-panel{margin:8px 0 6px;padding:12px;border:1px solid #dce4ee;border-radius:10px;background:#f8fbff}
-.margin-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}.margin-panel h3{font-size:15px;margin:0}.margin-heading a{font-size:12px;color:#14528e}
+.margin-panel{margin:8px 0 6px;padding:12px;border:1px solid var(--fx-c-dce4ee,#dce4ee);border-radius:10px;background:var(--fx-c-f8fbff,#f8fbff)}
+.margin-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}.margin-panel h3{font-size:15px;margin:0}.margin-heading a{font-size:12px;color:var(--fx-c-14528e,#14528e)}
 .margin-panel .field{margin-bottom:6px}
 .margin-panel details summary{font-size:13px;cursor:pointer;margin:6px 0}
-.margin-rate{padding:9px 12px;border-radius:9px;background:#eef2f7;color:#34475c}
+.margin-rate{padding:9px 12px;border-radius:9px;background:var(--fx-c-eef2f7,#eef2f7);color:var(--fx-c-34475c,#34475c)}
 .margin-rate strong{color:inherit}
-.margin-rate[data-band="red"]{background:#fde3e5;color:#8e2132}
-.margin-rate[data-band="orange"]{background:#ffebda;color:#84420c}
-.margin-rate[data-band="yellow"]{background:#fff3c4;color:#6e5304}
-.margin-rate[data-band="green"]{background:#e3f3eb;color:#1c6344}
+.margin-rate[data-band="red"]{background:var(--fx-c-fde3e5,#fde3e5);color:var(--fx-c-8e2132,#8e2132)}
+.margin-rate[data-band="orange"]{background:var(--fx-c-ffebda,#ffebda);color:var(--fx-c-84420c,#84420c)}
+.margin-rate[data-band="yellow"]{background:var(--fx-c-fff3c4,#fff3c4);color:var(--fx-c-6e5304,#6e5304)}
+.margin-rate[data-band="green"]{background:var(--fx-c-e3f3eb,#e3f3eb);color:var(--fx-c-1c6344,#1c6344)}
 .margin-legend{display:flex;flex-wrap:wrap;gap:5px;margin:.45em 0}
 .margin-legend span{font-size:11px;padding:2px 6px}
 .margin-panel .note{margin:6px 0}
 .quick-actions{margin-top:8px}
 .quick-heading{display:flex;align-items:baseline;justify-content:space-between;gap:5px 10px;flex-wrap:wrap}
-.quick-heading a{font-size:12px;color:#16436d}
+.quick-heading a{font-size:12px;color:var(--fx-c-16436d,#16436d)}
 #entrySaved:empty{display:none}
 .quick #stopDataNote{margin:6px 0 0}
 .quick #stopPlannerHint{margin:4px 0}
@@ -76,46 +76,46 @@
  .quick .stop-plot{height:clamp(168px,29svh,230px)}
  .quick-result strong{font-size:16px}
 }
-.split-workbench{border:1px solid #bfd6e6;border-radius:12px;padding:13px;background:#f4f9fd}
+.split-workbench{border:1px solid var(--fx-c-bfd6e6,#bfd6e6);border-radius:12px;padding:13px;background:var(--fx-c-f4f9fd,#f4f9fd)}
 .split-workbench[open]>summary{margin-bottom:10px}
 .split-workbench [hidden]{display:none!important}
 .split-controls,.split-total{display:grid;grid-template-columns:minmax(88px,.65fr) minmax(0,1.35fr);gap:10px}
 .split-controls a{display:inline-block;font-size:.83rem;margin-top:4px}
-.split-leg{display:grid;grid-template-columns:minmax(92px,1.3fr) minmax(0,.85fr) minmax(0,1fr);gap:6px 9px;background:#fff;border:1px solid #dae5ef;border-radius:9px;padding:9px;margin:7px 0;align-items:center}
-.split-leg .field{margin:0}.split-leg small,.split-total small,.split-leg strong,.split-total strong{display:block}.split-leg small,.split-total small{font-size:.76rem;color:#48627a}.split-leg strong,.split-total strong{font-size:clamp(.81rem,2.7vw,1rem);overflow-wrap:anywhere;color:#133c5c;font-variant-numeric:tabular-nums}.split-leg-note{grid-column:1/-1;margin:0}.split-leg-note:empty{display:none}
-.split-weights{margin:10px 0}.split-weights summary{font-size:.85rem}.split-total{padding:10px;border-radius:9px;background:#e0eef8}.split-total strong{margin-top:3px}
+.split-leg{display:grid;grid-template-columns:minmax(92px,1.3fr) minmax(0,.85fr) minmax(0,1fr);gap:6px 9px;background:var(--fx-surface,#fff);border:1px solid var(--fx-c-dae5ef,#dae5ef);border-radius:9px;padding:9px;margin:7px 0;align-items:center}
+.split-leg .field{margin:0}.split-leg small,.split-total small,.split-leg strong,.split-total strong{display:block}.split-leg small,.split-total small{font-size:.76rem;color:var(--fx-c-48627a,#48627a)}.split-leg strong,.split-total strong{font-size:clamp(.81rem,2.7vw,1rem);overflow-wrap:anywhere;color:var(--fx-c-133c5c,#133c5c);font-variant-numeric:tabular-nums}.split-leg-note{grid-column:1/-1;margin:0}.split-leg-note:empty{display:none}
+.split-weights{margin:10px 0}.split-weights summary{font-size:.85rem}.split-total{padding:10px;border-radius:9px;background:var(--fx-c-e0eef8,#e0eef8)}.split-total strong{margin-top:3px}
 #positionSettings>summary .positions-title{display:inline-flex;align-items:center;flex-wrap:wrap;gap:6px}
-.positions-summary{font-size:.8rem;color:#975022;margin-left:8px;font-weight:650}
-.position-card{border:1px solid #d4e2ec;border-radius:11px;padding:11px;margin:9px 0;background:#fff;color:#17374d}
+.positions-summary{font-size:.8rem;color:var(--fx-c-975022,#975022);margin-left:8px;font-weight:650}
+.position-card{border:1px solid var(--fx-c-d4e2ec,#d4e2ec);border-radius:11px;padding:11px;margin:9px 0;background:var(--fx-surface,#fff);color:var(--fx-c-17374d,#17374d)}
 .position-card .position-head{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:0;margin:0 0 9px;background:none;color:inherit}
 .position-head h3{margin:0;font-size:1.08rem;color:inherit}.position-lot{margin-left:auto;font-size:1rem;font-variant-numeric:tabular-nums}
-.position-side{border-radius:99px;padding:3px 8px;font-size:.8rem;line-height:1.2;background:#eef3f5;font-weight:700}
-.position-side.is-buy{background:#dceafa;color:#17548a}.position-side.is-sell{background:#f9e6e7;color:#9d313a}
+.position-side{border-radius:99px;padding:3px 8px;font-size:.8rem;line-height:1.2;background:var(--fx-c-eef3f5,#eef3f5);font-weight:700}
+.position-side.is-buy{background:var(--fx-c-dceafa,#dceafa);color:var(--fx-c-17548a,#17548a)}.position-side.is-sell{background:var(--fx-c-f9e6e7,#f9e6e7);color:var(--fx-c-9d313a,#9d313a)}
 .position-metrics{margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;text-align:left}
-.position-metrics>div{min-width:0;border-radius:7px;background:#eff5fa;padding:6px}
-.position-metrics dt{color:#455f72;font-size:.73rem}.position-metrics dd{margin:3px 0 0;font-weight:700;overflow-wrap:anywhere;font-variant-numeric:tabular-nums;font-size:clamp(.86rem,2.4vw,1.02rem)}
-.position-metrics>.position-loss{background:#fff1e7;color:#953f20}.position-loss dt{color:#753f2a}
+.position-metrics>div{min-width:0;border-radius:7px;background:var(--fx-c-eff5fa,#eff5fa);padding:6px}
+.position-metrics dt{color:var(--fx-c-455f72,#455f72);font-size:.73rem}.position-metrics dd{margin:3px 0 0;font-weight:700;overflow-wrap:anywhere;font-variant-numeric:tabular-nums;font-size:clamp(.86rem,2.4vw,1.02rem)}
+.position-metrics>.position-loss{background:var(--fx-c-fff1e7,#fff1e7);color:var(--fx-c-953f20,#953f20)}.position-loss dt{color:var(--fx-c-753f2a,#753f2a)}
 .position-card .position-risk-rate{margin:6px 0}
 .position-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.position-actions button{width:auto;min-height:38px;margin:0;font-size:.82rem;padding:6px 9px}
-.position-actions .position-remove{margin-left:auto;background:transparent;color:#982d38;border:1px solid #e5c6ca}
+.position-actions .position-remove{margin-left:auto;background:transparent;color:var(--fx-c-982d38,#982d38);border:1px solid var(--fx-c-e5c6ca,#e5c6ca)}
 .position-reason{margin:0 0 8px}
-.position-reason button{width:auto;min-height:38px;margin:0;background:#e8f2fb;color:#174e79;border:1px solid #bbd4e9;font-size:.84rem;padding:7px 10px}
-.position-reason button[data-has-note=true]{background:#e5f3ed;color:#245e47;border-color:#b7d7c8}
-.entry-reason-dialog{width:min(540px,calc(100% - 24px));max-height:calc(100% - 24px);box-sizing:border-box;padding:18px;border:1px solid #bfd6e6;border-radius:14px;background:#f7fbff;color:#17374d;box-shadow:0 16px 55px #081e3945;overscroll-behavior:contain}
-.entry-reason-dialog::backdrop{background:#142a43a8}
-.entry-reason-dialog h2{margin:0 0 6px;color:#143d5e}.entry-reason-dialog textarea{width:100%;min-height:10rem;resize:vertical;font:inherit;font-size:16px;padding:10px;border:1px solid #98b4cb;border-radius:8px;box-sizing:border-box;color:#17374d;background:#fff}
+.position-reason button{width:auto;min-height:38px;margin:0;background:var(--fx-c-e8f2fb,#e8f2fb);color:var(--fx-c-174e79,#174e79);border:1px solid var(--fx-c-bbd4e9,#bbd4e9);font-size:.84rem;padding:7px 10px}
+.position-reason button[data-has-note=true]{background:var(--fx-c-e5f3ed,#e5f3ed);color:var(--fx-c-245e47,#245e47);border-color:var(--fx-c-b7d7c8,#b7d7c8)}
+.entry-reason-dialog{width:min(540px,calc(100% - 24px));max-height:calc(100% - 24px);box-sizing:border-box;padding:18px;border:1px solid var(--fx-c-bfd6e6,#bfd6e6);border-radius:14px;background:var(--fx-c-f7fbff,#f7fbff);color:var(--fx-c-17374d,#17374d);box-shadow:0 16px 55px var(--fx-c-081e3945,#081e3945);overscroll-behavior:contain}
+.entry-reason-dialog::backdrop{background:var(--fx-c-142a43a8,#142a43a8)}
+.entry-reason-dialog h2{margin:0 0 6px;color:var(--fx-c-143d5e,#143d5e)}.entry-reason-dialog textarea{width:100%;min-height:10rem;resize:vertical;font:inherit;font-size:16px;padding:10px;border:1px solid var(--fx-c-98b4cb,#98b4cb);border-radius:8px;box-sizing:border-box;color:var(--fx-c-17374d,#17374d);background:var(--fx-surface,#fff)}
 .entry-reason-dialog .row{justify-content:flex-end}.entry-reason-dialog .row button{flex:0 1 auto;width:auto;min-height:42px}
 .entry-reason-dialog [hidden]{display:none!important}
 @media(max-width:560px){.entry-reason-dialog{width:100%;max-width:none;height:100%;max-height:100%;border-radius:0;margin:0}.entry-reason-dialog textarea{min-height:14rem}}
-:root{--fx-nav-width:232px;--fx-nav-tone:#f7f9fc;--fx-nav-text:#223950}
-#fxSidebar{position:fixed;inset:0 auto 0 0;z-index:14;width:var(--fx-nav-width);height:100dvh;overflow:auto;padding:14px 11px max(16px,env(safe-area-inset-bottom));border-right:1px solid #d8e2ed;background:var(--fx-nav-tone);color:var(--fx-nav-text)}
-#fxSidebar h2{font-size:.88rem;margin:9px 9px 12px;letter-spacing:.03em;color:#3d556d}
+:root{--fx-nav-width:232px;--fx-nav-tone:var(--fx-c-f7f9fc,#f7f9fc);--fx-nav-text:var(--fx-c-223950,#223950)}
+#fxSidebar{position:fixed;inset:0 auto 0 0;z-index:14;width:var(--fx-nav-width);height:100dvh;overflow:auto;padding:14px 11px max(16px,env(safe-area-inset-bottom));border-right:1px solid var(--fx-c-d8e2ed,#d8e2ed);background:var(--fx-nav-tone);color:var(--fx-nav-text)}
+#fxSidebar h2{font-size:.88rem;margin:9px 9px 12px;letter-spacing:.03em;color:var(--fx-c-3d556d,#3d556d)}
 #fxSidebar a{min-height:43px;border-radius:8px;display:flex;align-items:center;gap:9px;padding:7px 9px;margin:2px 0;text-decoration:none;font-size:.88rem;font-weight:650;color:inherit}
-#fxSidebar a:hover{background:#e7eef6}#fxSidebar a[aria-current=location]{background:#dcecff;color:#124d82}
+#fxSidebar a:hover{background:var(--fx-c-e7eef6,#e7eef6)}#fxSidebar a[aria-current=location]{background:var(--fx-c-dcecff,#dcecff);color:var(--fx-c-124d82,#124d82)}
 #fxSidebar .fx-menu-icon{width:19px;flex:none;font-size:1.05rem;text-align:center}
-#fxSidebar .fx-menu-label{font-size:.72rem;font-weight:750;color:#5c7085;margin:18px 9px 5px}
+#fxSidebar .fx-menu-label{font-size:.72rem;font-weight:750;color:var(--fx-c-5c7085,#5c7085);margin:18px 9px 5px}
 #fxMenuClose{display:none}
-#fxMenuToggle{width:auto;margin:0;min-width:43px;min-height:43px;padding:6px 9px;background:#263d5b;color:#fff;border:1px solid #526a85;font-size:1.1rem}
+#fxMenuToggle{width:auto;margin:0;min-width:43px;min-height:43px;padding:6px 9px;background:var(--fx-c-263d5b,#263d5b);color:#fff;border:1px solid var(--fx-c-526a85,#526a85);font-size:1.1rem}
 #fxHeader{position:sticky;top:0;z-index:10;padding:10px 12px;padding-top:max(10px,env(safe-area-inset-top))}
 #fxHeader .fx-header-inner{max-width:850px;margin:auto;display:flex;align-items:center;gap:10px}
 #fxHeader small{display:block;font-size:.72rem;line-height:1.3}
@@ -124,12 +124,16 @@
 #fxMenuOverlay{display:none}
 .fx-menu-target{scroll-margin-block-start:88px}
 @media(min-width:960px){body.fx-menu-collapsed #fxSidebar{display:none}body.fx-menu-collapsed #fxLayout{margin-left:0}}
-@media(max-width:959px){#fxLayout{margin-left:0}#fxSidebar{display:none;width:min(285px,84vw);height:100dvh;padding-top:max(12px,env(safe-area-inset-top));box-shadow:8px 0 26px #18283d28}
+@media(max-width:959px){#fxLayout{margin-left:0}#fxSidebar{display:none;width:min(285px,84vw);height:100dvh;padding-top:max(12px,env(safe-area-inset-top));box-shadow:8px 0 26px var(--fx-c-18283d28,#18283d28)}
 body.fx-menu-open #fxSidebar{display:block}body.fx-menu-open{overflow:hidden}
-#fxMenuClose{display:inline-flex;float:right;min-width:40px;min-height:40px;justify-content:center;align-items:center;padding:5px;margin:0;background:#e7eef6;color:#223950}
-body.fx-menu-open #fxMenuOverlay{display:block;position:fixed;inset:0;background:#12253e80;z-index:13}
+#fxMenuClose{display:inline-flex;float:right;min-width:40px;min-height:40px;justify-content:center;align-items:center;padding:5px;margin:0;background:var(--fx-c-e7eef6,#e7eef6);color:var(--fx-c-223950,#223950)}
+body.fx-menu-open #fxMenuOverlay{display:block;position:fixed;inset:0;background:var(--fx-c-12253e80,#12253e80);z-index:13}
 }
-</style></head><body><nav id="fxSidebar" aria-label="FXツールのメニュー">
+
+:root{color-scheme:light;--fx-focus:#2869a6}[data-fx-theme=dark]{color-scheme:dark;--fx-surface:#182233;--fx-focus:#a2cbfa;--fx-c-125397:#abd3ff;--fx-c-223950:#d8e6f6;--fx-c-522887:#dec3ff;--fx-c-526980:#a9bfd8;--fx-c-617187:#a7b7cc;--fx-c-805200:#ffd489;--fx-c-975022:#f4bd90;--fx-c-14263e:#111827;--fx-c-18263a:#e6edf6;--fx-c-eef2f6:#0c111b;--fx-c-172b4210:#00000026;--fx-c-53647b:#adc0d5;--fx-c-cad4e0:#4c5d74;--fx-c-1762b0:#2466a8;--fx-c-e8eff7:#26364b;--fx-c-16436d:#a5cfff;--fx-c-fff0ee:#47252d;--fx-c-a72e2e:#ffb9bd;--fx-c-f1f5fa:#222e3f;--fx-c-65768b:#a7bbd2;--fx-c-e5f0ff:#1c3550;--fx-c-104c93:#a6cfff;--fx-c-fff4dd:#422f18;--fx-c-ffebea:#47252e;--fx-c-a32626:#ffb9bd;--fx-c-dce4ee:#38475c;--fx-c-e0e6ed:#35445a;--fx-c-e9f2ff:#233a54;--fx-c-c5d7e9:#3d536b;--fx-c-f3f8fd:#192638;--fx-c-172e4b:#dfebfc;--fx-c-d1ddef:#40546b;--fx-c-506a81:#a9bfd8;--fx-c-fff9:#111a28e8;--fx-c-22598c:#98caff;--fx-c-36131a38:#00000060;--fx-c-455b73:#acbfd5;--fx-c-164c81:#23558b;--fx-c-6942a2:#c9a6ff;--fx-c-f0e7fc:#3b2954;--fx-c-e8f2ff:#223850;--fx-c-f8fbff:#1b283a;--fx-c-14528e:#a5cfff;--fx-c-eef2f7:#253248;--fx-c-34475c:#c0cee0;--fx-c-fde3e5:#512831;--fx-c-8e2132:#ffb6bf;--fx-c-ffebda:#4b2e1a;--fx-c-84420c:#ffca9c;--fx-c-fff3c4:#463916;--fx-c-6e5304:#ffe095;--fx-c-e3f3eb:#203d33;--fx-c-1c6344:#a7e9c5;--fx-c-bfd6e6:#455b74;--fx-c-f4f9fd:#192638;--fx-c-dae5ef:#3a5068;--fx-c-48627a:#afc4dc;--fx-c-133c5c:#b5d9ff;--fx-c-e0eef8:#253950;--fx-c-d4e2ec:#405670;--fx-c-17374d:#dceaf7;--fx-c-eef3f5:#2a3748;--fx-c-dceafa:#263f62;--fx-c-17548a:#acd4ff;--fx-c-f9e6e7:#492a35;--fx-c-9d313a:#ffb6bf;--fx-c-eff5fa:#233346;--fx-c-455f72:#b0c3da;--fx-c-fff1e7:#432a25;--fx-c-953f20:#ffc2a7;--fx-c-753f2a:#f3bfa8;--fx-c-982d38:#ffb7c1;--fx-c-e5c6ca:#7f4b55;--fx-c-e8f2fb:#253b54;--fx-c-174e79:#aed7ff;--fx-c-bbd4e9:#486480;--fx-c-e5f3ed:#25443a;--fx-c-245e47:#b1edca;--fx-c-b7d7c8:#4b7466;--fx-c-f7fbff:#192536;--fx-c-081e3945:#00000072;--fx-c-142a43a8:#03070bc7;--fx-c-143d5e:#c1ddfc;--fx-c-98b4cb:#526881;--fx-c-f7f9fc:#101824;--fx-c-d8e2ed:#35445a;--fx-c-3d556d:#d2e2f4;--fx-c-e7eef6:#26354a;--fx-c-dcecff:#243d5b;--fx-c-124d82:#b8ddff;--fx-c-5c7085:#a5bad1;--fx-c-263d5b:#26374e;--fx-c-526a85:#566e89;--fx-c-18283d28:#00000055;--fx-c-12253e80:#04070cc0;--fx-c-dbe4ef:#35475d;--fx-c-087a66:#55cbb0;--fx-c-ad3950:#ff8799}
+:root[data-fx-theme=dark] a:not(#fxSidebar a){color:var(--fx-c-14528e)}[data-fx-theme=dark] .stop-loss{--line:#ff8c9d}[data-fx-theme=dark] .stop-planner .stop-handle:focus-visible,[data-fx-theme=dark] #stopRefresh:focus-visible{outline-color:var(--fx-focus)}:where(button,a,input,select,summary,textarea):focus-visible{outline:2px solid var(--fx-focus);outline-offset:2px}
+#fxThemeToggle{display:flex;align-items:center;gap:9px;text-align:left;width:100%;min-height:43px;margin-top:10px;padding:7px 9px;background:var(--fx-c-e7eef6,#e7eef6);color:inherit;font-size:.88rem}
+</style><script>(()=>{try{const p=localStorage.getItem('fxRiskTheme');if(p==='dark'||p==='light')document.documentElement.dataset.fxTheme=p;}catch{}})();</script></head><body><nav id="fxSidebar" aria-label="FXツールのメニュー">
 <button type="button" id="fxMenuClose" aria-label="メニューを閉じる">×</button><h2>FXツール</h2>
 <p class="fx-menu-label">取引</p><a href="#entrySection"><span class="fx-menu-icon" aria-hidden="true">＋</span>新規エントリー</a>
 <a href="#stopPlanner"><span class="fx-menu-icon" aria-hidden="true">▤</span>損切りチャート</a>
@@ -139,6 +143,7 @@ body.fx-menu-open #fxMenuOverlay{display:block;position:fixed;inset:0;background
 <a href="#historySettings"><span class="fx-menu-icon" aria-hidden="true">◷</span>決済履歴</a>
 <p class="fx-menu-label">設定</p><a href="#accountSettings"><span class="fx-menu-icon" aria-hidden="true">⚙</span>口座資金・リスク設定</a>
 <a href="#backupSection"><span class="fx-menu-icon" aria-hidden="true">⇩</span>バックアップ</a>
+<button type="button" id="fxThemeToggle" aria-pressed="false"><span class="fx-menu-icon" aria-hidden="true">◐</span>ダークモード</button>
 </nav><div id="fxMenuOverlay" aria-hidden="true"></div><div id="fxLayout"><header id="fxHeader"><div class="fx-header-inner"><button type="button" id="fxMenuToggle" aria-controls="fxSidebar" aria-expanded="false" aria-label="メニューを開く">☰</button><div><h1>FX ロット計算・リスク管理</h1><small>28通貨ペア｜円建て｜1lot = 100,000通貨｜データはこの端末に保存</small></div></div></header><main><details class="fx-menu-target card fold" id="accountSettings"><summary>口座資金・リスク設定</summary><div class="fold-body"><div class="grid"><div class="field"><label>初期口座資金・現金（円）</label><input id="initial" type="number" min="0" step="1"></div><div class="field"><label>初期クレジットボーナス（円）</label><input id="credit" type="number" min="0" step="1" placeholder="例 50000"></div><div class="field"><label>損失許容率</label><select id="risk"></select></div><div class="field"><label for="marginLeverage">適用レバレッジ（倍）</label><select id="marginLeverage"><option value="100">100倍</option><option value="200">200倍</option><option value="300">300倍</option><option value="400">400倍</option><option value="500">500倍</option><option value="600">600倍</option><option value="700">700倍</option><option value="800">800倍</option><option value="900">900倍</option><option value="1000" selected>1,000倍（初期値）</option><option value="1100">1,100倍</option><option value="1200">1,200倍</option><option value="1300">1,300倍</option><option value="1400">1,400倍</option><option value="1500">1,500倍</option><option value="1600">1,600倍</option><option value="1700">1,700倍</option><option value="1800">1,800倍</option><option value="1900">1,900倍</option><option value="2000">2,000倍</option><option value="2100">2,100倍</option><option value="2200">2,200倍</option><option value="2300">2,300倍</option><option value="2400">2,400倍</option><option value="2500">2,500倍</option><option value="2600">2,600倍</option><option value="2700">2,700倍</option><option value="2800">2,800倍</option><option value="2900">2,900倍</option><option value="3000">3,000倍</option></select><p class="note">初期値は1,000倍。取引に適用される倍率が違うときだけ一覧から選んでください。選択はこの端末に保存されます。</p></div></div><div class="grid"><div class="metric"><small>トレード用資金合計（現金＋クレジット）</small><strong id="balanceOut">—</strong></div><div class="metric"><small>許容損失額</small><strong id="allowOut">—</strong></div></div><div class="grid"><div class="metric"><small>現在の現金残高（出金可能額とは限りません）</small><strong id="cashOut">—</strong></div><div class="metric"><small>現在のクレジット残高</small><strong id="creditOut">—</strong></div></div><details class="item" id="creditEditor"><summary style="cursor:pointer;font-weight:700;color:#16436d">クレジットを追加・減額する</summary><p class="note">現在のクレジット残高に加算・減算します。損益履歴には反映しません。初期クレジット欄は開始時の金額として残ります。</p><div class="grid"><div class="field"><label>変更日</label><input id="creditDate" type="date"></div><div class="field"><label>変更種別</label><select id="creditType"><option value="add">追加（＋）</option><option value="subtract">減額（−）</option></select></div><div class="field"><label>変更額（円・正の数）</label><input id="creditAmount" type="number" min="1" step="1" placeholder="例 10000"></div><div class="field"><label>理由・メモ（任意）</label><input id="creditMemo" placeholder="例 入金ボーナス付与"></div></div><button id="addCredit" type="button">クレジットの変更を記録</button><div class="metric"><small>クレジット増減履歴</small><div id="creditHistory" class="small"></div></div></details><p class="note">利益は現金に加算。損失は現金から優先的に差し引き、不足分のみクレジットから差し引きます。一度減ったクレジットは利益で復活しません。トレード用資金＝現在の現金＋現在のクレジット。クレジットは損益に加算せず、出金可能な現金としても扱いません。入出金は初期現金欄を調整し、クレジット増減は上の履歴に記録してください。含み損益は未反映です。</p></div></details><section class="card quick fx-menu-target" id="entrySection"><div class="quick-heading"><h2>新規エントリー</h2><a id="accountJump" href="#accountSettings">資金・リスク設定</a></div><div class="grid quick-inputs"><div class="field"><label for="pair">通貨ペア</label><select id="pair"></select></div><div class="field"><label for="side">売買方向</label><select id="side" required><option value="" disabled>選択してください</option><option value="buy">買い（ロング）</option><option value="sell">売り（ショート）</option></select></div><div class="field"><label for="entry">エントリー価格（建値）</label><input id="entry" type="number" step="any" placeholder="例 155.000"></div><div class="field"><label for="stop">損切り価格</label><input id="stop" type="number" step="any" placeholder="例 154.500"></div></div><div class="field"><label for="entryLot">使用ロット（必須）</label><input id="entryLot" type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="例 0.10" required aria-describedby="entryLotHelp"><p id="entryLotHelp" class="note">0.01 lot刻みで入力。</p></div><div id="fxBox" class="field"><label id="fxLabel">決済通貨/JPY 換算レート</label><div class="row"><input id="fx" type="number" step="any" placeholder="円換算レート"><button id="fetch" type="button">自動取得</button></div><p id="fxStatus" class="note">参考レート。更新日を確認してください。</p></div><section class="margin-panel" aria-labelledby="marginTitle"><div class="margin-heading"><h3 id="marginTitle">証拠金維持率の試算</h3><a id="marginSettingsJump" href="#marginLeverage">レバレッジ設定</a></div>
 <div class="grid"><div class="metric"><small>今回の必要証拠金（概算）</small><strong id="newMargin">—</strong></div><div class="metric margin-rate" id="marginCard" aria-live="polite"><small>エントリー後の推定維持率</small><strong id="marginPct">—</strong><div id="marginBand" class="small"></div></div></div>
 <div class="margin-legend" aria-label="証拠金維持率の色分け"><span class="margin-rate" data-band="red">100%未満</span><span class="margin-rate" data-band="orange">100〜199%台</span><span class="margin-rate" data-band="yellow">200〜299%台</span><span class="margin-rate" data-band="green">300%以上</span></div>
@@ -153,7 +158,7 @@ body.fx-menu-open #fxMenuOverlay{display:block;position:fixed;inset:0;background
 </div>
 <div id="stopPlot" class="stop-plot" hidden>
 <svg id="stopGraph" viewBox="0 0 400 216" preserveAspectRatio="none" aria-hidden="true">
-<path d="M0 36H400 M0 72H400 M0 108H400 M0 144H400 M0 180H400" fill="none" stroke="#dbe4ef" vector-effect="non-scaling-stroke"/>
+<path d="M0 36H400 M0 72H400 M0 108H400 M0 144H400 M0 180H400" fill="none" stroke="var(--fx-c-dbe4ef,#dbe4ef)" vector-effect="non-scaling-stroke"/>
 <g id="stopCandles"></g>
 </svg>
 <div id="stopAxis" class="stop-axis" aria-hidden="true"></div>
@@ -531,7 +536,7 @@ $('export').onclick=()=>{save();const blob=new Blob([JSON.stringify(state,null,2
     const els=[];
     bars.forEach((b,i)=>{
       const x=57+(i+.5)*dx, y1=coord(b.o,s), y2=coord(b.c,s);
-      const color=b.c>=b.o?'#087a66':'#ad3950', w=Math.min(12,dx*.66);
+      const color=b.c>=b.o?'var(--fx-c-087a66,#087a66)':'var(--fx-c-ad3950,#ad3950)', w=Math.min(12,dx*.66);
       els.push(make('line',{x1:x,x2:x,y1:coord(b.h,s),y2:coord(b.l,s),stroke:color,'vector-effect':'non-scaling-stroke'}));
       els.push(make('rect',{x:x-w/2,y:Math.min(y1,y2),width:w,height:Math.max(1.2,Math.abs(y1-y2)),fill:color}));
     });
@@ -863,6 +868,18 @@ $('export').onclick=()=>{save();const blob=new Blob([JSON.stringify(state,null,2
 (()=>{
  const sidebar=document.getElementById('fxSidebar'),toggle=document.getElementById('fxMenuToggle'),close=document.getElementById('fxMenuClose'),main=document.querySelector('#fxLayout main');
  const wide=matchMedia('(min-width:960px)'),body=document.body;
+ const theme=document.getElementById('fxThemeToggle'),root=document.documentElement;
+ function syncTheme(){
+  const dark=root.dataset.fxTheme==='dark';
+  theme.setAttribute('aria-pressed',String(dark));theme.querySelector('span').textContent=dark?'☾':'☀';
+  document.querySelector('meta[name="theme-color"]').content=dark?'#111827':'#14263e';
+ }
+ theme.addEventListener('click',()=>{
+  root.dataset.fxTheme=root.dataset.fxTheme==='dark'?'light':'dark';
+  try{localStorage.setItem('fxRiskTheme',root.dataset.fxTheme);}catch{}
+  syncTheme();
+ });
+ syncTheme();
  const links=Array.from(sidebar.querySelectorAll('a[href^="#"]')),targets=new Map(links.map(link=>[link.hash.slice(1),link]));
  function updateMenu(){
   const modal=!wide.matches&&body.classList.contains('fx-menu-open');
