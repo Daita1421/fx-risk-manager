@@ -138,6 +138,8 @@ body.fx-menu-open #fxMenuOverlay{display:block;position:fixed;inset:0;background
 .fx-fold-footer button{min-height:44px;padding:8px 14px}
 @media(max-width:560px){.fx-fold-footer button{width:100%}}
 details>summary{scroll-margin-block-start:88px}
+.fx-fold-footer[hidden]{display:none}
+.fx-fold-end{height:0;min-height:0;margin:0;padding:0}
 </style><script>(()=>{try{const p=localStorage.getItem('fxRiskTheme');if(p==='dark'||p==='light')document.documentElement.dataset.fxTheme=p;}catch{}})();</script></head><body><nav id="fxSidebar" aria-label="FXツールのメニュー">
 <button type="button" id="fxMenuClose" aria-label="メニューを閉じる">×</button><h2>FXツール</h2>
 <p class="fx-menu-label">取引</p><a href="#entrySection"><span class="fx-menu-icon" aria-hidden="true">＋</span>新規エントリー</a>
@@ -937,13 +939,29 @@ $('export').onclick=()=>{save();const blob=new Blob([JSON.stringify(state,null,2
 })();
 </script><script>
 (()=>{
- const main=document.querySelector('#fxLayout main'),historyList=document.getElementById('history');
+ const main=document.querySelector('#fxLayout main'), historyList=document.getElementById('history');
+ const header=document.getElementById('fxHeader'), viewport=window.visualViewport;
+ let pending=0;
+ function updateFooters(){
+  pending=0;
+  const room=Math.max(0,(viewport?.height||window.innerHeight)-header.getBoundingClientRect().height);
+  const readings=[];
+  for(const details of main.querySelectorAll('details[open]')){
+   const footer=details.querySelector(':scope > .fx-fold-footer');
+   const heading=details.querySelector(':scope > summary');
+   const marker=footer?.previousElementSibling;
+   if(!marker||!heading?.getClientRects().length)continue;
+   readings.push([footer,marker.getBoundingClientRect().top-heading.getBoundingClientRect().top<=room]);
+  }
+  for(const [footer,hide] of readings)if(footer.hidden!==hide)footer.hidden=hide;
+ }
+ function schedule(){if(!pending)pending=requestAnimationFrame(updateFooters);}
  function addFooter(details){
   if(details.querySelector(':scope > .fx-fold-footer'))return;
   const heading=details.querySelector(':scope > summary');
   if(!heading)return;
-  const footer=document.createElement('div');
-  footer.className='fx-fold-footer';
+  const footer=document.createElement('div');footer.className='fx-fold-footer';footer.hidden=true;
+  const marker=document.createElement('div');marker.className='fx-fold-end';marker.setAttribute('aria-hidden','true');
   const button=document.createElement('button');
   button.type='button';button.className='secondary';button.textContent='⌃ 閉じる';
   const title=heading.textContent.trim();
@@ -953,11 +971,15 @@ $('export').onclick=()=>{save();const blob=new Blob([JSON.stringify(state,null,2
    heading.focus({preventScroll:true});
    heading.scrollIntoView({block:'nearest',inline:'nearest'});
   });
-  footer.append(button);details.append(footer);
+  footer.append(button);details.append(marker,footer);
  }
  main.querySelectorAll('details').forEach(addFooter);
  if(historyList){
-  new MutationObserver(()=>historyList.querySelectorAll('details').forEach(addFooter)).observe(historyList,{childList:true});
+  new MutationObserver(()=>{historyList.querySelectorAll('details').forEach(addFooter);schedule();}).observe(historyList,{childList:true});
  }
+ main.addEventListener('toggle',schedule,true);
+ window.addEventListener('resize',schedule);viewport?.addEventListener('resize',schedule);
+ const size=new ResizeObserver(schedule);size.observe(main);size.observe(header);
+ schedule();
 })();
 </script></body></html>
