@@ -951,7 +951,7 @@ $('export').onclick=()=>{save();const blob=new Blob([JSON.stringify(state,null,2
    const heading=details.querySelector(':scope > summary');
    const marker=footer?.previousElementSibling;
    if(!marker||!heading?.getClientRects().length)continue;
-   readings.push([footer,marker.getBoundingClientRect().top-heading.getBoundingClientRect().top<=room]);
+   readings.push([footer,details.id!=='splitWorkbench'&&marker.getBoundingClientRect().top-heading.getBoundingClientRect().top<=room]);
   }
   for(const [footer,hide] of readings)if(footer.hidden!==hide)footer.hidden=hide;
  }
