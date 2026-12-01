@@ -133,6 +133,11 @@ body.fx-menu-open #fxMenuOverlay{display:block;position:fixed;inset:0;background
 :root{color-scheme:light;--fx-focus:#2869a6}[data-fx-theme=dark]{color-scheme:dark;--fx-surface:#182233;--fx-focus:#a2cbfa;--fx-c-125397:#abd3ff;--fx-c-223950:#d8e6f6;--fx-c-522887:#dec3ff;--fx-c-526980:#a9bfd8;--fx-c-617187:#a7b7cc;--fx-c-805200:#ffd489;--fx-c-975022:#f4bd90;--fx-c-14263e:#111827;--fx-c-18263a:#e6edf6;--fx-c-eef2f6:#0c111b;--fx-c-172b4210:#00000026;--fx-c-53647b:#adc0d5;--fx-c-cad4e0:#4c5d74;--fx-c-1762b0:#2466a8;--fx-c-e8eff7:#26364b;--fx-c-16436d:#a5cfff;--fx-c-fff0ee:#47252d;--fx-c-a72e2e:#ffb9bd;--fx-c-f1f5fa:#222e3f;--fx-c-65768b:#a7bbd2;--fx-c-e5f0ff:#1c3550;--fx-c-104c93:#a6cfff;--fx-c-fff4dd:#422f18;--fx-c-ffebea:#47252e;--fx-c-a32626:#ffb9bd;--fx-c-dce4ee:#38475c;--fx-c-e0e6ed:#35445a;--fx-c-e9f2ff:#233a54;--fx-c-c5d7e9:#3d536b;--fx-c-f3f8fd:#192638;--fx-c-172e4b:#dfebfc;--fx-c-d1ddef:#40546b;--fx-c-506a81:#a9bfd8;--fx-c-fff9:#111a28e8;--fx-c-22598c:#98caff;--fx-c-36131a38:#00000060;--fx-c-455b73:#acbfd5;--fx-c-164c81:#23558b;--fx-c-6942a2:#c9a6ff;--fx-c-f0e7fc:#3b2954;--fx-c-e8f2ff:#223850;--fx-c-f8fbff:#1b283a;--fx-c-14528e:#a5cfff;--fx-c-eef2f7:#253248;--fx-c-34475c:#c0cee0;--fx-c-fde3e5:#512831;--fx-c-8e2132:#ffb6bf;--fx-c-ffebda:#4b2e1a;--fx-c-84420c:#ffca9c;--fx-c-fff3c4:#463916;--fx-c-6e5304:#ffe095;--fx-c-e3f3eb:#203d33;--fx-c-1c6344:#a7e9c5;--fx-c-bfd6e6:#455b74;--fx-c-f4f9fd:#192638;--fx-c-dae5ef:#3a5068;--fx-c-48627a:#afc4dc;--fx-c-133c5c:#b5d9ff;--fx-c-e0eef8:#253950;--fx-c-d4e2ec:#405670;--fx-c-17374d:#dceaf7;--fx-c-eef3f5:#2a3748;--fx-c-dceafa:#263f62;--fx-c-17548a:#acd4ff;--fx-c-f9e6e7:#492a35;--fx-c-9d313a:#ffb6bf;--fx-c-eff5fa:#233346;--fx-c-455f72:#b0c3da;--fx-c-fff1e7:#432a25;--fx-c-953f20:#ffc2a7;--fx-c-753f2a:#f3bfa8;--fx-c-982d38:#ffb7c1;--fx-c-e5c6ca:#7f4b55;--fx-c-e8f2fb:#253b54;--fx-c-174e79:#aed7ff;--fx-c-bbd4e9:#486480;--fx-c-e5f3ed:#25443a;--fx-c-245e47:#b1edca;--fx-c-b7d7c8:#4b7466;--fx-c-f7fbff:#192536;--fx-c-081e3945:#00000072;--fx-c-142a43a8:#03070bc7;--fx-c-143d5e:#c1ddfc;--fx-c-98b4cb:#526881;--fx-c-f7f9fc:#101824;--fx-c-d8e2ed:#35445a;--fx-c-3d556d:#d2e2f4;--fx-c-e7eef6:#26354a;--fx-c-dcecff:#243d5b;--fx-c-124d82:#b8ddff;--fx-c-5c7085:#a5bad1;--fx-c-263d5b:#26374e;--fx-c-526a85:#566e89;--fx-c-18283d28:#00000055;--fx-c-12253e80:#04070cc0;--fx-c-dbe4ef:#35475d;--fx-c-087a66:#55cbb0;--fx-c-ad3950:#ff8799}
 :root[data-fx-theme=dark] a:not(#fxSidebar a){color:var(--fx-c-14528e)}[data-fx-theme=dark] .stop-loss{--line:#ff8c9d}[data-fx-theme=dark] .stop-planner .stop-handle:focus-visible,[data-fx-theme=dark] #stopRefresh:focus-visible{outline-color:var(--fx-focus)}:where(button,a,input,select,summary,textarea):focus-visible{outline:2px solid var(--fx-focus);outline-offset:2px}
 #fxThemeToggle{display:flex;align-items:center;gap:9px;text-align:left;width:100%;min-height:43px;margin-top:10px;padding:7px 9px;background:var(--fx-c-e7eef6,#e7eef6);color:inherit;font-size:.88rem}
+
+.fx-fold-footer{display:flex;justify-content:flex-end;margin-top:12px;padding-top:8px;border-top:1px solid var(--fx-c-e0e6ed,#e0e6ed)}
+.fx-fold-footer button{min-height:44px;padding:8px 14px}
+@media(max-width:560px){.fx-fold-footer button{width:100%}}
+details>summary{scroll-margin-block-start:88px}
 </style><script>(()=>{try{const p=localStorage.getItem('fxRiskTheme');if(p==='dark'||p==='light')document.documentElement.dataset.fxTheme=p;}catch{}})();</script></head><body><nav id="fxSidebar" aria-label="FXツールのメニュー">
 <button type="button" id="fxMenuClose" aria-label="メニューを閉じる">×</button><h2>FXツール</h2>
 <p class="fx-menu-label">取引</p><a href="#entrySection"><span class="fx-menu-icon" aria-hidden="true">＋</span>新規エントリー</a>
@@ -929,5 +934,30 @@ $('export').onclick=()=>{save();const blob=new Blob([JSON.stringify(state,null,2
  addEventListener('hashchange',route);
  updateMenu();route();
  if(targets.has(location.hash.slice(1)))requestAnimationFrame(()=>document.getElementById(location.hash.slice(1))?.scrollIntoView({block:'start'}));
+})();
+</script><script>
+(()=>{
+ const main=document.querySelector('#fxLayout main'),historyList=document.getElementById('history');
+ function addFooter(details){
+  if(details.querySelector(':scope > .fx-fold-footer'))return;
+  const heading=details.querySelector(':scope > summary');
+  if(!heading)return;
+  const footer=document.createElement('div');
+  footer.className='fx-fold-footer';
+  const button=document.createElement('button');
+  button.type='button';button.className='secondary';button.textContent='⌃ 閉じる';
+  const title=heading.textContent.trim();
+  button.setAttribute('aria-label',title?title+'を閉じる':'この欄を閉じる');
+  button.addEventListener('click',()=>{
+   details.open=false;
+   heading.focus({preventScroll:true});
+   heading.scrollIntoView({block:'nearest',inline:'nearest'});
+  });
+  footer.append(button);details.append(footer);
+ }
+ main.querySelectorAll('details').forEach(addFooter);
+ if(historyList){
+  new MutationObserver(()=>historyList.querySelectorAll('details').forEach(addFooter)).observe(historyList,{childList:true});
+ }
 })();
 </script></body></html>
