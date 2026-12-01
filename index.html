@@ -593,7 +593,7 @@ $('export').onclick=()=>{save();const blob=new Blob([JSON.stringify({...state,_f
   function compactShortChart(){return plot.clientWidth<430&&tf<=5;}
   function visibleBars(){
     if(plot.clientWidth>=430)return candles;
-    const count=compactShortChart()?Math.max(18,Math.min(28,Math.floor(plot.clientWidth/14))):40;
+    const count=compactShortChart()?Math.max(28,Math.min(44,Math.floor(plot.clientWidth/8.5))):40;
     return candles.slice(-count);
   }
   function draw(s,bars=[]){
@@ -608,9 +608,9 @@ $('export').onclick=()=>{save();const blob=new Blob([JSON.stringify({...state,_f
     const els=[];
     bars.forEach((b,i)=>{
       const x=57+(i+.5)*dx, y1=coord(b.o,s), y2=coord(b.c,s);
-      const color=b.c>=b.o?'var(--fx-c-087a66,#087a66)':'var(--fx-c-ad3950,#ad3950)', w=Math.min(compact?16:12,dx*(compact?.80:.66));
+      const color=b.c>=b.o?'var(--fx-c-087a66,#087a66)':'var(--fx-c-ad3950,#ad3950)', w=Math.min(12,dx*(compact?.62:.66));
       els.push(make('line',{x1:x,x2:x,y1:coord(b.h,s),y2:coord(b.l,s),stroke:color,'vector-effect':'non-scaling-stroke'}));
-      els.push(make('rect',{x:x-w/2,y:Math.min(y1,y2),width:w,height:Math.max(compact?2.2:1.2,Math.abs(y1-y2)),fill:color}));
+      els.push(make('rect',{x:x-w/2,y:Math.min(y1,y2),width:w,height:Math.max(compact?1.7:1.2,Math.abs(y1-y2)),fill:color}));
     });
     candleGroup.replaceChildren(...els);
     times.replaceChildren(...[bars[0].t,bars.at(-1).t].map(t=>{const el=document.createElement('span');el.textContent=stamp(t,mode==='csv')+(mode==='csv'?'':' JST');return el;}));
