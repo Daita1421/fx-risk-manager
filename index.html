@@ -1,4 +1,11 @@
 <!doctype html><html lang="ja"><head><link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" href="fx_chart_icon.png"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#14263e"><title>FXロット計算・リスク管理ツール 正式版 Ver.1.0</title><style>:root{font-family:system-ui,-apple-system,sans-serif;color:var(--fx-c-18263a,#18263a);background:var(--fx-c-eef2f6,#eef2f6)}*{box-sizing:border-box}body{margin:0}header{background:var(--fx-c-14263e,#14263e);color:white;padding:20px 16px}header h1{margin:0;font-size:22px}header small{color:#cbd8e7}main{max-width:850px;margin:auto;padding:12px 12px 50px}.card{background:var(--fx-surface,white);border-radius:15px;padding:17px;margin:12px 0;box-shadow:0 2px 12px var(--fx-c-172b4210,#172b4210)}h2{font-size:18px;margin:0 0 14px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}label{display:block;font-size:12px;font-weight:650;color:var(--fx-c-53647b,#53647b);margin-bottom:5px}input,select,button{font:inherit}input,select{width:100%;border:1px solid var(--fx-c-cad4e0,#cad4e0);border-radius:9px;padding:11px;background:var(--fx-surface,white);color:var(--fx-c-18263a,#18263a);min-width:0}button{border:0;background:var(--fx-c-1762b0,#1762b0);color:white;border-radius:10px;padding:11px 14px;font-weight:700;cursor:pointer}button.secondary{background:var(--fx-c-e8eff7,#e8eff7);color:var(--fx-c-16436d,#16436d)}button.danger{background:var(--fx-c-fff0ee,#fff0ee);color:var(--fx-c-a72e2e,#a72e2e)}button:disabled{opacity:.5}.field{margin-bottom:12px}.metric{background:var(--fx-c-f1f5fa,#f1f5fa);border-radius:10px;padding:12px}.metric small{display:block;color:var(--fx-c-65768b,#65768b);font-size:12px}.metric strong{font-size:20px;overflow-wrap:anywhere}.hero{background:var(--fx-c-e5f0ff,#e5f0ff);padding:16px;border-radius:12px;text-align:center}.hero strong{font-size:33px;color:var(--fx-c-104c93,#104c93)}.note{font-size:12px;color:var(--fx-c-617187,#617187);line-height:1.6}.warn{background:var(--fx-c-fff4dd,#fff4dd);color:var(--fx-c-805200,#805200);padding:11px;border-radius:9px;font-size:13px;margin:10px 0}.err{background:var(--fx-c-ffebea,#ffebea);color:var(--fx-c-a32626,#a32626);padding:11px;border-radius:9px;font-size:13px;margin:10px 0}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.row>*{flex:1}.item{border:1px solid var(--fx-c-dce4ee,#dce4ee);border-radius:10px;padding:12px;margin:8px 0}.item p{margin:6px 0}.small{font-size:13px}hr{border:0;border-top:1px solid var(--fx-c-e0e6ed,#e0e6ed);margin:16px 0}.tag{font-size:12px;background:var(--fx-c-e9f2ff,#e9f2ff);padding:4px 8px;border-radius:30px;color:var(--fx-c-125397,#125397)}.hidden{display:none!important}@media(max-width:440px){.grid3{grid-template-columns:1fr 1fr}.metric strong{font-size:17px}header h1{font-size:20px}} </style><style>
+.stop-method{margin:14px 0}
+.stop-method h3{margin:0 0 8px;font-size:1rem}
+.stop-method-buttons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.stop-method-buttons button{margin:0;min-height:44px;padding:8px 4px;font-size:clamp(.85rem,3.6vw,1rem);line-height:1.2}
+.stop-method-buttons button[aria-pressed=true]{border:2px solid var(--fx-c-16436d,#16436d);color:var(--fx-c-16436d,#16436d);font-weight:800}
+.stop-method > details{margin:8px 0}
+.stop-method-ready > details:not([open]){display:none}
 .stop-planner{border:1px solid var(--fx-c-c5d7e9,#c5d7e9);border-radius:12px;background:var(--fx-c-f3f8fd,#f3f8fd);margin:14px 0;padding:12px;color:var(--fx-c-172e4b,#172e4b)}
 .stop-planner summary{cursor:pointer;font-weight:750;color:var(--fx-c-16436d,#16436d);min-height:32px}
 .stop-tools{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:8px 0}
@@ -173,7 +180,12 @@ details>summary{scroll-margin-block-start:88px}
 <div class="margin-legend" aria-label="証拠金維持率の色分け"><span class="margin-rate" data-band="red">100%未満</span><span class="margin-rate" data-band="orange">100〜199%台</span><span class="margin-rate" data-band="yellow">200〜299%台</span><span class="margin-rate" data-band="green">300%以上</span></div>
 <p class="note" id="marginAssumption"></p><p class="note" id="marginStatus"></p>
 <details id="marginExisting"><summary>保有中の取引がある場合：MT4の数値を入力</summary><div class="grid"><div class="field"><label for="marginEquity">現在の有効証拠金（円）</label><input id="marginEquity" type="number" step="any" inputmode="decimal" autocomplete="off"></div><div class="field"><label for="marginUsed">現在の使用証拠金（円）</label><input id="marginUsed" type="number" min="0" step="any" inputmode="decimal" autocomplete="off"></div></div><p class="note">MT4の同じ時点の数値を入力。未入力のまま試算する場合、既存ポジションはないと仮定します。</p></details>
-</section><details id="stopPlanner" class="fx-menu-target stop-planner"><summary>チャートで損切りを調整</summary><div class="stop-chart-pair"><small>通貨ペア</small><strong id="stopChartPair"></strong></div><div class="stop-chart-tools" role="group" aria-label="ローソク足の時間足">
+</section><section class="stop-method" aria-labelledby="stopMethodTitle"><h3 id="stopMethodTitle">損切りラインを決める</h3>
+<div class="stop-method-buttons" role="group" aria-label="損切りラインの決め方">
+<button type="button" class="secondary" id="stopMethodChart" aria-controls="stopPlanner" aria-pressed="true">チャートで決める</button>
+<button type="button" class="secondary" id="stopMethodReverse" aria-controls="reverseSection" aria-pressed="false">金額から逆算</button>
+</div>
+<details id="stopPlanner" class="fx-menu-target stop-planner" name="stop-method" open><summary>チャートで損切りを調整</summary><div class="stop-chart-pair"><small>通貨ペア</small><strong id="stopChartPair"></strong></div><div class="stop-chart-tools" role="group" aria-label="ローソク足の時間足">
 <button type="button" class="secondary" data-tf="1" aria-pressed="false">1分</button>
 <button type="button" class="secondary" data-tf="5" aria-pressed="false">5分</button>
 <button type="button" class="secondary" data-tf="30" aria-pressed="false">30分</button>
@@ -214,14 +226,16 @@ details>summary{scroll-margin-block-start:88px}
 <div class="row"><input id="stopApiKey" type="password" autocomplete="off" autocapitalize="none" spellcheck="false"><button type="button" id="stopConnect">取得</button></div>
 <div class="stop-tools"><button id="copyStop" class="secondary" type="button" disabled>損切り価格をコピー</button><span id="copyStopStatus" class="note" role="status"></span></div>
 </details>
-<details class="quick-fold"><summary>計算の内訳</summary><div class="grid3"><div class="metric"><small>取引数量</small><strong id="qtyOut">—</strong></div><div class="metric"><small>想定損失率</small><strong id="lossPct">—</strong></div><div class="metric"><small>今回の未使用許容額</small><strong id="remainOut">—</strong></div><div class="metric"><small>許容額との差額</small><strong id="diffOut">—</strong></div></div></details><div class="quick-actions"><button type="button" id="addSingle">保有ポジションに記録</button><p class="note" id="entrySaved" role="status"></p></div><p class="note">追加したポジションは保有中としてリスク合算されます。実際の発注は行いません。</p><details class="quick-fold fx-menu-target" id="reverseSection"><summary>損切りライン逆算</summary>
+<details class="quick-fold fx-menu-target" id="reverseSection" name="stop-method"><summary>損切りライン逆算</summary>
 <div class="grid">
 <div class="metric"><small>新規エントリーの使用ロット</small><strong id="reverseLot">—</strong></div>
 <div class="field"><label for="reverseYen">許容損失額（円）</label><input id="reverseYen" type="number" min="1" step="1" inputmode="numeric" placeholder="例 3000"></div>
 </div>
 <div class="metric"><small>この金額を上限にした損切り価格の目安</small><strong id="reverseStop">—</strong><div class="note" id="reverseStatus"></div></div>
 <p class="note">建値と使用ロットを指定して、ここに許容損失額（円）を入力してください。逆算結果は目安で、入力済みの損切り価格やロットは変更しません。手数料・スプレッド・スリッページは含みません。</p>
-</details><details class="fx-menu-target quick-fold split-workbench" id="splitWorkbench"><summary>分割エントリー計算</summary>
+</details>
+</section>
+<details class="quick-fold"><summary>計算の内訳</summary><div class="grid3"><div class="metric"><small>取引数量</small><strong id="qtyOut">—</strong></div><div class="metric"><small>想定損失率</small><strong id="lossPct">—</strong></div><div class="metric"><small>今回の未使用許容額</small><strong id="remainOut">—</strong></div><div class="metric"><small>許容額との差額</small><strong id="diffOut">—</strong></div></div></details><div class="quick-actions"><button type="button" id="addSingle">保有ポジションに記録</button><p class="note" id="entrySaved" role="status"></p></div><p class="note">追加したポジションは保有中としてリスク合算されます。実際の発注は行いません。</p><details class="fx-menu-target quick-fold split-workbench" id="splitWorkbench"><summary>分割エントリー計算</summary>
 <p class="note" id="splitContext"></p>
 <div class="split-controls">
 <div class="field"><label for="splitCount">分割回数</label><select id="splitCount"><option value="2">2回</option><option value="3" selected>3回</option></select></div>
@@ -958,7 +972,18 @@ $('export').onclick=()=>{save();const blob=new Blob([JSON.stringify({...state,_f
     if(mode==='csv'&&!localSeries.has(renderedPair))mode='auto';
     load();soon();
   });
-  if(planner.open)load();else planner.open=true;
+  const reversePanel=$('reverseSection'),methodChart=$('stopMethodChart'),methodReverse=$('stopMethodReverse');
+  const syncStopMethod=()=>{
+    methodChart.setAttribute('aria-pressed',String(planner.open));
+    methodReverse.setAttribute('aria-pressed',String(reversePanel.open));
+  };
+  methodChart.onclick=()=>{planner.open=true;syncStopMethod();};
+  methodReverse.onclick=()=>{reversePanel.open=true;syncStopMethod();};
+  planner.addEventListener('toggle',syncStopMethod);
+  reversePanel.addEventListener('toggle',syncStopMethod);
+  planner.parentElement.classList.add('stop-method-ready');
+  syncStopMethod();
+  if(planner.open)load();
   $('accountJump').addEventListener('click',()=>{$('accountSettings').open=true;});
   $('marginSettingsJump').addEventListener('click',()=>{$('accountSettings').open=true;});
   for(const id of ['entry','stop','side','pair']){
