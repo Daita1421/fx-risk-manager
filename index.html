@@ -405,11 +405,13 @@ $('splitChartJump').addEventListener('click',()=>{$('stopPlanner').open=true;});
 for(const id of ['splitCount','split1','split2','split3','weight1','weight2','weight3','splitStop']){
  $(id).addEventListener('input',()=>{$('splitSaved').textContent='';});
 }
-function entryReason(p){return typeof p?.entryReason==='string'?p.entryReason.trim():'';}
+const emptyReasonMessage='エントリー根拠は記録されていません。';
+function entryReason(p){const value=typeof p?.entryReason==='string'?p.entryReason.trim():'';return value===emptyReasonMessage?'':value;}
 let reasoningPositionId=null,reasonHistoryId=null;
-const reasonDialog=$('entryReasonDialog'),reasonField=$('entryReasonText');
+const reasonDialog=$('entryReasonDialog'),reasonField=$('entryReasonText'),reasonExample=reasonField.placeholder;
 function setEntryReasonMode(review){
  reasonField.readOnly=review;
+ reasonField.placeholder=review?'':reasonExample;
  $('entryReasonSave').hidden=review;
  $('entryReasonCancel').textContent=review?'閉じる':'キャンセル';
  $('entryReasonHint').textContent=review?'決済時に残した根拠を表示しています。':'保存した根拠は決済後も履歴から確認できます。';
@@ -423,7 +425,8 @@ function viewHistoryReason(id){
  setEntryReasonMode(true);
  const p=h.trade;
  $('entryReasonContext').textContent=(h.date||'日付不明')+' 決済'+(p?' ／ '+p.pair+' ／ '+(p.side==='buy'?'買い':p.side==='sell'?'売り':'方向未設定')+' ／ '+num(n(p.lot))+' lot':'');
- reasonField.value=entryReason(p)||'エントリー根拠は記録されていません。';
+ reasonField.value=entryReason(p);
+ if(!reasonField.value)$('entryReasonHint').textContent=emptyReasonMessage;
  reasonDialog.showModal();
  $('entryReasonCancel').focus();
 }
@@ -450,7 +453,7 @@ $('entryReasonForm').onsubmit=e=>{
  if(reasonHistoryId!==null)return;
  const p=state.positions.find(item=>item.id===reasoningPositionId);
  if(!p){$('entryReasonError').textContent='このポジションは見つかりません。';return;}
- const before=p.entryReason,value=reasonField.value.trim();
+ const before=p.entryReason,value=entryReason({entryReason:reasonField.value});
  if(value)p.entryReason=value;else delete p.entryReason;
  try{save();}catch{if(before===undefined)delete p.entryReason;else p.entryReason=before;$('entryReasonError').textContent='保存できませんでした。入力は残しています。';return;}
  renderPositions();reasonDialog.close();
