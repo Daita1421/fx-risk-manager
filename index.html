@@ -234,7 +234,7 @@ details>summary{scroll-margin-block-start:88px}
 <div class="field"><label for="reverseYen">許容損失額（円）</label><input id="reverseYen" type="number" min="1" step="1" inputmode="numeric" placeholder="例 3000"></div>
 </div>
 <div class="metric"><small>この金額を上限にした損切り価格の目安</small><strong id="reverseStop">—</strong><div class="note" id="reverseStatus"></div></div>
-<details class="stop-chart-setup"><summary>逆算の説明</summary><p class="note">建値・使用ロット・許容損失額から出す目安です。入力済みの損切り価格やロットは変更しません。手数料・スプレッド・スリッページは含みません。</p></details>
+<details class="stop-chart-setup"><summary>逆算の説明</summary><p class="note">有効な金額を入力すると新規エントリーの損切り価格に反映します。使用ロットは変更しません。損切り価格を手動で変更すると、自動反映は止まります。手数料・スプレッド・スリッページは含みません。</p></details>
 </details>
 </section>
 <div class="quick-result" aria-label="ロット計算結果">
@@ -329,7 +329,20 @@ function save(){ids.forEach(id=>state[id]=$(id).value);localStorage.setItem(key,
  const candidate=(isBuy?Math.ceil(ticks-eps):Math.floor(ticks+eps))/factor;
  return candidate>0&&(isBuy?candidate<entry:candidate>entry)?candidate:NaN;
 }
-for(const id of ['reverseYen','marginEquity','marginUsed'])$(id).addEventListener('input',()=>refresh());
+let reverseArmed=false, applyingReverse=false;
+function resetReverseAmount(){reverseArmed=false;$('reverseYen').value='';}
+function applyReverseStop(){
+ if(!reverseArmed||!Number.isFinite(calc?.reverse))return;
+ const field=$('stop'),value=calc.reverse.toFixed(calc.quote==='JPY'?3:5);
+ if(field.value===value)return;
+ applyingReverse=true;
+ try{field.value=value;field.dispatchEvent(new Event('input',{bubbles:true}));}finally{applyingReverse=false;}
+}
+$('reverseYen').addEventListener('input',()=>{
+ reverseArmed=Number.isSafeInteger(n($('reverseYen').value))&&n($('reverseYen').value)>0;
+ refresh();applyReverseStop();
+});
+for(const id of ['marginEquity','marginUsed'])$(id).addEventListener('input',()=>refresh());
 function renderMargin(entry,lots,fx,balance,accountOK){
  const lev=$('marginLeverage'), equity=$('marginEquity'), used=$('marginUsed'), card=$('marginCard');
  const clear=id=>$(id).textContent='—';clear('newMargin');clear('marginPct');$('marginBand').textContent='';card.removeAttribute('data-band');
@@ -525,7 +538,7 @@ $('closeTradeForm').onsubmit=e=>{
  state.positions=state.positions.filter(x=>x.id!==p.id);closeTradeDialog.close();refresh();
 };
 function renderHistory(){const total=state.history.reduce((a,h)=>a+n(h.pnl),0),account=ledger();$('historyBalance').textContent=money(account.cash);$('historyTradingBalance').textContent=money(account.total);$('historyTotal').textContent=money(total);const sorted=state.history.map((h,i)=>({...h,_index:i})).sort((a,b)=>String(a.date||'').localeCompare(String(b.date||''))||a._index-b._index);const balances=account.snapshots;$('history').innerHTML=state.history.length?sorted.reverse().map(h=>{const p=h.trade;return `<details class="item"><summary><b>${esc(h.date||'日付不明')}</b>　${money(n(h.pnl))}　<small>決済後 現金 ${money(balances[h.id]?.cash)} ／ クレジット ${money(balances[h.id]?.credit)} ／ 合計 ${money(balances[h.id]?.total)}</small>${p?'　'+esc(p.pair):''}</summary><div style="padding-top:10px">${Number.isFinite(h.tradePnl)&&Number.isFinite(h.swap)?`<p class="small">売買損益：${money(h.tradePnl)} ／ スワップ：${money(h.swap)}<br><b>合計確定損益：${money(n(h.pnl))}</b></p>`:'' }<p class="small">メモ：${esc(h.memo||'なし')}</p>${p?`<p class="small">通貨ペア：${esc(p.pair)} ／ ${p.side==='buy'?'買い':'売り'}<br>エントリー価格：${esc(p.entry)} ／ 損切り価格：${esc(p.stop)}<br>ロット数：${num(n(p.lot))} lot ／ 通貨数量：${num(n(p.lot)*100000,0)}<br>登録時の許容損失率：${p.riskPct==null?'不明':esc(p.riskPct)+'%'}<br>登録時の想定損失：${money(n(p.risk))}<br>登録時の円換算レート：${num(n(p.fx),5)}</p>`:'<p class="small">手動登録のため、エントリー詳細は記録されていません。</p>'}<div class="position-reason"><button type="button" data-history-reason="${esc(h.id)}" data-has-note="${!!entryReason(p)}">エントリー根拠を振り返る</button></div><button class="danger" data-history="${esc(h.id)}">履歴を削除</button></div></details>`}).join(''):'<p class="note">決済履歴はまだありません。</p>'}
-function clearNewEntry(){['entry','stop','fx','entryLot','marginEquity','marginUsed','split1','split2','split3'].forEach(id=>$(id).value='');$('fxStatus').textContent='新規エントリー用に入力欄をクリアしました。';}
+function clearNewEntry(){resetReverseAmount();['entry','stop','fx','entryLot','marginEquity','marginUsed','split1','split2','split3'].forEach(id=>$(id).value='');$('fxStatus').textContent='新規エントリー用に入力欄をクリアしました。';}
 function addPosition(entry,lot){const c=calc;if(!c.ready||!Number.isFinite(lot)||lot<.01)return;state.positions.push({id:crypto.randomUUID(),pair:$('pair').value,side:c.side,entry,stop:c.stop,fx:c.fx,lot,riskPct:n($('risk').value),risk:lot*100000*Math.abs(entry-c.stop)*c.fx});clearNewEntry();refresh()}
 $('addCredit').onclick=()=>{const value=n($('creditAmount').value),date=$('creditDate').value,type=$('creditType').value;if(!valid($('creditAmount').value)||!Number.isInteger(value)||value<=0||!date)return alert('日付と1円以上の整数額を入力してください。');const delta=type==='subtract'?-value:value;const current=ledger().credit;if(current+delta<0)return alert('クレジット残高がマイナスになる減額はできません。');state.creditHistory.push({id:crypto.randomUUID(),date,amount:delta,memo:$('creditMemo').value});$('creditAmount').value='';$('creditMemo').value='';$('creditEditor').open=false;refresh()};$('creditHistory').onclick=e=>{const el=e.target.closest('[data-credit-delete]');if(!el)return;const row=state.creditHistory.find(h=>h.id===el.dataset.creditDelete);if(!row)return;const current=ledger().credit;if(current-n(row.amount)<0)return alert('この追加を取り消すとクレジットがマイナスになります。先に後続の減額を取り消してください。');if(confirm('このクレジット変更履歴を取り消しますか？')){state.creditHistory=state.creditHistory.filter(h=>h.id!==row.id);refresh()}};$('addSingle').onclick=()=>{if(!calc.ready||!Number.isFinite(calc.lots)||calc.lots<.01||!Number.isFinite(calc.loss))return alert('計算条件と使用ロットを確認してください。');if(calc.overBudget&&!confirm('想定損失が設定した許容額を超えています。ツールに記録しますか？（実際の発注は行いません）'))return;addPosition(calc.entry,calc.lots);$('entrySaved').textContent='保有ポジションに記録しました。続けて次のエントリーを入力できます。'};$('addSplit').onclick=()=>{
  const rows=calc?.splits;
@@ -543,8 +556,9 @@ function cancelFxLookup(){
  $('fetch').disabled=false;
 }
 ids.forEach(id=>$(id).addEventListener('input',()=>{
+ if(id==='stop'&&!applyingReverse)reverseArmed=false;
  if(id==='pair'&&$('pair').value!==state.pair){
-  cancelFxLookup();
+  cancelFxLookup();resetReverseAmount();
   ['side','entry','stop','entryLot','fx','split1','split2','split3'].forEach(field=>$(field).value='');
   $('fxStatus').textContent='通貨ペア変更：必要ならレートを再取得してください。';
  }else if(id==='fx'){
@@ -552,6 +566,7 @@ ids.forEach(id=>$(id).addEventListener('input',()=>{
   $('fxStatus').textContent='円換算レート：手入力';
  }
  refresh();
+ if(['entry','entryLot','side','fx'].includes(id))applyReverseStop();
 }));
 $('fetch').onclick=async()=>{
  const pair=$('pair').value,quote=pair.split('/')[1];
@@ -572,7 +587,7 @@ $('fetch').onclick=async()=>{
   if(!Number.isFinite(rate)||rate<=0)throw Error('有効なレートがありません');
   $('fx').value=rate;
   $('fxStatus').textContent='参照基準日：'+data.date+' ／ 取得日時：'+new Date().toLocaleString('ja-JP')+'（日次参考レート・取引価格ではありません）';
-  refresh();
+  refresh();applyReverseStop();
  }catch(err){
   if(isCurrent())$('fxStatus').textContent='取得できませんでした（'+err.message+'）。通信環境を確認するか手入力してください。';
  }finally{
@@ -583,7 +598,7 @@ $('fetch').onclick=async()=>{
   }
  }
 };
-$('export').onclick=()=>{save();const blob=new Blob([JSON.stringify({...state,_fxBrokerName:broker.name},null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='fx-risk-'+broker.name.replace(/[^\p{L}\p{N}_.-]+/gu,'-')+'-'+new Date().toISOString().slice(0,10)+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};$('importBtn').onclick=()=>$('importFile').click();$('importFile').onchange=async e=>{const file=e.target.files[0];if(!file)return;try{const obj=JSON.parse(await file.text());if(!Array.isArray(obj.history)||!Array.isArray(obj.positions)||!valid(obj.initial))throw Error('形式が正しくありません');if(!confirm('復元先：'+broker.name+'\nバックアップ元：'+(typeof obj._fxBrokerName==='string'?obj._fxBrokerName.slice(0,40):'業者名の記録なし')+'\n復元先のデータを上書きします。他の業者には影響しません。続けますか？')){e.target.value='';return;}cancelFxLookup();const {_fxBrokerName,...rest}=obj;state={...defaults,...rest};if(!Array.isArray(state.creditHistory))state.creditHistory=[];restoreFields();refresh();alert('「'+broker.name+'」に復元しました')}catch(err){alert('復元失敗：'+err.message)}e.target.value=''};refresh()})();
+$('export').onclick=()=>{save();const blob=new Blob([JSON.stringify({...state,_fxBrokerName:broker.name},null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='fx-risk-'+broker.name.replace(/[^\p{L}\p{N}_.-]+/gu,'-')+'-'+new Date().toISOString().slice(0,10)+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};$('importBtn').onclick=()=>$('importFile').click();$('importFile').onchange=async e=>{const file=e.target.files[0];if(!file)return;try{const obj=JSON.parse(await file.text());if(!Array.isArray(obj.history)||!Array.isArray(obj.positions)||!valid(obj.initial))throw Error('形式が正しくありません');if(!confirm('復元先：'+broker.name+'\nバックアップ元：'+(typeof obj._fxBrokerName==='string'?obj._fxBrokerName.slice(0,40):'業者名の記録なし')+'\n復元先のデータを上書きします。他の業者には影響しません。続けますか？')){e.target.value='';return;}cancelFxLookup();const {_fxBrokerName,...rest}=obj;state={...defaults,...rest};if(!Array.isArray(state.creditHistory))state.creditHistory=[];resetReverseAmount();restoreFields();refresh();alert('「'+broker.name+'」に復元しました')}catch(err){alert('復元失敗：'+err.message)}e.target.value=''};refresh()})();
 
 // 数値欄はタップ時に既存の値を全選択し、次の入力で置き換えられるようにする。
 // 値そのものは消さず、誤タップやキャンセルでのデータ消失を防ぐ。
