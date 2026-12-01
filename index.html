@@ -75,6 +75,9 @@
 #entrySaved:empty{display:none}
 .quick #stopDataNote{margin:6px 0 0}
 .quick #stopPlannerHint{margin:4px 0}
+#stopDataNote:empty,#stopPlannerHint:empty,#reverseStatus:empty,#stopDataDetail:empty{display:none}
+#stopDataNote{font-size:.78rem}
+#chartSettings > summary{font-size:.88rem}
 @media(max-width:500px){
  header{padding:9px 12px} header h1{font-size:17px} header small{font-size:10px}
  main{padding:4px 7px 28px}
@@ -204,15 +207,13 @@ details>summary{scroll-margin-block-start:88px}
 <button id="stopHandle" type="button" class="stop-handle" aria-label="損切り価格を調整。上下矢印で0.1 pips、Shiftと矢印で1 pip" disabled>↕ 損切り</button>
 </div>
 <div id="stopTimes" class="stop-times" aria-hidden="true" hidden></div>
-</details><div class="quick-result" aria-label="ロット計算結果">
-<div><small>使用ロット</small><strong id="usedLotOut">—</strong></div>
-<div><small>損切り幅</small><strong id="pipsOut">—</strong></div>
-<div><small>想定損失額</small><strong id="lossOut">—</strong></div>
-</div><div id="validation" class="err hidden"></div><p id="stopDataNote" class="note" role="status">開くとローソク足を取得します。</p>
-<p class="note">価格データ：<a href="https://biquote.io/" target="_blank" rel="noopener noreferrer">biquote</a>の参考値。BigBossの取引価格とは異なる場合があります。</p>
+<p id="stopDataNote" class="note" role="status">開くとローソク足を取得します。</p>
 <p id="stopPlannerHint" class="note">先にエントリー価格を入力してください。</p>
 <details class="stop-chart-setup" id="chartSettings">
-<summary>チャート設定・別のデータ</summary><div class="stop-tools">
+<summary>データ出典・チャート設定</summary>
+<p class="note" id="stopDataDetail"></p>
+<p class="note">自動取得の出典：<a href="https://biquote.io/" target="_blank" rel="noopener noreferrer">biquote</a>。参考値のため、FX業者の取引価格とは異なる場合があります。手入力した損切り価格もチャートに反映されます。</p>
+<div class="stop-tools">
 <label for="stopScale">チャート表示</label><select id="stopScale"><option value="auto" selected>値動きに合わせる</option><option value="50">建値・損切りも表示</option></select>
 
 </div>
@@ -226,15 +227,21 @@ details>summary{scroll-margin-block-start:88px}
 <div class="row"><input id="stopApiKey" type="password" autocomplete="off" autocapitalize="none" spellcheck="false"><button type="button" id="stopConnect">取得</button></div>
 <div class="stop-tools"><button id="copyStop" class="secondary" type="button" disabled>損切り価格をコピー</button><span id="copyStopStatus" class="note" role="status"></span></div>
 </details>
+</details>
 <details class="quick-fold fx-menu-target" id="reverseSection" name="stop-method"><summary>損切りライン逆算</summary>
 <div class="grid">
 <div class="metric"><small>新規エントリーの使用ロット</small><strong id="reverseLot">—</strong></div>
 <div class="field"><label for="reverseYen">許容損失額（円）</label><input id="reverseYen" type="number" min="1" step="1" inputmode="numeric" placeholder="例 3000"></div>
 </div>
 <div class="metric"><small>この金額を上限にした損切り価格の目安</small><strong id="reverseStop">—</strong><div class="note" id="reverseStatus"></div></div>
-<p class="note">建値と使用ロットを指定して、ここに許容損失額（円）を入力してください。逆算結果は目安で、入力済みの損切り価格やロットは変更しません。手数料・スプレッド・スリッページは含みません。</p>
+<details class="stop-chart-setup"><summary>逆算の説明</summary><p class="note">建値・使用ロット・許容損失額から出す目安です。入力済みの損切り価格やロットは変更しません。手数料・スプレッド・スリッページは含みません。</p></details>
 </details>
 </section>
+<div class="quick-result" aria-label="ロット計算結果">
+<div><small>使用ロット</small><strong id="usedLotOut">—</strong></div>
+<div><small>損切り幅</small><strong id="pipsOut">—</strong></div>
+<div><small>想定損失額</small><strong id="lossOut">—</strong></div>
+</div><div id="validation" class="err hidden"></div>
 <details class="quick-fold"><summary>計算の内訳</summary><div class="grid3"><div class="metric"><small>取引数量</small><strong id="qtyOut">—</strong></div><div class="metric"><small>想定損失率</small><strong id="lossPct">—</strong></div><div class="metric"><small>今回の未使用許容額</small><strong id="remainOut">—</strong></div><div class="metric"><small>許容額との差額</small><strong id="diffOut">—</strong></div></div></details><div class="quick-actions"><button type="button" id="addSingle">保有ポジションに記録</button><p class="note" id="entrySaved" role="status"></p></div><p class="note">追加したポジションは保有中としてリスク合算されます。実際の発注は行いません。</p><details class="fx-menu-target quick-fold split-workbench" id="splitWorkbench"><summary>分割エントリー計算</summary>
 <p class="note" id="splitContext"></p>
 <div class="split-controls">
@@ -371,7 +378,7 @@ else if(budgetField.value===''&&!budgetField.validity.badInput)reverseStatus='�
 else if(!Number.isSafeInteger(budget)||budget<1)reverseStatus='1円以上の整数を入力してください。';
 else{
  reverse=reversePrice(entry,lots,budget,fx,side==='buy',yen?3:5);
- reverseStatus=Number.isFinite(reverse)?'入力した金額：'+money(budget):'この条件で表示できる損切り価格はありません。';
+ reverseStatus=Number.isFinite(reverse)?'':'この条件で表示できる損切り価格はありません。';
 }
 $('reverseStatus').textContent=reverseStatus;$('balanceOut').textContent=money(balance);$('cashOut').textContent=money(cash);$('creditOut').textContent=money(credit);renderCreditHistory();$('allowOut').textContent=money(allow);$('openRisk').textContent=money(open);$('freeRisk').textContent=balance>0?num(open/balance*100,2)+'%':'—';$('freeRisk').style.color=balance>0&&open/balance>=.5?'#a32626':'';$('usedLotOut').textContent=usableLot?num(lots)+' lot':'—';$('pipsOut').textContent=Number.isFinite(pips)?num(pips,1)+' pips':'—';$('qtyOut').textContent=Number.isFinite(qty)?num(qty,0)+'通貨':'—';$('lossOut').textContent=money(loss);$('lossPct').textContent=Number.isFinite(loss)?num(loss/balance*100)+'%':'—';$('remainOut').textContent=money(Math.max(0,allow-loss));$('diffOut').textContent=money(diff);$('reverseStop').textContent=num(reverse,yen?3:5);$('validation').textContent=message;$('validation').classList.toggle('hidden',!message);$('addSingle').disabled=!usableLot||!sideSelected;calc={balance,cash,credit,allow,open,free,base,quote,entry,stop,fx,side,ready,lots,loss,pips,qty,reverse,overBudget};$('portfolioWarning').classList.toggle('hidden',!(balance>0&&open/balance>=.2));$('portfolioWarning').textContent=balance>0&&open/balance>=.2?'⚠ 保有中の損失想定額は現在資金の '+num(open/balance*100,2)+'% です。複数ポジションが同時に損切りになると大きな損失が発生します。':'';renderMargin(entry,lots,fx,balance,valid($('initial').value)&&n($('initial').value)>=0&&valid($('credit').value)&&n($('credit').value)>=0);renderPositions();renderHistory();renderSplit();save()}
 function renderCreditHistory(){const rows=state.creditHistory||[];$('creditHistory').innerHTML=rows.length?rows.slice().reverse().map(h=>`<div class="item"><b>${esc(h.date)}</b>　${n(h.amount)>0?'+':''}${money(n(h.amount))}<div class="small">${esc(h.memo||'メモなし')}</div><button class="danger" type="button" data-credit-delete="${esc(h.id)}">この変更を取り消す</button></div>`).join(''):'<p class="note">追加・減額の履歴はまだありません。</p>'}
@@ -600,7 +607,7 @@ $('export').onclick=()=>{save();const blob=new Blob([JSON.stringify({...state,_f
   const localSeries=new Map(), cache=new Map();
   let renderedPair=pairField.value, renderedSide=sideField.value;
   const tfButtons=[...planner.querySelectorAll('[data-tf]')];
-  const dataNote=$('stopDataNote');
+  const dataNote=$('stopDataNote'),dataDetail=$('stopDataDetail');
   const nowFmt=new Intl.DateTimeFormat('ja-JP',{timeZone:'Asia/Tokyo',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
   const csvFmt=new Intl.DateTimeFormat('ja-JP',{timeZone:'UTC',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
   const stamp=(t,local)=> (local?csvFmt:nowFmt).format(new Date(t));
@@ -724,8 +731,8 @@ $('export').onclick=()=>{save();const blob=new Blob([JSON.stringify({...state,_f
     $('entryMark').hidden=$('lossMark').hidden=!hasLine;
     $('copyStop').disabled=!actual;
     $('stopPlannerHint').textContent=!hasLine?(!sideSelected?'損切りラインを動かすには売買方向を選択してください。':(m.split?'損切りラインを動かすには分割1回目の建値を入力してください。':'損切りラインを動かすにはエントリー価格を入力してください。')):actual?
-      '価格を手入力してもラインに反映します。':
-      '点線は操作用の仮の位置です。ドラッグまたは上下キーを使うまで損切り価格は変更しません。';
+      '':
+      '点線は仮の位置。つまみを動かすと価格に反映されます。';
     if(plot.hidden){scaleState=undefined;draw();return;}
     const bars=visibleBars();
     const s=drag?.scale??(hasLine?scaleFor(m,displayed,bars):scaleFor({...m,entry:candles.at(-1).c},candles.at(-1).c,bars));
@@ -756,7 +763,7 @@ $('export').onclick=()=>{save();const blob=new Blob([JSON.stringify({...state,_f
     handle.textContent=stopOutside?(stopY<0?'↑ 損切り':'↓ 損切り'):'↕ 損切り';
     handle.style.top=Math.min(194,Math.max(22,by))/216*100+'%';
     if(stopOutside){
-      $('stopPlannerHint').textContent='損切りは画面外です。赤いつまみをつかむと表示範囲が広がり、そのまま上下に動かせます。';
+      $('stopPlannerHint').textContent='損切りは画面外です。赤いつまみで調整できます。';
     }
     }
     $('stopAxis').replaceChildren(...[0.17,0.5,0.83].map(f=>{const el=document.createElement('span');el.style.top=f*100+'%';el.textContent=(s.high-f*(s.high-s.low)).toFixed(m.digits);return el;}));
@@ -836,15 +843,19 @@ $('export').onclick=()=>{save();const blob=new Blob([JSON.stringify({...state,_f
     candles=bars;
     displayedSeries=seriesId();
     const last=bars.at(-1);
+    const stale=last&&mode==='auto'&&Date.now()-last.t>(tf+15)*60000;
+    const time=last?stamp(last.t,mode==='csv')+(mode==='csv'?'（CSV時刻）':' JST'):'';
     dataNote.textContent=last
-      ? pairField.value+'｜'+source+'｜最新足 '+stamp(last.t,mode==='csv')+(mode==='csv'?'（CSVの時刻）':' JST（足の開始）')+(mode==='auto'&&Date.now()-last.t>(tf+15)*60000?'｜古いデータ：休場または配信停止の可能性':'')
-      : '表示できる足がありません。より長い期間の1分足か5分足CSVを読み込んでください。';
+      ? (mode==='csv'?'CSV最終足':'参考値')+' '+time+(stale?' ｜ 古いデータ':'')
+      : '表示できる足がありません。より長い期間のCSVを読み込んでください。';
+    dataDetail.textContent=last?pairField.value+' ｜ '+source+' ｜ 最新足の開始 '+time+(stale?' ｜ 休場または配信停止の可能性':''):'';
     soon();
   }
   async function load(force=false, inlineRefresh=false){
     cancelRequest();
     const pair=pairField.value, k=pair+'/'+tf;
     $('stopChartPair').textContent=pair;
+    if(!inlineRefresh||displayedSeries!==seriesId())dataDetail.textContent='';
     const csv=localSeries.get(pair);
     const keep=inlineRefresh&&candles.length>0&&displayedSeries===seriesId();
     if(mode==='csv'&&csv){
@@ -894,7 +905,7 @@ $('export').onclick=()=>{save();const blob=new Blob([JSON.stringify({...state,_f
       return;
     }
     if(mode!=='api'){
-      candles=[];dataNote.textContent=csv?'チャートデータを読み直してください。':'この通貨ペアのデータは未読込です。下の「チャートデータ」から読み込めます。';soon();return;
+      candles=[];dataNote.textContent=csv?'チャートデータを読み直してください。':'この通貨ペアのデータは未読込です。「データ出典・チャート設定」から読み込めます。';soon();return;
     }
     const hit=cache.get(k);
     if(!force&&hit&&Date.now()-hit.at<60000){showBars(hit.bars,'Twelve Data 参考値');return;}
