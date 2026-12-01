@@ -20,6 +20,7 @@
  
 .stop-times{display:flex;justify-content:space-between;gap:8px;color:#526980;font-size:11px;font-variant-numeric:tabular-nums}
 .stop-times[hidden],.stop-chart-tools[hidden]{display:none}
+.stop-chart-pair{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:6px 0;color:#16436d}.stop-chart-pair small{font-size:.78rem;color:#526980}.stop-chart-pair strong{font-size:1rem}
 .stop-chart-tools{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0}
 .stop-chart-tools button{flex:1;min-width:54px;min-height:44px;padding:8px}
 @media(max-width:400px){.stop-chart-tools button{min-width:44px;padding:7px 4px;font-size:14px}}
@@ -80,7 +81,7 @@
 <div class="margin-legend" aria-label="証拠金維持率の色分け"><span class="margin-rate" data-band="red">100%未満</span><span class="margin-rate" data-band="orange">100〜199%台</span><span class="margin-rate" data-band="yellow">200〜299%台</span><span class="margin-rate" data-band="green">300%以上</span></div>
 <p class="note" id="marginAssumption"></p><p class="note" id="marginStatus"></p>
 <details id="marginExisting"><summary>保有中の取引がある場合：MT4の数値を入力</summary><div class="grid"><div class="field"><label for="marginEquity">現在の有効証拠金（円）</label><input id="marginEquity" type="number" step="any" inputmode="decimal" autocomplete="off"></div><div class="field"><label for="marginUsed">現在の使用証拠金（円）</label><input id="marginUsed" type="number" min="0" step="any" inputmode="decimal" autocomplete="off"></div></div><p class="note">MT4の同じ時点の数値を入力。未入力のまま試算する場合、既存ポジションはないと仮定します。</p></details>
-</section><details id="stopPlanner" class="stop-planner"><summary>チャートで損切りを調整</summary><div class="stop-chart-tools" role="group" aria-label="ローソク足の時間足">
+</section><details id="stopPlanner" class="stop-planner"><summary>チャートで損切りを調整</summary><div class="stop-chart-pair"><small>通貨ペア</small><strong id="stopChartPair"></strong></div><div class="stop-chart-tools" role="group" aria-label="ローソク足の時間足">
 <button type="button" class="secondary" data-tf="1" aria-pressed="false">1分</button>
 <button type="button" class="secondary" data-tf="5" aria-pressed="false">5分</button>
 <button type="button" class="secondary" data-tf="30" aria-pressed="false">30分</button>
@@ -521,6 +522,7 @@ $('export').onclick=()=>{save();const blob=new Blob([JSON.stringify(state,null,2
   async function load(force=false, inlineRefresh=false){
     cancelRequest();
     const pair=pairField.value, k=pair+'/'+tf;
+    $('stopChartPair').textContent=pair;
     const csv=localSeries.get(pair);
     const keep=inlineRefresh&&candles.length>0&&displayedSeries===seriesId();
     if(mode==='csv'&&csv){
