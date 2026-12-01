@@ -698,10 +698,7 @@ $('export').onclick=()=>{save();const blob=new Blob([JSON.stringify({...state,_f
     handle.textContent=stopOutside?(stopY<0?'↑ 損切り':'↓ 損切り'):'↕ 損切り';
     handle.style.top=Math.min(194,Math.max(22,by))/216*100+'%';
     if(stopOutside){
-      const canPull=m.buy?s.low<m.entry:s.high>m.entry;
-      $('stopPlannerHint').textContent=canPull
-        ? '損切りは画面外です。赤いつまみを内側に引くと変更できます。「建値・損切りも表示」で全体を確認できます。'
-        : '建値と損切りは表示範囲外です。「建値・損切りも表示」に切り替えると調整できます。';
+      $('stopPlannerHint').textContent='損切りは画面外です。赤いつまみをつかむと表示範囲が広がり、そのまま上下に動かせます。';
     }
     }
     $('stopAxis').replaceChildren(...[0.17,0.5,0.83].map(f=>{const el=document.createElement('span');el.style.top=f*100+'%';el.textContent=(s.high-f*(s.high-s.low)).toFixed(m.digits);return el;}));
@@ -728,21 +725,21 @@ $('export').onclick=()=>{save();const blob=new Blob([JSON.stringify({...state,_f
   }
   function updateY(y){
     if(!drag)return;
-    const {scale:s, rect, model:m, offset, outside,originY}=drag;
-    if(outside&&(y-originY)*outside<12)return;
-    const part=Math.max(0,Math.min(1,(y-rect.top+offset)/rect.height));
-    const price=s.high-part*(s.high-s.low);
-    if(outside&&(m.buy?price>=m.entry:price<=m.entry))return;
-    setStop(m,price);
+    const {scale:s, rect, model:m, originY}=drag;
+    setStop(m,s.displayed-(y-originY)/rect.height*(s.high-s.low));
   }
   handle.addEventListener('pointerdown',e=>{
     if(!e.isPrimary||e.button!==0||!scaleState||drag||handle.disabled)return;
-    const m=ie(), rect=plot.getBoundingClientRect(), s=scaleState;
-    const y=coord(s.displayed,s), outside=y<0?1:y>216?-1:0;
-    if(outside&&(m.buy?s.low>=m.entry:s.high<=m.entry))return;
-    drag={id:e.pointerId, original:stopField.value, originY:e.clientY, model:m, scale:s, rect,outside,
-      offset:((outside?Math.max(22,Math.min(194,y)):y)/216*rect.height+rect.top)-e.clientY,moved:false};
+    const m=ie(), rect=plot.getBoundingClientRect();
+    if(rect.height<=0)return;
+    let s=scaleState;
+    if(coord(s.displayed,s)<0||coord(s.displayed,s)>216){
+      $('stopScale').value='50';
+      s=scaleFor(m,s.displayed,visibleBars());
+    }
+    drag={id:e.pointerId, original:stopField.value, originY:e.clientY, model:m, scale:s, rect,moved:false};
     handle.setPointerCapture(e.pointerId);
+    render();
     e.preventDefault();
   });
   handle.addEventListener('pointermove',e=>{
