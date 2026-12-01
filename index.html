@@ -485,7 +485,7 @@ function cancelFxLookup(){
 ids.forEach(id=>$(id).addEventListener('input',()=>{
  if(id==='pair'&&$('pair').value!==state.pair){
   cancelFxLookup();
-  ['side','entry','stop','entryLot','fx'].forEach(field=>$(field).value='');
+  ['side','entry','stop','entryLot','fx','split1','split2','split3'].forEach(field=>$(field).value='');
   $('fxStatus').textContent='通貨ペア変更：必要ならレートを再取得してください。';
  }else if(id==='fx'){
   cancelFxLookup();
@@ -926,7 +926,7 @@ $('export').onclick=()=>{save();const blob=new Blob([JSON.stringify({...state,_f
   // Existing calculator is authoritative, including all validation and rounding.
   $('splitWorkbench').addEventListener('toggle',()=>{resetDrag();soon();});
   $('split1').addEventListener('input',()=>{resetDrag();soon();});
-  new MutationObserver(soon).observe($('lotOut'),{childList:true});
+  new MutationObserver(soon).observe($('usedLotOut'),{childList:true});
 })();
 </script><script>
 (()=>{
