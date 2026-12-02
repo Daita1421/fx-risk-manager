@@ -210,6 +210,7 @@ details>summary{scroll-margin-block-start:88px}
 <button id="stopHandle" type="button" class="stop-handle" aria-label="損切り価格を調整。上下矢印で0.1 pips、Shiftと矢印で1 pip" disabled>↕ 損切り</button>
 </div>
 <div id="stopTimes" class="stop-times" aria-hidden="true" hidden></div>
+<div class="stop-tools"><button id="copyStop" class="secondary" type="button" disabled>損切り価格をコピー</button><span id="copyStopStatus" class="note" role="status"></span></div>
 <p id="stopDataNote" class="note" role="status">開くとローソク足を取得します。</p>
 <p id="stopPlannerHint" class="note">先にエントリー価格を入力してください。</p>
 <details class="stop-chart-setup" id="chartSettings">
@@ -228,7 +229,6 @@ details>summary{scroll-margin-block-start:88px}
 <p class="note"><a href="https://twelvedata.com/exchanges/physical_currency?group=reference" target="_blank" rel="noopener noreferrer">Twelve Data</a>のデータを使う場合は、個人利用が許可された自分のAPIキーをこの欄に入力してください。キーはページを閉じると消えます（履歴・バックアップには保存しません）。参考価格でありBigBossの約定価格ではありません。</p>
 <label for="stopApiKey">Twelve DataのAPIキー（任意）</label>
 <div class="row"><input id="stopApiKey" type="password" autocomplete="off" autocapitalize="none" spellcheck="false"><button type="button" id="stopConnect">取得</button></div>
-<div class="stop-tools"><button id="copyStop" class="secondary" type="button" disabled>損切り価格をコピー</button><span id="copyStopStatus" class="note" role="status"></span></div>
 </details>
 </details>
 <details class="quick-fold fx-menu-target" id="reverseSection" name="stop-method"><summary>損切りライン逆算</summary>
@@ -955,7 +955,7 @@ $('export').onclick=()=>{save();const blob=new Blob([JSON.stringify({...state,_f
   $('copyStop').onclick=async()=>{
     if(!validStop(ie()))return;
     const v=stopField.value;
-    try{await navigator.clipboard.writeText(v);$('copyStopStatus').textContent='損切り価格をコピーしました。';}
+    try{await navigator.clipboard.writeText(v);$('copyStopStatus').textContent=v+' をコピーしました。';}
     catch{$('copyStopStatus').textContent='コピーできません。損切り価格欄の '+v+' を手動で入力してください。';}
   };
   function cancelRequest(){request?.abort();request=undefined;}
