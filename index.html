@@ -937,7 +937,7 @@ $('export').onclick=()=>{save();const blob=new Blob([JSON.stringify({...state,_f
     const m=ie(), rect=plot.getBoundingClientRect();
     if(rect.height<=0)return;
     let s=scaleState;
-    if(coord(s.displayed,s)<0||coord(s.displayed,s)>216){
+    if(tf>5&&(coord(s.displayed,s)<0||coord(s.displayed,s)>216)){
       s=scaleFor(m,s.displayed,visibleBars(),true);
     }
     drag={id:e.pointerId, original:stopField.value, originY:e.clientY, model:m, scale:s, rect,moved:false};
