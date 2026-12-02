@@ -235,7 +235,7 @@ details>summary{scroll-margin-block-start:88px}
 <div class="metric"><small>新規エントリーの使用ロット</small><strong id="reverseLot">—</strong></div>
 <div class="field"><label for="reverseYen">許容損失額（円）</label><input id="reverseYen" type="text" inputmode="numeric" autocomplete="off" placeholder="例 3000" aria-describedby="reverseStatus"></div>
 </div>
-<div class="metric"><small>MT4に入力する損切り価格の目安</small><strong id="reverseStop">—</strong><div class="note" id="reverseStatus" role="status"></div><button type="button" class="secondary" id="copyReverseStop" disabled>損切り価格をコピー</button></div>
+<div class="metric"><small>MT4に入力する損切り価格の目安</small><strong id="reverseStop">—</strong><div class="note" id="reverseStatus" role="status"></div><button type="button" class="secondary" id="copyReverseStop" disabled>損切り価格をコピー</button> <button type="button" class="secondary" id="adjustReverseStop" aria-controls="stopPlanner" disabled>チャートで微調整</button></div>
 <details class="stop-chart-setup"><summary>逆算の説明</summary><p class="note">有効な金額を入力すると新規エントリーの損切り価格に反映します。使用ロットは変更しません。損切り価格を手動で変更すると、自動反映は止まります。手数料・スプレッド・スリッページは含みません。</p></details>
 </details>
 </section>
@@ -346,6 +346,7 @@ function applyReverseStop(){
   applyingReverse=true;
   try{field.value=value;field.dispatchEvent(new Event('input',{bubbles:true}));}finally{applyingReverse=false;}
  }
+ $('adjustReverseStop').disabled=false;
  $('reverseStatus').textContent='新規エントリーの損切り価格に反映済み。';
 }
 function updateReverseAmount(event){
@@ -488,7 +489,7 @@ else{
  reverse=reversePrice(entry,lots,budget,fx,side==='buy',yen?3:5);
  reverseStatus=Number.isFinite(reverse)?(reverseArmed?'新規エントリーの損切り価格に反映します。':'手入力の損切り価格を使用中です。金額を変更すると逆算価格を反映します。'):'この金額では有効な損切り価格を設定できません。';
 }
-$('copyReverseStop').disabled=!Number.isFinite(reverse);$('reverseStatus').textContent=reverseStatus;$('balanceOut').textContent=money(balance);$('cashOut').textContent=money(cash);$('creditOut').textContent=money(credit);renderCreditHistory();$('allowOut').textContent=money(allow);$('openRisk').textContent=money(open);$('freeRisk').textContent=balance>0?num(open/balance*100,2)+'%':'—';$('freeRisk').style.color=balance>0&&open/balance>=.5?'#a32626':'';$('usedLotOut').textContent=usableLot?num(lots)+' lot':'—';$('pipsOut').textContent=Number.isFinite(pips)?num(pips,1)+' pips':'—';$('qtyOut').textContent=Number.isFinite(qty)?num(qty,0)+'通貨':'—';$('lossOut').textContent=money(loss);$('lossPct').textContent=Number.isFinite(loss)?num(loss/balance*100)+'%':'—';$('remainOut').textContent=money(Math.max(0,allow-loss));$('diffOut').textContent=money(diff);$('reverseStop').textContent=num(reverse,yen?3:5);$('validation').textContent=message;$('validation').classList.toggle('hidden',!message);$('addSingle').disabled=!usableLot||!sideSelected;calc={balance,cash,credit,allow,open,free,base,quote,entry,stop,fx,side,ready,lots,loss,pips,qty,reverse,overBudget};$('portfolioWarning').classList.toggle('hidden',!(balance>0&&open/balance>=.2));$('portfolioWarning').textContent=balance>0&&open/balance>=.2?'⚠ 保有中の損失想定額は現在資金の '+num(open/balance*100,2)+'% です。複数ポジションが同時に損切りになると大きな損失が発生します。':'';renderMargin(entry,lots,fx,balance,valid($('initial').value)&&n($('initial').value)>=0&&valid($('credit').value)&&n($('credit').value)>=0);renderPositions();renderHistory();renderSplit();save()}
+$('adjustReverseStop').disabled=!(reverseArmed&&Number.isFinite(reverse)&&Number($('stop').value)===reverse);$('copyReverseStop').disabled=!Number.isFinite(reverse);$('reverseStatus').textContent=reverseStatus;$('balanceOut').textContent=money(balance);$('cashOut').textContent=money(cash);$('creditOut').textContent=money(credit);renderCreditHistory();$('allowOut').textContent=money(allow);$('openRisk').textContent=money(open);$('freeRisk').textContent=balance>0?num(open/balance*100,2)+'%':'—';$('freeRisk').style.color=balance>0&&open/balance>=.5?'#a32626':'';$('usedLotOut').textContent=usableLot?num(lots)+' lot':'—';$('pipsOut').textContent=Number.isFinite(pips)?num(pips,1)+' pips':'—';$('qtyOut').textContent=Number.isFinite(qty)?num(qty,0)+'通貨':'—';$('lossOut').textContent=money(loss);$('lossPct').textContent=Number.isFinite(loss)?num(loss/balance*100)+'%':'—';$('remainOut').textContent=money(Math.max(0,allow-loss));$('diffOut').textContent=money(diff);$('reverseStop').textContent=num(reverse,yen?3:5);$('validation').textContent=message;$('validation').classList.toggle('hidden',!message);$('addSingle').disabled=!usableLot||!sideSelected;calc={balance,cash,credit,allow,open,free,base,quote,entry,stop,fx,side,ready,lots,loss,pips,qty,reverse,overBudget};$('portfolioWarning').classList.toggle('hidden',!(balance>0&&open/balance>=.2));$('portfolioWarning').textContent=balance>0&&open/balance>=.2?'⚠ 保有中の損失想定額は現在資金の '+num(open/balance*100,2)+'% です。複数ポジションが同時に損切りになると大きな損失が発生します。':'';renderMargin(entry,lots,fx,balance,valid($('initial').value)&&n($('initial').value)>=0&&valid($('credit').value)&&n($('credit').value)>=0);renderPositions();renderHistory();renderSplit();save()}
 function renderCreditHistory(){const rows=state.creditHistory||[];$('creditHistory').innerHTML=rows.length?rows.slice().reverse().map(h=>`<div class="item"><b>${esc(h.date)}</b>　${n(h.amount)>0?'+':''}${money(n(h.amount))}<div class="small">${esc(h.memo||'メモなし')}</div><button class="danger" type="button" data-credit-delete="${esc(h.id)}">この変更を取り消す</button></div>`).join(''):'<p class="note">追加・減額の履歴はまだありません。</p>'}
 function renderSplit(){
  const c=calc,count=$('splitCount').value==='2'?2:3,rows=[],weights=Array.from({length:count},(_,i)=>n($('weight'+(i+1)).value)),sum=weights.reduce((a,b)=>a+b,0);
@@ -845,7 +846,11 @@ $('export').onclick=()=>{save();const blob=new Blob([JSON.stringify({...state,_f
       '点線は仮の位置。つまみを動かすと価格に反映されます。';
     if(plot.hidden){scaleState=undefined;draw();return;}
     const bars=visibleBars();
-    const s=drag?.scale??(hasLine?scaleFor(m,displayed,bars):scaleFor({...m,entry:candles.at(-1).c},candles.at(-1).c,bars));
+    let s=drag?.scale??(hasLine?scaleFor(m,displayed,bars):scaleFor({...m,entry:candles.at(-1).c},candles.at(-1).c,bars));
+    if(!drag&&actual&&!m.split&&!$('adjustReverseStop').disabled&&s.market&&(displayed<s.low||displayed>s.high)){
+      $('stopScale').value='50';
+      s=scaleFor(m,displayed,bars);
+    }
     scaleState=hasLine?s:undefined;
     const entryY=coord(m.entry,s), stopY=coord(displayed,s);
     const lastMark=$('lastMark'), last=bars.at(-1), label=lastMark.firstElementChild;
@@ -1100,6 +1105,16 @@ $('export').onclick=()=>{save();const blob=new Blob([JSON.stringify({...state,_f
   };
   methodChart.onclick=()=>{planner.open=true;syncStopMethod();};
   methodReverse.onclick=()=>{reversePanel.open=true;syncStopMethod();};
+  $('adjustReverseStop').onclick=()=>{
+    $('splitWorkbench').open=false;
+    planner.open=true;
+    syncStopMethod();
+    requestAnimationFrame(()=>{
+      render();
+      planner.scrollIntoView({block:'start'});
+      handle.focus({preventScroll:true});
+    });
+  };
   planner.addEventListener('toggle',syncStopMethod);
   reversePanel.addEventListener('toggle',syncStopMethod);
   planner.parentElement.classList.add('stop-method-ready');
