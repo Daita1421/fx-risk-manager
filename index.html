@@ -290,7 +290,7 @@ let broker=brokers.find(p=>p.id===brokerId);
 const key=brokerId==='original'?legacyKey:legacyKey+':'+brokerId;
 function showBroker(){
  const list=$('fxBrokerSelect');list.replaceChildren(...brokers.map(p=>new Option(p.name,p.id)));list.value=brokerId;
- $('fxBrokerBadge').textContent='FX業者：'+broker.name;
+ $('fxBrokerBadge').textContent=broker.name;
 }
 function selectBroker(id){
  const url=new URL(location.href);
