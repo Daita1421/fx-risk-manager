@@ -19,7 +19,8 @@
 .stop-mark span{position:absolute;left:62px;right:auto;transform:translateY(-50%);border-radius:4px;padding:1px 4px;background:var(--fx-surface,#fff);font-size:12px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
 .stop-loss{--line:#a82838;border-top-style:solid}
 .stop-loss.preview{border-top-style:dotted}
-.stop-planner .stop-handle{position:absolute;right:5px;transform:translateY(-50%);z-index:2;min-height:44px;min-width:80px;padding:0 10px;margin:0;border:2px solid #fff;border-radius:24px;background:#a82838;color:#fff;touch-action:none;cursor:ns-resize;user-select:none;-webkit-user-select:none;box-shadow:0 1px 5px var(--fx-c-36131a38,#36131a38)}
+.stop-loss .stop-distance,.stop-loss.outside .stop-distance{left:auto;right:6px;top:0;font-size:11px;z-index:3}
+.stop-planner .stop-handle{position:absolute;left:50%;right:auto;transform:translate(-50%,-50%);z-index:2;min-height:44px;min-width:80px;padding:0 10px;margin:0;border:2px solid #fff;border-radius:24px;background:#a82838;color:#fff;touch-action:none;cursor:ns-resize;user-select:none;-webkit-user-select:none;box-shadow:0 1px 5px var(--fx-c-36131a38,#36131a38)}
 .stop-planner .stop-handle:focus-visible{outline:2px solid var(--fx-c-14263e,#14263e);outline-offset:1px}
 .stop-readout{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 8px;margin:8px 0;color:var(--fx-c-455b73,#455b73);font-size:13px}
 .stop-readout b{color:var(--fx-c-172e4b,#172e4b);font-variant-numeric:tabular-nums}
@@ -205,7 +206,7 @@ details>summary{scroll-margin-block-start:88px}
 <div id="stopAxis" class="stop-axis" aria-hidden="true"></div>
 <div id="lastMark" class="stop-mark stop-last" hidden><span></span></div>
 <div id="entryMark" class="stop-mark stop-entry"><span></span></div>
-<div id="lossMark" class="stop-mark stop-loss"><span></span></div>
+<div id="lossMark" class="stop-mark stop-loss"><span></span><span id="stopLinePips" class="stop-distance"></span></div>
 <button id="stopHandle" type="button" class="stop-handle" aria-label="損切り価格を調整。上下矢印で0.1 pips、Shiftと矢印で1 pip" disabled>↕ 損切り</button>
 </div>
 <div id="stopTimes" class="stop-times" aria-hidden="true" hidden></div>
@@ -871,6 +872,7 @@ $('export').onclick=()=>{save();const blob=new Blob([JSON.stringify({...state,_f
     $('lossMark').classList.toggle('preview',!actual);
     $('lossMark').classList.toggle('outside',stopOutside);
     $('lossMark').firstElementChild.textContent=(stopOutside?(stopY<0?'↑ ':'↓ '):'')+(actual?'損切り ':'仮 ')+(actual?stopField.value:defaultStop);
+    $('stopLinePips').textContent=(Math.abs(m.entry-displayed)/m.pip).toFixed(1)+' pips';
     const near=Math.abs(ay-by)<18;
     $('entryMark').firstElementChild.style.top=near?(by>ay?'-9px':'9px'):'0';
     $('lossMark').firstElementChild.style.top=near?(by>ay?'9px':'-9px'):'0';
@@ -888,8 +890,13 @@ $('export').onclick=()=>{save();const blob=new Blob([JSON.stringify({...state,_f
         const mark=$(id);
         return parseFloat(mark.style.top)*h/100+(parseFloat(mark.firstElementChild.style.top)||0);
       }):[];
-      const shifts=[0,-19,19,-38,38,-57,57];
+      const handleBox=hasLine?handle.getBoundingClientRect():null, labelBox=label.getBoundingClientRect();
+      const crossesHandle=handleBox&&labelBox.right>handleBox.left-4&&labelBox.left<handleBox.right+4;
+      const handleY=crossesHandle?parseFloat(handle.style.top)*h/100:0;
+      const clearHandle=crossesHandle?(handleBox.height+labelBox.height)/2+4:0;
+      const shifts=[0,-19,19,-38,38,-57,57,-76,76];
       const offset=shifts.find(delta=>base+delta>=11&&base+delta<=h-11&&
+        (!crossesHandle||Math.abs(base+delta-handleY)>=clearHandle)&&
         occupied.every(other=>Math.abs(base+delta-other)>=17))??0;
       label.style.top=offset+'px';
     }
