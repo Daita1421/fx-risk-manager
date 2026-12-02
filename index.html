@@ -167,7 +167,7 @@ body.fx-menu-open #fxMenuOverlay{display:block;position:fixed;inset:0;background
 details>summary{scroll-margin-block-start:88px}
 .fx-fold-footer[hidden]{display:none}
 .fx-fold-end{height:0;min-height:0;margin:0;padding:0}
-</style><script>(()=>{try{const p=localStorage.getItem('fxRiskTheme');if(p==='dark'||p==='light')document.documentElement.dataset.fxTheme=p;}catch{}})();</script></head><body><nav id="fxSidebar" aria-label="FXツールのメニュー">
+</style><script>(()=>{try{const p=localStorage.getItem('fxRiskTheme');if(p==='dark'||p==='light')document.documentElement.dataset.fxTheme=p;}catch{}})();</script><script>(()=>{if(performance.getEntriesByType('navigation')[0]?.type!=='reload')return;if('scrollRestoration' in history)history.scrollRestoration='manual';if(location.hash)history.replaceState(history.state,'',location.pathname+location.search);addEventListener('pageshow',()=>requestAnimationFrame(()=>scrollTo(0,0)),{once:true});})();</script></head><body><nav id="fxSidebar" aria-label="FXツールのメニュー">
 <button type="button" id="fxMenuClose" aria-label="メニューを閉じる">×</button><h2>FXツール</h2>
 <div class="fx-broker"><label for="fxBrokerSelect">FX業者</label><select id="fxBrokerSelect"></select>
 <details id="fxBrokerManage"><summary>業者を追加・名前変更</summary>
