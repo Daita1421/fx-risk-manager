@@ -765,7 +765,7 @@ $('export').onclick=()=>{save();const blob=new Blob([JSON.stringify({...state,_f
   function compactShortChart(){return plot.clientWidth<430&&tf<=5;}
   function visibleBars(){
     if(plot.clientWidth>=430)return candles;
-    const count=compactShortChart()?Math.max(28,Math.min(44,Math.floor(plot.clientWidth/8.5))):40;
+    const count=compactShortChart()?Math.max(18,Math.min(36,Math.floor(plot.clientWidth/11))):40;
     return candles.slice(-count);
   }
   function draw(s,bars=[]){
@@ -780,9 +780,10 @@ $('export').onclick=()=>{save();const blob=new Blob([JSON.stringify({...state,_f
     const els=[];
     bars.forEach((b,i)=>{
       const x=57+(i+.5)*dx, y1=coord(b.o,s), y2=coord(b.c,s);
-      const color=b.c>=b.o?'var(--fx-c-087a66,#087a66)':'var(--fx-c-ad3950,#ad3950)', w=Math.min(12,dx*(compact?.62:.66));
+      const color=b.c>=b.o?'var(--fx-c-087a66,#087a66)':'var(--fx-c-ad3950,#ad3950)', w=Math.min(12,dx*(compact?.54:.66));
       els.push(make('line',{x1:x,x2:x,y1:coord(b.h,s),y2:coord(b.l,s),stroke:color,'vector-effect':'non-scaling-stroke'}));
-      els.push(make('rect',{x:x-w/2,y:Math.min(y1,y2),width:w,height:Math.max(compact?1.7:1.2,Math.abs(y1-y2)),fill:color}));
+      const body=Math.max(compact?216/Math.max(1,plot.clientHeight):1.2,Math.abs(y1-y2));
+      els.push(make('rect',{x:x-w/2,y:(y1+y2-body)/2,width:w,height:body,fill:color}));
     });
     candleGroup.replaceChildren(...els);
     times.replaceChildren(...[bars[0].t,bars.at(-1).t].map(t=>{const el=document.createElement('span');el.textContent=stamp(t,mode==='csv')+(mode==='csv'?'':' JST');return el;}));
@@ -807,11 +808,11 @@ $('export').onclick=()=>{save();const blob=new Blob([JSON.stringify({...state,_f
     if (!Number.isSafeInteger(min) || min > max || !Number.isFinite(p)) return null;
     return (Math.max(min,Math.min(max,Math.round(p/m.step)))*m.step).toFixed(m.digits);
   }
-  function scaleFor(m, displayed, bars) {
+  function scaleFor(m, displayed, bars, forceWide=false) {
     const width = 50*m.pip;
-    if($('stopScale').value==='auto'&&bars.length){
+    if(!forceWide&&$('stopScale').value==='auto'&&bars.length){
       const l=Math.min(...bars.map(b=>b.l)), h=Math.max(...bars.map(b=>b.h));
-      const pad=Math.max(m.pip*2,(h-l)*.14);
+      const pad=Math.max(m.pip*(tf<=5?.2:2),(h-l)*.14);
       return {low:Math.max(0,l-pad),high:h+pad,displayed,market:true};
     }
     let low = Math.min(m.entry-width*.35,displayed-width*.13);
@@ -849,8 +850,12 @@ $('export').onclick=()=>{save();const blob=new Blob([JSON.stringify({...state,_f
     const bars=visibleBars();
     let s=drag?.scale??(hasLine?scaleFor(m,displayed,bars):scaleFor({...m,entry:candles.at(-1).c},candles.at(-1).c,bars));
     if(!drag&&actual&&!m.split&&!$('adjustReverseStop').disabled&&s.market&&(displayed<s.low||displayed>s.high)){
-      $('stopScale').value='50';
-      s=scaleFor(m,displayed,bars);
+      if(tf>5)s=scaleFor(m,displayed,bars,true);
+      else{
+        const pad=(s.high-s.low)*.08;
+        const low=Math.max(0,Math.min(s.low,displayed-pad)), high=Math.max(s.high,displayed+pad);
+        if(high-low<=(s.high-s.low)*1.35)s={...s,low,high};
+      }
     }
     scaleState=hasLine?s:undefined;
     const entryY=coord(m.entry,s), stopY=coord(displayed,s);
@@ -879,6 +884,18 @@ $('export').onclick=()=>{save();const blob=new Blob([JSON.stringify({...state,_f
     handle.classList.toggle('outside',stopOutside);
     handle.textContent=stopOutside?(stopY<0?'↑ 損切り':'↓ 損切り'):'↕ 損切り';
     handle.style.top=Math.min(194,Math.max(22,by))/216*100+'%';
+    const lossLabel=$('lossMark').firstElementChild;
+    const labelBox=lossLabel.getBoundingClientRect(), handleBox=handle.getBoundingClientRect();
+    if(labelBox.right>handleBox.left-4&&labelBox.left<handleBox.right+4&&
+       labelBox.bottom>handleBox.top-4&&labelBox.top<handleBox.bottom+4){
+      const chartBox=plot.getBoundingClientRect();
+      const down=handleBox.bottom-labelBox.top+4,up=handleBox.top-labelBox.bottom-4;
+      const baseline=parseFloat(lossLabel.style.top)||0;
+      const canGoDown=labelBox.bottom+down<=chartBox.bottom-3;
+      const canGoUp=labelBox.top+up>=chartBox.top+3;
+      const delta=canGoDown&&(!canGoUp||by>=ay)?down:up;
+      lossLabel.style.top=baseline+delta+'px';
+    }
     if(stopOutside){
       $('stopPlannerHint').textContent='損切りは画面外です。赤いつまみで調整できます。';
     }
@@ -921,8 +938,7 @@ $('export').onclick=()=>{save();const blob=new Blob([JSON.stringify({...state,_f
     if(rect.height<=0)return;
     let s=scaleState;
     if(coord(s.displayed,s)<0||coord(s.displayed,s)>216){
-      $('stopScale').value='50';
-      s=scaleFor(m,s.displayed,visibleBars());
+      s=scaleFor(m,s.displayed,visibleBars(),true);
     }
     drag={id:e.pointerId, original:stopField.value, originY:e.clientY, model:m, scale:s, rect,moved:false};
     handle.setPointerCapture(e.pointerId);
