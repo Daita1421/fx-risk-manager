@@ -765,7 +765,7 @@ $('export').onclick=()=>{save();const blob=new Blob([JSON.stringify({...state,_f
   function compactShortChart(){return plot.clientWidth<430&&tf<=5;}
   function visibleBars(){
     if(plot.clientWidth>=430)return candles;
-    const count=compactShortChart()?Math.max(18,Math.min(36,Math.floor(plot.clientWidth/11))):40;
+    const count=compactShortChart()?Math.max(22,Math.min(44,Math.floor(plot.clientWidth/9))):40;
     return candles.slice(-count);
   }
   function draw(s,bars=[]){
