@@ -316,7 +316,8 @@ $('fxBrokerRename').onclick=()=>updateBrokers(false);
 window.addEventListener('storage',e=>{if(e.key===brokerListKey){
  brokers=readProfiles();broker=brokers.find(p=>p.id===brokerId)||broker;showBroker();
 }});
-const defaults={initial:'0',credit:'0',risk:'20',pair:'USD/JPY',side:'buy',entry:'',stop:'',fx:'',fixedLot:'0.10',splitCount:'3',entryLot:'',marginLeverage:'1000',split1:'',split2:'',split3:'',weight1:'50',weight2:'30',weight3:'20',positions:[],history:[],creditHistory:[]};let state;try{state={...defaults,...JSON.parse(localStorage.getItem(key)||'{}')}}catch{state={...defaults}};if(!Array.isArray(state.creditHistory))state.creditHistory=[];const ids=['initial','credit','risk','pair','side','entry','stop','fx','entryLot','marginLeverage','splitCount','split1','split2','split3','weight1','weight2','weight3'];function restoreFields(){
+const defaults={initial:'0',credit:'0',risk:'20',pair:'USD/JPY',side:'buy',entry:'',stop:'',fx:'',fixedLot:'0.10',splitCount:'3',entryLot:'',marginLeverage:'1000',split1:'',split2:'',split3:'',weight1:'50',weight2:'30',weight3:'20',positions:[],history:[],creditHistory:[]};let state;try{state={...defaults,...JSON.parse(localStorage.getItem(key)||'{}')}}catch{state={...defaults}};if(!Array.isArray(state.creditHistory))state.creditHistory=[];const ids=['initial','credit','risk','pair','side','entry','stop','fx','entryLot','marginLeverage','splitCount','split1','split2','split3','weight1','weight2','weight3'];function formatEntryLot(){const field=$('entryLot'),value=field.value;if(/^[0-9]+$/.test(value)&&Number.isFinite(Number(value)))field.value=value+'.0';}
+function restoreFields(){
  ids.forEach(id=>{
   if(id!=='marginLeverage'){if(state[id]!==undefined)$(id).value=state[id];return;}
   const field=$(id), saved=Number(state[id]), value=String(Number.isFinite(saved)&&saved>=1?saved:1000);
@@ -326,7 +327,9 @@ const defaults={initial:'0',credit:'0',risk:'20',pair:'USD/JPY',side:'buy',entry
   }
   field.value=value;
  });
+ formatEntryLot();
 }
+$('entryLot').addEventListener('blur',formatEntryLot);
 restoreFields();$('closeDate').value=new Date().toLocaleDateString('sv-SE');$('creditDate').value=new Date().toLocaleDateString('sv-SE');const n=v=>Number(v),valid=v=>v!==''&&v!==null&&Number.isFinite(n(v)),money=v=>Number.isFinite(v)?Math.round(v).toLocaleString('ja-JP')+'円':'—',num=(v,d=2)=>Number.isFinite(v)?v.toLocaleString('ja-JP',{maximumFractionDigits:d,minimumFractionDigits:d}):'—',esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));function ledger(){const events=[...state.history.map((h,i)=>({kind:'trade',date:String(h.date||''),index:i,item:h})),...(state.creditHistory||[]).map((h,i)=>({kind:'credit',date:String(h.date||''),index:i,item:h}))];events.sort((a,b)=>a.date.localeCompare(b.date)||(a.kind===b.kind?a.index-b.index:a.kind==='credit'?-1:1));let cash=Math.max(0,n($('initial').value)),credit=Math.max(0,n($('credit').value));const snapshots={},creditSnapshots={};let uncovered=0;for(const event of events){if(event.kind==='credit'){credit+=n(event.item.amount);if(credit<0){uncovered+=-credit;credit=0}creditSnapshots[event.item.id]={cash,credit,total:cash+credit};}else{const pnl=n(event.item.pnl);if(pnl>=0)cash+=pnl;else{let remaining=-pnl;const cashUsed=Math.min(cash,remaining);cash-=cashUsed;remaining-=cashUsed;const creditUsed=Math.min(credit,remaining);credit-=creditUsed;remaining-=creditUsed;uncovered+=remaining;}snapshots[event.item.id]={cash,credit,total:cash+credit};}}return {cash,credit,total:cash+credit,snapshots,creditSnapshots,uncovered};}
 function save(){ids.forEach(id=>state[id]=$(id).value);localStorage.setItem(key,JSON.stringify(state))}function reversePrice(entry, lots, yenAmount, fx, isBuy, decimals){
  const factor=10**decimals, cost=lots*100000*fx;
