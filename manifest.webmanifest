@@ -10,22 +10,16 @@
   "background_color": "#eef2f6",
   "icons": [
     {
-      "src": "app-192.png",
+      "src": "app-any-v2.svg",
       "sizes": "192x192",
-      "type": "image/png",
+      "type": "image/svg+xml",
       "purpose": "any"
     },
     {
-      "src": "app-512.png",
+      "src": "app-maskable-v1.png?v=2",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "app-maskable-v1.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "maskable"
+      "purpose": "any maskable"
     }
   ]
 }
