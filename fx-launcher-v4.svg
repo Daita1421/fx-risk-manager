@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+ <title>FX Risk Manager</title>
+ <defs>
+  <radialGradient id="night" cx=".66" cy=".65" r=".83"><stop stop-color="#103f73"/><stop offset=".63" stop-color="#071b39"/><stop offset="1" stop-color="#030b20"/></radialGradient>
+  <linearGradient id="steel" x2="0" y2="1"><stop stop-color="#fff"/><stop offset=".52" stop-color="#e8f7ff"/><stop offset="1" stop-color="#7ec8f0"/></linearGradient>
+  <radialGradient id="earth" cx=".5" cy="0" r=".78"><stop stop-color="#1586cf"/><stop offset=".38" stop-color="#0b4d8e"/><stop offset="1" stop-color="#061832"/></radialGradient>
+  <linearGradient id="line" x2="1" y2="0"><stop stop-color="#074d9f" stop-opacity="0"/><stop offset=".52" stop-color="#29d9ff"/><stop offset="1" stop-color="#a6fbff"/></linearGradient>
+  <linearGradient id="shield" x2="1" y2="1"><stop stop-color="#123f65"/><stop offset="1" stop-color="#071a35"/></linearGradient>
+  <clipPath id="globe"><ellipse cx="256" cy="603" rx="371" ry="244"/></clipPath>
+ </defs>
+ <path fill="url(#night)" d="M0 0h512v512H0z"/>
+ <g fill="none" stroke="#49a4f2" opacity=".18" stroke-width="2">
+  <path d="M0 105h512M0 160h512M0 215h512M0 270h512M0 325h512M0 380h512M64 0v512m64-512v512m64-512v512m64-512v512m64-512v512m64-512v512m64-512v512"/>
+ </g>
+ <ellipse cx="256" cy="603" rx="371" ry="244" fill="url(#earth)"/>
+ <g clip-path="url(#globe)" fill="none" stroke="#7acfff" opacity=".30" stroke-width="2.5">
+  <ellipse cx="256" cy="603" rx="235" ry="244"/><ellipse cx="256" cy="603" rx="103" ry="244"/><path d="M256 359v153M0 431q256-105 512 0M0 498q256-98 512 0"/>
+ </g>
+ <path d="M0 429q250-146 512 0" stroke="#18b6ff" stroke-width="13" opacity=".18" fill="none"/>
+ <path d="M0 429q250-146 512 0" stroke="url(#line)" stroke-width="4" fill="none"/>
+ <path fill="url(#steel)" d="M142 137h118l-9 34h-79l-8 26h65l-9 32h-65l-13 43h-40zm126 0h46l20 39 33-39h48l-61 68 36 67h-45l-22-44-40 44h-49l66-71z"/>
+ <path d="m97 374 48-22 38 9 44-26 37 4 43-29 42 2 63-34" stroke="#6cedff" stroke-width="5" opacity=".70" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+ <g stroke-width="5" stroke-linecap="round">
+  <path d="M128 338v43m70-64v44m72-67v45m47-36v36" stroke="#45eddf"/>
+  <path d="M164 338v37m69-57v31" stroke="#ff7288"/>
+ </g>
+ <path d="M119 348h18v24h-18zm70-21h18v23h-18zm72-24h18v24h-18zm47 7h18v18h-18z" fill="#45eddf"/>
+ <path d="M155 345h18v23h-18zm69-22h18v19h-18z" fill="#ff7288"/>
+ <path d="M349 302q24-1 45-14 21 13 45 14v34q-2 39-45 61-43-22-45-61z" fill="#05c9ff" opacity=".19" transform="translate(-15 -9)"/>
+ <g transform="translate(-15 -9)">
+  <path d="M354 305q23-2 40-12 17 10 40 12v30q-2 36-40 56-38-20-40-56z" fill="url(#shield)" stroke="#66eaff" stroke-width="5" stroke-linejoin="round"/>
+  <path d="m375 338 13 13 24-28" fill="none" stroke="#d9fbff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+ </g>
+</svg>
