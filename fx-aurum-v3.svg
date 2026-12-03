@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <title>FX Aurum</title>
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#39245c"/><stop offset=".56" stop-color="#201538"/><stop offset="1" stop-color="#0e0921"/></linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff3c9"/><stop offset=".46" stop-color="#ffde83"/><stop offset="1" stop-color="#eea947"/></linearGradient>
+    <linearGradient id="mint" x2="1" y2="1"><stop stop-color="#b6ffe9"/><stop offset="1" stop-color="#38deb2"/></linearGradient>
+  </defs>
+  <path fill="url(#bg)" d="M0 0h512v512H0z"/>
+  <path fill="#FFD888" opacity=".075" d="M0 321 321 0h101L0 422zM123 512 512 123v113L236 512z"/>
+  <path fill="#c8a7ff" opacity=".09" d="M0 88 88 0h47L0 135zM378 512l134-134v57l-77 77z"/>
+  <path fill="none" stroke="#c2a7ce" stroke-width="2" opacity=".19" d="M92 310H420M92 346H420M92 382H420M156 290v116m66-116v116m66-116v116m66-116v116"/>
+  <path transform="translate(256 12) scale(.88 1) translate(-256)" fill="url(#gold)" d="M142 133h134l-10 35h-96l-7 25h79l-10 34h-78l-13 46H98zm146 0h49l24 41 34-41h51l-66 72 42 68h-49l-27-45-37 45h-53l71-77z"/>
+  <g transform="translate(0 12)">
+  <path d="m139 373 76-33 77 12 74-47" fill="none" stroke="#d6b1ff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" opacity=".75"/>
+  <g stroke-width="8" stroke-linecap="round">
+    <path d="M161 326v67m130-82v78m64-114v71" stroke="#76f6d1"/>
+    <path d="M226 302v70" stroke="#ff9da9"/>
+  </g>
+  <path fill="url(#mint)" d="M146 343h30v32h-30zm130-14h30v36h-30zm64-40h30v35h-30z"/>
+  <rect x="211" y="319" width="30" height="36" fill="#ff9da9"/>
+  </g>
+</svg>
