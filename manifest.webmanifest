@@ -10,15 +10,15 @@
   "background_color": "#eef2f6",
   "icons": [
     {
-      "src": "app-any-v2.svg",
-      "sizes": "192x192",
-      "type": "image/svg+xml",
-      "purpose": "any"
-    },
-    {
       "src": "app-maskable-v1.png?v=2",
       "sizes": "512x512",
       "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "fx-aurum-v3.svg",
+      "sizes": "512x512 any",
+      "type": "image/svg+xml",
       "purpose": "any maskable"
     }
   ]
