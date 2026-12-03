@@ -10,9 +10,9 @@
   "background_color": "#eef2f6",
   "icons": [
     {
-      "src": "fx-launcher-v4.svg",
-      "sizes": "512x512 any",
-      "type": "image/svg+xml",
+      "src": "fx-risk-icon-preview.png",
+      "sizes": "1254x1254",
+      "type": "image/png",
       "purpose": "any maskable"
     }
   ]
