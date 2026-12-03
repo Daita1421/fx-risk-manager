@@ -10,8 +10,14 @@
   "background_color": "#eef2f6",
   "icons": [
     {
-      "src": "fx-risk-icon-preview.png",
-      "sizes": "1254x1254",
+      "src": "fx-risk-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "fx-risk-icon-512.png",
+      "sizes": "512x512",
       "type": "image/png",
       "purpose": "any maskable"
     }
