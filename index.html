@@ -8,6 +8,8 @@
 .stop-method-ready > details:not([open]){display:none}
 .stop-planner{border:1px solid var(--fx-c-c5d7e9,#c5d7e9);border-radius:12px;background:var(--fx-c-f3f8fd,#f3f8fd);margin:14px 0;padding:12px;color:var(--fx-c-172e4b,#172e4b)}
 .stop-planner summary{cursor:pointer;font-weight:750;color:var(--fx-c-16436d,#16436d);min-height:32px}
+.chart-split-nav{display:flex;justify-content:flex-end;margin:4px 0 6px}
+.chart-split-nav a{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 12px;border:1px solid currentColor;border-radius:8px;font-size:.84rem;font-weight:700;text-decoration:none;color:var(--fx-c-14528e,#14528e)}
 .stop-tools{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:8px 0}
 .stop-tools select,.stop-tools button{width:auto;min-height:42px;margin:0}
 .stop-tools label{font-size:.84rem;margin:0}
@@ -372,6 +374,7 @@ html[data-fx-design=terminal][data-fx-theme=dark]{
 <button id="stopHandle" type="button" class="stop-handle" aria-label="損切り価格を調整。上下矢印で0.1 pips、Shiftと矢印で1 pip" disabled>↕ 損切り</button>
 </div>
 <div id="stopTimes" class="stop-times" aria-hidden="true" hidden></div>
+<div class="chart-split-nav"><a id="chartSplitLink" href="#splitWorkbench">分割エントリーへ <span aria-hidden="true">↓</span></a></div>
 
 <p id="stopDataNote" class="note" role="status">開くとローソク足を取得します。</p>
 <p id="stopPlannerHint" class="note">先にエントリー価格を入力してください。</p>
@@ -1594,6 +1597,7 @@ $('export').onclick=()=>{save();const blob=new Blob([JSON.stringify({...state,_f
   document.getElementById(id).scrollIntoView({block:'start'});
  };
  sidebar.addEventListener('click',navigate);appDock?.addEventListener('click',navigate);
+ document.getElementById('chartSplitLink').addEventListener('click',navigate);
  function route(){if(!reveal(location.hash.slice(1)))setActive('entrySection');}
  addEventListener('hashchange',route);
  updateMenu();route();
