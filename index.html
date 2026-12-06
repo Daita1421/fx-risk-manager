@@ -208,15 +208,15 @@ html[data-fx-design=terminal][data-fx-theme=dark]{
  --term-border:#2d4059;--term-accent:#8fc7ff;--term-accent-bg:#203a56;--term-head:#0e1828;--term-dock:#101b2c;
  --fx-surface:#111b2c;--fx-c-18263a:#eef4ff;--fx-c-53647b:#adc0da;--fx-c-617187:#afc0d6
 }
-[data-fx-design=terminal] #fxHeader{background:var(--term-head);border-bottom:1px solid #2e4460;padding-block-end:10px}
+[data-fx-design=terminal] #fxHeader{background:radial-gradient(ellipse at 18% 0%,#173940 0%,transparent 66%),linear-gradient(118deg,#122236,#0c1524 76%);border-bottom:1px solid #345357;box-shadow:0 3px 12px #07172324;padding-block-end:10px}
 [data-fx-design=terminal] .fx-header-inner{gap:12px}
 [data-fx-design=terminal] .fx-header-inner>div{min-width:0;flex:1;display:grid;grid-template-columns:1fr auto;align-items:center;gap:3px 9px}
 .fx-brand-terminal,.fx-brand-sub{display:none}
 [data-fx-design=terminal] .fx-brand-classic{display:none}
-[data-fx-design=terminal] #fxHeader h1{grid-column:1/-1;font-size:clamp(1.24rem,6.2vw,2rem);letter-spacing:.055em;line-height:1.16;margin:0}
-[data-fx-design=terminal] .fx-brand-terminal{display:inline-block;color:#f1f6ff;white-space:nowrap;font-weight:820}
-[data-fx-design=terminal] .fx-brand-terminal b{display:inline-block;color:#97d7ff;font-weight:900;border-inline-end:1px solid #466b90;padding-inline-end:.35em;margin-inline-end:.07em}
-[data-fx-design=terminal] .fx-brand-sub{display:block;grid-column:1;grid-row:2;color:#bacce2;font-size:clamp(.64rem,2.85vw,.8rem);font-weight:600;line-height:1.35;letter-spacing:.025em;margin:0}
+[data-fx-design=terminal] #fxHeader h1{grid-column:1/-1;font-size:clamp(1.24rem,6.2vw,2rem);letter-spacing:.03em;line-height:1.16;margin:0}
+[data-fx-design=terminal] .fx-brand-terminal{display:inline-block;color:#f6faff;white-space:nowrap;font-weight:790}
+[data-fx-design=terminal] .fx-brand-terminal b{display:inline-block;color:#b6f3e6;background:linear-gradient(145deg,#285652,#18383b);box-shadow:inset 0 0 0 1px #57918680,inset 0 1px #b9ffea33;min-width:1.62em;text-align:center;font-weight:900;padding:.12em .26em .15em;border-radius:.29em;line-height:1.04;margin-inline-end:.12em}
+[data-fx-design=terminal] .fx-brand-sub{display:block;grid-column:1;grid-row:2;color:#b5cad0;font-size:clamp(.64rem,2.85vw,.8rem);font-weight:600;line-height:1.35;letter-spacing:.025em;margin:0}
 @media(min-width:520px){
  [data-fx-design=terminal] #fxHeader h1{grid-column:1}
 }
