@@ -892,7 +892,7 @@ $('export').onclick=()=>{save();const blob=new Blob([JSON.stringify({...state,_f
     if(href)link.href=href;
     else link.removeAttribute('href');
   }
-  const tvPreviewEnabled=new URLSearchParams(location.search).get('tvPreview')==='1'&&typeof HTMLDialogElement!=='undefined';
+  const tvPreviewEnabled=new URLSearchParams(location.search).get('tvPreview')!=='0'&&typeof HTMLDialogElement!=='undefined';
   const tvPreviewButton=$('tvPreviewOpen');
   if(tvPreviewEnabled){
     const dialog=document.createElement('dialog');
