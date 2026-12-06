@@ -37,6 +37,9 @@
 .stop-times{display:flex;justify-content:space-between;gap:8px;color:var(--fx-c-526980,#526980);font-size:11px;font-variant-numeric:tabular-nums}
 .stop-times[hidden],.stop-chart-tools[hidden]{display:none}
 .stop-chart-pair{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:6px 0;color:var(--fx-c-16436d,#16436d)}.stop-chart-pair small{font-size:.78rem;color:var(--fx-c-526980,#526980)}.stop-chart-pair strong{font-size:1rem}
+.stop-tv-link{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:6px 10px;border:1px solid var(--fx-c-d1ddef,#d1ddef);border-radius:9px;color:inherit;text-decoration:none;font-weight:650;font-size:.84rem;margin-inline-start:auto}
+.stop-tv-link[hidden]{display:none}
+.stop-tv-link:focus-visible{outline:2px solid currentColor;outline-offset:2px}
 .stop-chart-tools{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0}
 .stop-chart-tools button{flex:1;min-width:54px;min-height:44px;padding:8px}
 @media(max-width:400px){.stop-chart-tools button{min-width:44px;padding:7px 4px;font-size:14px}}
@@ -216,7 +219,7 @@ details>summary{scroll-margin-block-start:88px}
 <button type="button" class="secondary" id="stopMethodChart" aria-controls="stopPlanner" aria-pressed="true">チャートで決める</button>
 <button type="button" class="secondary" id="stopMethodReverse" aria-controls="reverseSection" aria-pressed="false">金額から逆算</button>
 </div>
-<details id="stopPlanner" class="fx-menu-target stop-planner" name="stop-method" open><summary>チャートで損切りを調整</summary><div class="stop-chart-pair"><small>通貨ペア</small><strong id="stopChartPair"></strong></div><div class="stop-chart-tools" role="group" aria-label="ローソク足の時間足">
+<details id="stopPlanner" class="fx-menu-target stop-planner" name="stop-method" open><summary>チャートで損切りを調整</summary><div class="stop-chart-pair"><small>通貨ペア</small><strong id="stopChartPair"></strong><a id="stopTradingView" class="stop-tv-link" target="_blank" rel="noopener noreferrer" hidden>TradingViewで開く ↗</a></div><div class="stop-chart-tools" role="group" aria-label="ローソク足の時間足">
 <button type="button" class="secondary" data-tf="1" aria-pressed="false">1分</button>
 <button type="button" class="secondary" data-tf="5" aria-pressed="false">5分</button>
 <button type="button" class="secondary" data-tf="30" aria-pressed="false">30分</button>
@@ -865,6 +868,21 @@ $('export').onclick=()=>{save();const blob=new Blob([JSON.stringify({...state,_f
   const localSeries=new Map(), cache=new Map();
   let renderedPair=pairField.value, renderedSide=sideField.value;
   const tfButtons=[...planner.querySelectorAll('[data-tf]')];
+  function tradingViewChartUrl(pair, timeframe){
+    if(!/^[A-Z]{3}\/([A-Z]{3})$/.test(pair)||![1,5,30,60,240,1440].includes(timeframe))return '';
+    const url=new URL('https://jp.tradingview.com/chart/');
+    url.searchParams.set('symbol','OANDA:'+pair.replace('/',''));
+    url.searchParams.set('interval',timeframe===1440?'D':String(timeframe));
+    return url.href;
+  }
+  function syncTradingViewLink(){
+    const link=$('stopTradingView'),href=tradingViewChartUrl(pairField.value,tf);
+    link.hidden=!href;
+    if(href)link.href=href;
+    else link.removeAttribute('href');
+  }
+  pairField.addEventListener('input',syncTradingViewLink);
+  syncTradingViewLink();
   const dataNote=$('stopDataNote'),dataDetail=$('stopDataDetail');
   const nowFmt=new Intl.DateTimeFormat('ja-JP',{timeZone:'Asia/Tokyo',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
   const csvFmt=new Intl.DateTimeFormat('ja-JP',{timeZone:'UTC',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
@@ -1228,7 +1246,7 @@ $('export').onclick=()=>{save();const blob=new Blob([JSON.stringify({...state,_f
     const next=Number(b.dataset.tf);
     if(next===tf)return;
     resetDrag();tf=next;
-    tfButtons.forEach(v=>v.setAttribute('aria-pressed',String(v===b)));load();
+    tfButtons.forEach(v=>v.setAttribute('aria-pressed',String(v===b)));syncTradingViewLink();load();
   });
   $('stopCsvButton').onclick=()=>$('stopCsv').click();
   $('stopCsv').onchange=async e=>{
