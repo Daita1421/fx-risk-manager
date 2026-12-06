@@ -1238,13 +1238,14 @@ $('export').onclick=()=>{save();const blob=new Blob([JSON.stringify({...state,_f
     const chartBoxForReadout=plot.getBoundingClientRect(), readoutHeight=stopReadout.offsetHeight;
     const lineTop=$('lossMark').getBoundingClientRect().top;
     const readoutMin=chartBoxForReadout.top+3, readoutMax=chartBoxForReadout.bottom-3-readoutHeight;
-    let readoutTop=Math.max(readoutMin,Math.min(readoutMax,lineTop-8));
     const readoutBox=stopReadout.getBoundingClientRect(), knobBox=handle.getBoundingClientRect();
-    if(readoutBox.left<knobBox.right+4&&readoutTop<knobBox.bottom+4&&readoutTop+readoutHeight>knobBox.top-4){
-      const above=knobBox.top-4-readoutHeight, below=knobBox.bottom+4;
-      if(below<=readoutMax&&(above<readoutMin||Math.abs(below-readoutTop)<Math.abs(above-readoutTop)))readoutTop=below;
-      else if(above>=readoutMin)readoutTop=above;
-    }
+    const clearsKnobX=readoutBox.left>=knobBox.right+4||readoutBox.right<=knobBox.left-4;
+    const lineGap=6;
+    const below=Math.max(readoutMin,lineTop+2+lineGap,clearsKnobX?-Infinity:knobBox.bottom+4);
+    const above=Math.min(readoutMax,lineTop-lineGap-readoutHeight,clearsKnobX?Infinity:knobBox.top-4-readoutHeight);
+    // Keep both rows together and fully on one side of the stop line.
+    const readoutTop=below<=readoutMax?below:above>=readoutMin?above:
+      lineTop+2+lineGap<=readoutMax?Math.max(readoutMin,lineTop+2+lineGap):Math.min(readoutMax,lineTop-lineGap-readoutHeight);
     stopReadout.style.top=readoutTop-lineTop-2+'px';
     const lossLabel=$('lossMark').firstElementChild;
     const labelBox=lossLabel.getBoundingClientRect(), handleBox=handle.getBoundingClientRect();
