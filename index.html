@@ -222,9 +222,10 @@ html[data-fx-design=terminal][data-fx-theme=dark]{
 }
 [data-fx-design=terminal] #fxHeader small{display:none}
 #fxBrokerQuick{display:none}
-[data-fx-design=terminal] #fxBrokerBadge{display:none}
-[data-fx-design=terminal] #fxBrokerQuick{display:block;grid-column:2;grid-row:2;width:104px;max-width:100%;min-height:44px;margin:0;background:transparent;border:1px solid transparent;color:#deebff;font-size:.76rem;font-weight:750;padding:5px 6px;border-radius:7px;cursor:pointer;appearance:none;-webkit-appearance:none;text-align:center;color-scheme:dark;text-overflow:ellipsis}
-@media(min-width:520px){[data-fx-design=terminal] #fxBrokerQuick{grid-row:1/span 2}}
+[data-fx-design=terminal] #fxBrokerBadge{display:block;grid-area:2/2;justify-self:stretch;align-self:center;min-width:0;margin:0;padding:4px 2px;background:transparent;color:#deebff;font-size:.76rem;line-height:1.25;text-align:center;white-space:normal;pointer-events:none}
+[data-fx-design=terminal] .fx-header-inner>div:has(#fxBrokerQuick:focus-visible) #fxBrokerBadge{outline:2px solid #97d7ff;outline-offset:3px}
+[data-fx-design=terminal] #fxBrokerQuick{display:block;grid-area:2/2;align-self:stretch;z-index:1;width:112px;max-width:100%;min-height:44px;margin:0;opacity:0;cursor:pointer;color-scheme:dark}
+@media(min-width:520px){[data-fx-design=terminal] :is(#fxBrokerQuick,#fxBrokerBadge){grid-row:1/span 2}}
 [data-fx-design=terminal] #fxMenuToggle{border-radius:8px;background:#1b2e48;color:#dfedff;border-color:#3c5677;flex-shrink:0}
 [data-fx-design=terminal] main{padding-top:9px}
 [data-fx-design=terminal] main>.card{
@@ -270,7 +271,7 @@ html[data-fx-design=terminal][data-fx-theme=dark]{
  [data-fx-design=terminal] body.fx-menu-open .fx-app-dock,[data-fx-design=terminal]:has(input:focus,textarea:focus) .fx-app-dock{visibility:hidden}
 }
 @media(max-width:359px){
- [data-fx-design=terminal] #fxBrokerQuick{width:88px}
+ [data-fx-design=terminal] #fxBrokerQuick{width:104px}
  [data-fx-design=terminal] main>.card{padding:11px}
 }
 </style><script>(()=>{const root=document.documentElement,preview=new URLSearchParams(location.search).get('design')==='terminal';if(preview)root.dataset.fxDesign='terminal';try{const p=localStorage.getItem('fxRiskTheme');if(p==='dark'||p==='light')root.dataset.fxTheme=p;else if(preview)root.dataset.fxTheme='dark';}catch{if(preview)root.dataset.fxTheme='dark';}})();</script><script>(()=>{if(performance.getEntriesByType('navigation')[0]?.type!=='reload')return;if('scrollRestoration' in history)history.scrollRestoration='manual';if(location.hash)history.replaceState(history.state,'',location.pathname+location.search);addEventListener('pageshow',()=>requestAnimationFrame(()=>scrollTo(0,0)),{once:true});})();</script></head><body><nav id="fxSidebar" aria-label="FXツールのメニュー">
