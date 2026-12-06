@@ -825,7 +825,6 @@ $('splitStop').addEventListener('input',()=>{
  $('stop').value=$('splitStop').value;
  $('stop').dispatchEvent(new Event('input',{bubbles:true}));
 });
-$('splitChartJump').addEventListener('click',()=>{$('stopPlanner').open=true;});
 for(const id of ['splitCount','split1','split2','split3','weight1','weight2','weight3','splitStop']){
  $(id).addEventListener('input',()=>{$('splitSaved').textContent='';});
 }
@@ -1137,7 +1136,7 @@ $('export').onclick=()=>{save();const blob=new Blob([JSON.stringify({...state,_f
     candleGroup.replaceChildren(...els);
     times.replaceChildren(...[bars[0].t,bars.at(-1).t].map(t=>{const el=document.createElement('span');el.textContent=stamp(t,mode==='csv')+(mode==='csv'?'':' JST');return el;}));
   }
-  let chartScheduled = false;
+  let chartScheduled = false, keepSplitStopVisible = false;
   const number = field => field.value !== '' && Number.isFinite(Number(field.value)) ? Number(field.value) : NaN;
   const ie = () => {
     const yen = pairField.value.endsWith('/JPY');
@@ -1179,6 +1178,7 @@ $('export').onclick=()=>{save();const blob=new Blob([JSON.stringify({...state,_f
     if(!planner.open) return;
     if(renderedPair!==pairField.value){
       renderedPair=pairField.value;
+      keepSplitStopVisible=false;
       ++csvVersion;resetDrag();
       if(mode==='csv'&&!localSeries.has(renderedPair))mode='auto';
       load();
@@ -1197,6 +1197,10 @@ $('export').onclick=()=>{save();const blob=new Blob([JSON.stringify({...state,_f
     if(plot.hidden){scaleState=undefined;draw();return;}
     const bars=visibleBars();
     let s=drag?.scale??(hasLine?scaleFor(m,displayed,bars):scaleFor({...m,entry:candles.at(-1).c},candles.at(-1).c,bars));
+    if(!drag&&m.split&&keepSplitStopVisible&&hasLine&&s.market&&
+       (displayed<=s.low||displayed>=s.high||m.entry<=s.low||m.entry>=s.high)){
+      s=scaleFor(m,displayed,bars,true);
+    }
     if(!drag&&actual&&!m.split&&!$('adjustReverseStop').disabled&&s.market&&(displayed<s.low||displayed>s.high)){
       if(tf>5)s=scaleFor(m,displayed,bars,true);
       else{
@@ -1468,9 +1472,9 @@ $('export').onclick=()=>{save();const blob=new Blob([JSON.stringify({...state,_f
   $('stopConnect').onclick=()=>{++csvVersion;resetDrag();mode='api';$('stopRefresh').hidden=false;load(true);};
   $('stopRefresh').onclick=()=>{void load(true,true);};
   pairField.addEventListener('change',soon);
-  document.addEventListener('fx-state-sync',()=>{resetDrag();if(renderedPair!==pairField.value){renderedPair=pairField.value;if(mode==='csv'&&!localSeries.has(renderedPair))mode='auto';if(planner.open)load();}renderedSide=sideField.value;soon();});
+  document.addEventListener('fx-state-sync',()=>{resetDrag();if(renderedPair!==pairField.value){keepSplitStopVisible=false;renderedPair=pairField.value;if(mode==='csv'&&!localSeries.has(renderedPair))mode='auto';if(planner.open)load();}renderedSide=sideField.value;soon();});
   sideField.addEventListener('change',soon);
-  $('stopScale').addEventListener('change',()=>{resetDrag();soon();});
+  $('stopScale').addEventListener('change',()=>{keepSplitStopVisible=false;resetDrag();soon();});
   new ResizeObserver(soon).observe(plot);
   $('stopAuto').onclick=()=>{++csvVersion;resetDrag();mode='auto';$('stopRefresh').hidden=false;load(true);};
   planner.addEventListener('toggle',()=>{
@@ -1486,6 +1490,17 @@ $('export').onclick=()=>{save();const blob=new Blob([JSON.stringify({...state,_f
   };
   methodChart.onclick=()=>{planner.open=true;syncStopMethod();};
   methodReverse.onclick=()=>{reversePanel.open=true;syncStopMethod();};
+  $('splitChartJump').addEventListener('click',event=>{
+    if(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+    event.preventDefault();
+    keepSplitStopVisible=true;
+    planner.open=true;
+    syncStopMethod();
+    render();
+    if(location.hash!==event.currentTarget.hash)history.pushState(null,'',event.currentTarget.hash);
+    planner.scrollIntoView({block:'start'});
+    (handle.disabled?planner.querySelector('summary'):handle).focus({preventScroll:true});
+  });
   $('adjustReverseStop').onclick=()=>{
     $('splitWorkbench').open=false;
     planner.open=true;
@@ -1509,7 +1524,7 @@ $('export').onclick=()=>{save();const blob=new Blob([JSON.stringify({...state,_f
     $(id).addEventListener('input',()=>{$('copyStopStatus').textContent='';soon();});
   }
   // Existing calculator is authoritative, including all validation and rounding.
-  $('splitWorkbench').addEventListener('toggle',()=>{resetDrag();soon();});
+  $('splitWorkbench').addEventListener('toggle',()=>{if(!$('splitWorkbench').open)keepSplitStopVisible=false;resetDrag();soon();});
   $('split1').addEventListener('input',()=>{resetDrag();soon();});
   const chartResultObserver=new MutationObserver(soon);
   for(const id of ['usedLotOut','lossOut','splitLossTotal'])chartResultObserver.observe($(id),{childList:true});
