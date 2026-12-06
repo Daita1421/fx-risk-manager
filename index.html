@@ -27,7 +27,11 @@
 .stop-mark span{position:absolute;left:62px;right:auto;transform:translateY(-50%);border-radius:4px;padding:1px 4px;background:var(--fx-surface,#fff);font-size:12px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
 .stop-loss{--line:#a82838;border-top-style:solid}
 .stop-loss.preview{border-top-style:dotted}
-.stop-loss .stop-distance,.stop-loss.outside .stop-distance{left:auto;right:6px;top:0;transform:none;font-size:11px;line-height:15px;text-align:right;z-index:3}.stop-distance b{display:block}
+.stop-loss .stop-distance,.stop-loss.outside .stop-distance{left:auto;right:6px;top:0;transform:none;display:grid;gap:3px;justify-items:end;padding:6px 8px;box-sizing:border-box;max-width:calc(100% - 12px);border:1px solid #bc4155;border-radius:9px;background:#191e2b;color:#fff;box-shadow:0 2px 8px #0005;line-height:1.15;text-align:right;z-index:3}
+#stopLinePips{font-size:14px;font-weight:750;color:#fff}
+.stop-distance small{font-size:11px;font-weight:600;color:#f0c6ce;line-height:1.2;margin-right:5px}
+#stopLineLoss{font-size:16px;font-weight:800;color:#ffb8c5}
+.stop-distance .stop-loss-row{display:flex;align-items:baseline;flex-wrap:wrap;justify-content:flex-end}
 .stop-planner .stop-handle{position:absolute;left:50%;right:auto;transform:translate(-50%,-50%);z-index:2;min-height:44px;min-width:80px;padding:0 10px;margin:0;border:2px solid #fff;border-radius:24px;background:#a82838;color:#fff;touch-action:none;cursor:ns-resize;user-select:none;-webkit-user-select:none;box-shadow:0 1px 5px var(--fx-c-36131a38,#36131a38)}
 .stop-planner .stop-handle:focus-visible{outline:2px solid var(--fx-c-14263e,#14263e);outline-offset:1px}
 .stop-readout{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 8px;margin:8px 0;color:var(--fx-c-455b73,#455b73);font-size:13px}
@@ -368,7 +372,7 @@ html[data-fx-design=terminal][data-fx-theme=dark]{
 <div id="stopAxis" class="stop-axis" aria-hidden="true"></div>
 <div id="lastMark" class="stop-mark stop-last" hidden><span></span></div>
 <div id="entryMark" class="stop-mark stop-entry"><span></span></div>
-<div id="lossMark" class="stop-mark stop-loss"><span></span><span class="stop-distance"><b id="stopLinePips"></b><b id="stopLineLoss"></b></span></div>
+<div id="lossMark" class="stop-mark stop-loss"><span></span><span class="stop-distance"><b id="stopLinePips"></b><b class="stop-loss-row"><small id="stopLineLossLabel">想定損失</small><strong id="stopLineLoss"></strong></b></span></div>
 <button id="stopHandle" type="button" class="stop-handle" aria-label="損切り価格を調整。上下矢印で0.1 pips、Shiftと矢印で1 pip" disabled>↕ 損切り</button>
 </div>
 <div id="stopTimes" class="stop-times" aria-hidden="true" hidden></div>
@@ -1228,7 +1232,8 @@ $('export').onclick=()=>{save();const blob=new Blob([JSON.stringify({...state,_f
     const pipsLabel=$('stopLinePips'), stopReadout=pipsLabel.parentElement;
     pipsLabel.textContent=(Math.abs(m.entry-displayed)/m.pip).toFixed(1)+' pips';
     const chartLoss=actual?(m.split?($('addSplit').disabled?'—':$('splitLossTotal').textContent.split(' ／ ')[0]):$('lossOut').textContent):'—';
-    $('stopLineLoss').textContent=(m.split?'合計損失 ':'想定損失 ')+chartLoss;
+    $('stopLineLossLabel').textContent=m.split?'合計損失':'想定損失';
+    $('stopLineLoss').textContent=chartLoss;
     const near=Math.abs(ay-by)<18;
     $('entryMark').firstElementChild.style.top=near?(by>ay?'-9px':'9px'):'0';
     $('lossMark').firstElementChild.style.top=near?(by>ay?'9px':'-9px'):'0';
@@ -1238,7 +1243,7 @@ $('export').onclick=()=>{save();const blob=new Blob([JSON.stringify({...state,_f
     const chartBoxForReadout=plot.getBoundingClientRect(), readoutHeight=stopReadout.offsetHeight;
     const lineTop=$('lossMark').getBoundingClientRect().top;
     const readoutMin=chartBoxForReadout.top+3, readoutMax=chartBoxForReadout.bottom-3-readoutHeight;
-    let readoutTop=Math.max(readoutMin,Math.min(readoutMax,lineTop-8));
+    let readoutTop=Math.max(readoutMin,Math.min(readoutMax,lineTop-15));
     const readoutBox=stopReadout.getBoundingClientRect(), knobBox=handle.getBoundingClientRect();
     if(readoutBox.left<knobBox.right+4&&readoutTop<knobBox.bottom+4&&readoutTop+readoutHeight>knobBox.top-4){
       const above=knobBox.top-4-readoutHeight, below=knobBox.bottom+4;
