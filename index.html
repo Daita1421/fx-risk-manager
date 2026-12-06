@@ -40,6 +40,16 @@
 .stop-tv-link{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:6px 10px;border:1px solid var(--fx-c-d1ddef,#d1ddef);border-radius:9px;color:inherit;text-decoration:none;font-weight:650;font-size:.84rem;margin-inline-start:auto}
 .stop-tv-link[hidden]{display:none}
 .stop-tv-link:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+button.stop-tv-link{width:auto;background:var(--fx-surface,white);color:inherit}
+.tv-preview{border:0;border-radius:14px;padding:12px;width:min(96vw,960px);height:min(90dvh,760px);max-width:none;max-height:none;background:var(--fx-surface,white);color:inherit;overflow:hidden}
+.tv-preview[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:10px}
+.tv-preview::backdrop{background:#101724aa}
+.tv-preview-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.tv-preview-head h3{margin:0;font-size:1rem}
+.tv-preview-head form{margin:0;flex:none}
+.tv-preview-head button{min-height:44px;width:auto;margin:0;padding-inline:12px}
+.tv-preview-content,.tv-preview-content iframe{width:100%;height:100%;border:0;display:block}
+@media(max-width:600px){.tv-preview{margin:auto 0 0;width:100%;height:100dvh;border-radius:0;padding: max(10px,env(safe-area-inset-top)) 8px max(8px,env(safe-area-inset-bottom))}}
 .stop-chart-tools{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0}
 .stop-chart-tools button{flex:1;min-width:54px;min-height:44px;padding:8px}
 @media(max-width:400px){.stop-chart-tools button{min-width:44px;padding:7px 4px;font-size:14px}}
@@ -219,7 +229,7 @@ details>summary{scroll-margin-block-start:88px}
 <button type="button" class="secondary" id="stopMethodChart" aria-controls="stopPlanner" aria-pressed="true">チャートで決める</button>
 <button type="button" class="secondary" id="stopMethodReverse" aria-controls="reverseSection" aria-pressed="false">金額から逆算</button>
 </div>
-<details id="stopPlanner" class="fx-menu-target stop-planner" name="stop-method" open><summary>チャートで損切りを調整</summary><div class="stop-chart-pair"><small>通貨ペア</small><strong id="stopChartPair"></strong><a id="stopTradingView" class="stop-tv-link" target="_blank" rel="noopener noreferrer" hidden>TradingViewで開く ↗</a></div><div class="stop-chart-tools" role="group" aria-label="ローソク足の時間足">
+<details id="stopPlanner" class="fx-menu-target stop-planner" name="stop-method" open><summary>チャートで損切りを調整</summary><div class="stop-chart-pair"><small>通貨ペア</small><strong id="stopChartPair"></strong><a id="stopTradingView" class="stop-tv-link" target="_blank" rel="noopener noreferrer" hidden>TradingViewで開く ↗</a><button id="tvPreviewOpen" type="button" class="stop-tv-link" aria-haspopup="dialog" hidden>TradingViewで見る</button></div><div class="stop-chart-tools" role="group" aria-label="ローソク足の時間足">
 <button type="button" class="secondary" data-tf="1" aria-pressed="false">1分</button>
 <button type="button" class="secondary" data-tf="5" aria-pressed="false">5分</button>
 <button type="button" class="secondary" data-tf="30" aria-pressed="false">30分</button>
@@ -877,9 +887,42 @@ $('export').onclick=()=>{save();const blob=new Blob([JSON.stringify({...state,_f
   }
   function syncTradingViewLink(){
     const link=$('stopTradingView'),href=tradingViewChartUrl(pairField.value,tf);
-    link.hidden=!href;
+    link.hidden=!href||tvPreviewEnabled;
+    tvPreviewButton.hidden=!href||!tvPreviewEnabled;
     if(href)link.href=href;
     else link.removeAttribute('href');
+  }
+  const tvPreviewEnabled=new URLSearchParams(location.search).get('tvPreview')==='1'&&typeof HTMLDialogElement!=='undefined';
+  const tvPreviewButton=$('tvPreviewOpen');
+  if(tvPreviewEnabled){
+    const dialog=document.createElement('dialog');
+    dialog.className='tv-preview';
+    dialog.setAttribute('aria-labelledby','tvPreviewTitle');
+    dialog.innerHTML='<header class="tv-preview-head" style="padding:0;background:none;color:inherit"><h3 id="tvPreviewTitle"></h3><form method="dialog"><button type="submit" class="secondary" autofocus>閉じる</button></form></header><div class="tv-preview-content"></div><small><a class="tv-preview-attribution" target="_blank" rel="noopener noreferrer">Chart by TradingView</a></small>';
+    document.body.append(dialog);
+    const content=dialog.querySelector('.tv-preview-content');
+    const title=dialog.querySelector('h3');
+    const labels={1:'1分足',5:'5分足',30:'30分足',60:'1時間足',240:'4時間足',1440:'日足'};
+    tvPreviewButton.addEventListener('click',()=>{
+      const url=tradingViewChartUrl(pairField.value,tf);
+      if(!url||dialog.open)return;
+      const params=new URL(url).searchParams;
+      const ticker=params.get('symbol'), interval=params.get('interval');
+      title.textContent=pairField.value+'・'+labels[tf]+'（OANDA）';
+      const cfg={symbol:ticker,interval,timezone:'Asia/Tokyo',theme:document.documentElement.dataset.fxTheme==='dark'?'dark':'light',style:'1',locale:'ja',allow_symbol_change:false,hide_side_toolbar:true,hide_volume:true,autosize:true};
+      const frame=document.createElement('iframe');
+      frame.title='TradingView '+title.textContent;
+      // Load only the cross-origin widget; it cannot access the calculator or its stored data.
+      frame.setAttribute('sandbox','allow-scripts allow-same-origin');
+      frame.referrerPolicy='no-referrer';
+      const widget=new URL('https://www.tradingview-widget.com/embed-widget/advanced-chart/?locale=ja');
+      widget.hash=encodeURIComponent(JSON.stringify({...cfg,width:'100%',height:'100%'}));
+      frame.src=widget.href;
+      dialog.querySelector('.tv-preview-attribution').href='https://www.tradingview.com/symbols/'+ticker.replace(':','-')+'/';
+      content.replaceChildren(frame);
+      dialog.showModal();
+    });
+    dialog.addEventListener('close',()=>{content.replaceChildren();tvPreviewButton.focus({preventScroll:true});});
   }
   pairField.addEventListener('input',syncTradingViewLink);
   syncTradingViewLink();
