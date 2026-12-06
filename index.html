@@ -423,13 +423,14 @@ html[data-fx-design=terminal][data-fx-theme=dark]{
 <div><small>想定損失額</small><strong id="lossOut">—</strong></div>
 </div><div id="validation" class="err hidden"></div>
 <details class="quick-fold"><summary>計算の内訳</summary><div class="grid3"><div class="metric"><small>取引数量</small><strong id="qtyOut">—</strong></div><div class="metric"><small>想定損失率</small><strong id="lossPct">—</strong></div><div class="metric"><small>今回の未使用許容額</small><strong id="remainOut">—</strong></div><div class="metric"><small>許容額との差額</small><strong id="diffOut">—</strong></div></div></details><div class="quick-actions"><button type="button" id="addSingle">保有ポジションに記録</button><p class="note" id="entrySaved" role="status"></p></div><p class="note">追加したポジションは保有中としてリスク合算されます。実際の発注は行いません。</p><details class="fx-menu-target quick-fold split-workbench" id="splitWorkbench"><summary>分割エントリー計算</summary>
+<div class="field"><label for="splitMode">分け方</label><select id="splitMode"><option value="lot" selected>使用ロットを分ける</option><option value="risk">許容損失額から逆算</option></select></div>
 <p class="note" id="splitContext"></p>
 <div class="split-controls">
 <div class="field"><label for="splitCount">分割回数</label><select id="splitCount"><option value="2">2回</option><option value="3" selected>3回</option></select></div>
 <div class="field"><label for="splitStop">共通の損切り価格</label><input id="splitStop" type="number" min="0" step="any" inputmode="decimal" placeholder="価格"><a href="#stopPlanner" id="splitChartJump">チャートで調整 ↑</a></div>
 </div>
 <div class="split-leg" id="splitLeg1"><div class="field"><label for="split1">1回目の建値</label><input id="split1" type="number" min="0" step="any" inputmode="decimal" placeholder="価格"><button id="splitUseEntry" class="secondary split-copy-entry" type="button" disabled>新規の建値を使う</button></div><div class="split-result"><small>ロット</small><strong id="splitLot1">—</strong></div><div class="split-result"><small>想定損失</small><strong id="splitLoss1">—</strong></div><p class="note split-leg-note" id="splitNote1"></p></div><div class="split-leg" id="splitLeg2"><div class="field"><label for="split2">2回目の建値</label><input id="split2" type="number" min="0" step="any" inputmode="decimal" placeholder="価格"></div><div class="split-result"><small>ロット</small><strong id="splitLot2">—</strong></div><div class="split-result"><small>想定損失</small><strong id="splitLoss2">—</strong></div><p class="note split-leg-note" id="splitNote2"></p></div><div class="split-leg" id="splitLeg3"><div class="field"><label for="split3">3回目の建値</label><input id="split3" type="number" min="0" step="any" inputmode="decimal" placeholder="価格"></div><div class="split-result"><small>ロット</small><strong id="splitLot3">—</strong></div><div class="split-result"><small>想定損失</small><strong id="splitLoss3">—</strong></div><p class="note split-leg-note" id="splitNote3"></p></div>
-<details class="split-weights"><summary>損失予算の配分を調整</summary><p class="note">配分するのは損失予算で、ロットではありません。選択した回数分の比率が合計100%になるよう計算します。</p><div class="grid3"><div class="field" id="splitWeight1"><label for="weight1">1回目の比率</label><input id="weight1" type="number" min="0" step="any" value="50"></div><div class="field" id="splitWeight2"><label for="weight2">2回目の比率</label><input id="weight2" type="number" min="0" step="any" value="30"></div><div class="field" id="splitWeight3"><label for="weight3">3回目の比率</label><input id="weight3" type="number" min="0" step="any" value="20"></div></div></details>
+<details class="split-weights"><summary id="splitWeightSummary">ロットの配分を調整</summary><p class="note" id="splitWeightNote"></p><div class="grid3"><div class="field" id="splitWeight1"><label for="weight1">1回目の比率</label><input id="weight1" type="number" min="0" step="any" value="50"></div><div class="field" id="splitWeight2"><label for="weight2">2回目の比率</label><input id="weight2" type="number" min="0" step="any" value="30"></div><div class="field" id="splitWeight3"><label for="weight3">3回目の比率</label><input id="weight3" type="number" min="0" step="any" value="20"></div></div></details>
 <div class="split-total"><div><small>合計ロット</small><strong id="splitLotTotal">—</strong></div><div><small>合計想定損失 ／ 上限</small><strong id="splitLossTotal">—</strong></div></div>
 <p id="splitOut" class="note" role="status"></p>
 <button id="addSplit" type="button" class="secondary" disabled>分割分をまとめて記録</button><p class="note" id="splitSaved" role="status"></p><p class="note">このツール内の保有ポジションに記録します。発注はしません。</p></details></section><details class="fx-menu-target card fold" id="positionSettings"><summary><span class="positions-title">保有ポジション <span id="positionCount" class="tag">0件</span></span><small id="positionSummary" class="positions-summary" hidden></small></summary><div class="fold-body"><div class="grid"><div class="metric"><small>保有中の想定損失合計</small><strong id="openRisk">—</strong></div><div class="metric"><small>保有中の合計リスク率</small><strong id="freeRisk">—</strong></div></div><div id="portfolioWarning" class="warn hidden"></div><div id="positions"></div><p class="note">各エントリーの損失許容率は登録時に記録され、次のエントリーでは自由に変更できます。合計リスクは警告用の参考表示で、新規ロットから差し引きません。保有ポジションの想定損失は、登録時の換算レートを使用。最新のレート・手数料・スリッページは自動反映されません。</p></div></details><details class="fx-menu-target card fold" id="historySettings"><summary>決済履歴・口座資金の自動更新</summary><div class="fold-body"><p class="note">保有ポジションを決済した場合は、上の「保有ポジション」にある「決済して履歴に登録」を使ってください。エントリー詳細も一緒に記録されます。</p><details class="item" id="manualHistory"><summary style="cursor:pointer;font-weight:700;color:#16436d">過去の未登録取引を追加</summary><p class="warn">⚠ 保有ポジションから決済登録した取引は、ここで再登録しないでください。二重登録すると口座資金が誤って増減します。</p><div class="grid"><div class="field"><label>決済日</label><input id="closeDate" type="date"></div><div class="field"><label for="pnl">売買損益（円・スワップを除く）</label><input id="pnl" type="number" step="any" placeholder="例 -2500"></div><div class="field"><label for="historySwap">スワップ（円・任意）</label><input id="historySwap" type="number" step="any" placeholder="例 -150"></div></div><p class="note">受取はプラス、支払いはマイナス。スワップなしは空欄でOK。合計を残高に反映します。</p><div class="field"><label>メモ</label><input id="memo" placeholder="任意"></div><button id="addHistory">未登録取引の損益を追加</button></details><div class="grid"><div class="metric"><small>更新後の現金残高</small><strong id="historyBalance">—</strong></div><div class="metric"><small>累計確定損益</small><strong id="historyTotal">—</strong></div></div><div class="metric" style="margin-top:10px"><small>更新後のトレード用資金（現金＋クレジット）</small><strong id="historyTradingBalance">—</strong></div><p class="note">履歴をタップすると取引の詳細を確認できます。履歴の「決済後」は現金・クレジット・合計資金をそれぞれ表示します。過去の取引・クレジット変更は日付順に再計算します。</p><div id="history"></div><div class="row fx-menu-target" id="backupSection"><button id="export" class="secondary">選択中の業者をJSONでバックアップ</button><button id="importBtn" class="secondary">バックアップを復元</button></div><input id="importFile" class="hidden" type="file" accept="application/json,.json"><p class="note">バックアップと復元は選択中の業者だけが対象です。履歴と設定はブラウザのローカル保存です。端末間で自動同期されません。ブラウザデータ削除や端末変更に備えてバックアップしてください。</p></div></details><nav id="fxAppDock" class="fx-app-dock" aria-label="取引画面に移動"><a href="#entrySection"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-8-8v16"/></svg><span>エントリー</span></a><a href="#stopMethodSection"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6zM9 12h6"/></svg><span>損切り</span></a><button id="fxDockTradingView" type="button" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19h18M5 14l4-4 4 2 5-6m-3 0h3v3"/></svg><span>チャート</span></button><a href="#positionSettings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16v12H4zM8 8V5h8v3M4 13h16"/></svg><span>保有</span></a><a href="#historySettings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5a7 7 0 1 1-7 7m0 0V8m0 4h4m3-3v4l3 2"/></svg><span>履歴</span></a></nav></main></div><dialog id="entryReasonDialog" class="entry-reason-dialog" aria-labelledby="entryReasonTitle">
@@ -491,7 +492,7 @@ $('fxBrokerRename').onclick=()=>updateBrokers(false);
 window.addEventListener('storage',e=>{if(e.key===brokerListKey){
  brokers=readProfiles();broker=brokers.find(p=>p.id===brokerId)||broker;showBroker();
 }});
-const defaults={initial:'0',credit:'0',risk:'20',pair:'USD/JPY',side:'buy',entry:'',stop:'',fx:'',fixedLot:'0.10',splitCount:'3',entryLot:'',marginLeverage:'1000',split1:'',split2:'',split3:'',weight1:'50',weight2:'30',weight3:'20',positions:[],history:[],creditHistory:[]};let storageRaw=readPreferences(key),pendingRaw=null,writeTask=null,saveEpoch=0;
+const defaults={initial:'0',credit:'0',risk:'20',pair:'USD/JPY',side:'buy',entry:'',stop:'',fx:'',fixedLot:'0.10',splitCount:'3',splitMode:'lot',entryLot:'',marginLeverage:'1000',split1:'',split2:'',split3:'',weight1:'50',weight2:'30',weight3:'20',positions:[],history:[],creditHistory:[]};let storageRaw=readPreferences(key),pendingRaw=null,writeTask=null,saveEpoch=0;
 function decodeState(raw){
  const fresh={...defaults,positions:[],history:[],creditHistory:[]};
  let data;try{data={...fresh,...JSON.parse(raw||'{}')}}catch{data=fresh;}
@@ -499,7 +500,7 @@ function decodeState(raw){
  return data;
 }
 let state=decodeState(storageRaw);
-const ids=['initial','credit','risk','pair','side','entry','stop','fx','entryLot','marginLeverage','splitCount','split1','split2','split3','weight1','weight2','weight3'];function formatEntryLot(){const field=$('entryLot'),value=field.value;if(/^[0-9]+$/.test(value)&&Number.isFinite(Number(value)))field.value=value+'.0';}
+const ids=['initial','credit','risk','pair','side','entry','stop','fx','entryLot','marginLeverage','splitCount','splitMode','split1','split2','split3','weight1','weight2','weight3'];function formatEntryLot(){const field=$('entryLot'),value=field.value;if(/^[0-9]+$/.test(value)&&Number.isFinite(Number(value)))field.value=value+'.0';}
 function restoreFields(){
  ids.forEach(id=>{
   if(id!=='marginLeverage'){if(state[id]!==undefined)$(id).value=state[id];return;}
@@ -799,51 +800,72 @@ $('splitUseEntry').addEventListener('click',()=>{
  first.value=price;
  first.dispatchEvent(new Event('input',{bubbles:true}));
 });
+function splitLotPlan(cents, shares){
+ const raw=shares.map(w=>w*cents), plan=raw.map(Math.floor);
+ const remainder=cents-plan.reduce((a,b)=>a+b,0);
+ if(!Number.isInteger(remainder)||remainder<0||remainder>plan.length)return null;
+ const order=raw.map((v,i)=>({i,r:v-plan[i]})).sort((a,b)=>b.r-a.r||a.i-b.i);
+ for(let k=0;k<remainder;k++)plan[order[k].i]++;
+ return plan.reduce((a,b)=>a+b,0)===cents?plan:null;
+}
 function renderSplit(){
  const source=splitEntrySource(),useEntry=$('splitUseEntry');
  useEntry.disabled=!source;
  useEntry.textContent=source?source+'を使う':'新規の建値を使う';
  useEntry.setAttribute('aria-label',source?'新規の建値 '+source+' を1回目に使う':'新規の建値を1回目に使う');
- const c=calc,count=$('splitCount').value==='2'?2:3,rows=[],weights=Array.from({length:count},(_,i)=>n($('weight'+(i+1)).value)),sum=weights.reduce((a,b)=>a+b,0);
+ const c=calc,count=$('splitCount').value==='2'?2:3,byLot=$('splitMode').value!=='risk',rows=[];
+ const weights=Array.from({length:count},(_,i)=>n($('weight'+(i+1)).value)),sum=weights.reduce((a,b)=>a+b,0);
  const sideOK=c.side==='buy'||c.side==='sell',stopOK=valid($('stop').value)&&c.stop>0,fxOK=c.quote==='JPY'||(valid($('fx').value)&&c.fx>0),budgetOK=Number.isFinite(c.free)&&c.free>0,weightsOK=Number.isFinite(sum)&&sum>0&&weights.every((w,i)=>valid($('weight'+(i+1)).value)&&w>0);
- const ready=sideOK&&stopOK&&fxOK&&budgetOK&&weightsOK;
+ const desired=Math.round(c.lots*100),lotOK=Number.isSafeInteger(desired)&&desired>0;
+ const shares=weightsOK?weights.map(w=>w/sum):[];
+ const plan=byLot&&lotOK&&weightsOK?splitLotPlan(desired,shares):null,planOK=!!plan&&plan.every(x=>x>0);
+ const ready=sideOK&&stopOK&&fxOK&&(byLot?planOK:budgetOK&&weightsOK);
  if($('splitStop').value!==$('stop').value)$('splitStop').value=$('stop').value;
- $('splitContext').textContent=$('pair').value+' ／ '+(sideOK?(c.side==='buy'?'買い':'売り'):'売買方向は上の「新規エントリー」で選択')+'。共通の損切りを使い、ロットは各回で自動計算します。';
+ $('splitContext').textContent=$('pair').value+' ／ '+(sideOK?(c.side==='buy'?'買い':'売り'):'売買方向は上で選択')+' ／ '+(byLot?'分割元：新規の使用ロット '+(lotOK?num(c.lots)+' lot':'未入力'):'許容損失額から逆算');
+ $('splitWeightSummary').textContent=byLot?'ロットの配分を調整':'損失予算の配分を調整';
+ $('splitWeightNote').textContent=byLot?'使用ロットを0.01 lot単位で配分し、端数は小数部分の大きい回から配ります。':'配分するのは損失予算です。各回の建値と共通の損切り価格からロットを逆算します。';
  $('splitLeg3').hidden=count===2;$('splitWeight3').hidden=count===2;
  let total=0,totalLot=0;
  for(let i=1;i<=count;i++){
-   const value=$('split'+i).value,price=n(value),hasPrice=valid(value)&&price>0;
-   const share=weightsOK?weights[i-1]/sum:NaN;
-   let note=Number.isFinite(share)&&budgetOK?'損失予算 '+money(c.free*share)+'（'+num(share*100,1)+'%）':'',result;
+   const field=$('split'+i),price=n(field.value),hasPrice=valid(field.value)&&price>0;
+   const share=shares[i-1],allocated=planOK?plan[i-1]:null;
+   let note=byLot?(planOK?'配分比率 '+num(share*100,1)+'%':''):(weightsOK&&budgetOK?'損失予算 '+money(c.free*share)+'（'+num(share*100,1)+'%）':''),result;
    if(ready&&hasPrice){
-     if(c.side==='buy'?price<=c.stop:price>=c.stop) note=c.side==='buy'?'建値は損切り価格より上にしてください。':'建値は損切り価格より下にしてください。';
-     else {
-       const perLot=Math.abs(price-c.stop)*100000*c.fx,target=c.free*share;
-       let cents=Math.floor((target/perLot+1e-10)*100);
-       if(Number.isSafeInteger(cents)&&cents/100*perLot>target+Math.max(1,target)*1e-10)cents--;
-       if(Number.isSafeInteger(cents)&&cents>=1){
+     if(c.side==='buy'?price<=c.stop:price>=c.stop)note=c.side==='buy'?'建値は損切り価格より上にしてください。':'建値は損切り価格より下にしてください。';
+     else{
+       const perLot=Math.abs(price-c.stop)*100000*c.fx;
+       let cents=allocated;
+       if(!byLot){
+         const target=c.free*share;
+         cents=Math.floor((target/perLot+1e-10)*100);
+         if(Number.isSafeInteger(cents)&&cents/100*perLot>target+Math.max(1,target)*1e-10)cents--;
+       }
+       if(Number.isSafeInteger(cents)&&cents>=1&&Number.isFinite(cents/100*perLot)){
          const lot=cents/100,risk=lot*perLot;
          result={i,price,lot,risk};total+=risk;totalLot+=cents;
-       }else note='この損失予算では最小ロット（0.01）に届きません。';
+       }else note=byLot?'損失額を計算できません。価格と円換算レートを確認してください。':'この損失予算では最小ロット（0.01）に届きません。';
      }
    }
    $('splitNote'+i).textContent=note;
-   $('splitLot'+i).textContent=result?num(result.lot)+' lot':'—';
+   $('splitLot'+i).textContent=byLot?(allocated===null?'—':num(allocated/100)+' lot'):(result?num(result.lot)+' lot':'—');
    $('splitLoss'+i).textContent=result?money(result.risk):'—';
    if(result)rows.push(result);
  }
- const complete=ready&&rows.length===count&&Number.isSafeInteger(totalLot)&&Number.isFinite(total)&&total<=c.free+Math.max(1,c.free)*1e-10;
+ const full=ready&&rows.length===count&&Number.isSafeInteger(totalLot)&&Number.isFinite(total)&&(!byLot||totalLot===desired);
+ const over=full&&budgetOK&&total>c.free+Math.max(1,c.free)*1e-10,complete=full&&budgetOK&&!over;
  c.splits=complete?rows:[];
  $('addSplit').disabled=!complete;
- $('splitLotTotal').textContent=rows.length?num(totalLot/100)+' lot':'—';
- $('splitLossTotal').textContent=(rows.length?money(total):'—')+' ／ '+(budgetOK?money(c.free):'—');
- $('splitOut').textContent=!sideOK?'上の「新規エントリー」で売買方向を選んでください。':!budgetOK?'上の「口座資金・リスク設定」でトレード用資金を確認してください。':!stopOK?'共通の損切り価格を入力してください。':!fxOK?'上の「新規エントリー」で円換算レートを入力または取得してください。':!weightsOK?'配分を開き、選択した各回に正の比率を入力してください。':complete?'全'+count+'回が約定し、共通の損切り価格に達した場合の試算です。':rows.length+'／'+count+'回を計算済み。全回分の建値と各欄のメッセージを確認してください。';
+ $('splitLotTotal').textContent=byLot?(planOK?num(desired/100)+' lot':'—'):(rows.length?num(totalLot/100)+' lot':'—');
+ $('splitLossTotal').dataset.full=String(full);
+ $('splitLossTotal').textContent=(full||(!byLot&&rows.length)?money(total):'—')+' ／ '+(budgetOK?money(c.free):'—');
+ $('splitOut').classList.toggle('warn',over);
+ $('splitOut').textContent=byLot&&!lotOK?'上の「新規エントリー」で使用ロットを入力してください。':!weightsOK?'配分を開き、各回に正の比率を入力してください。':byLot&&!planOK?'各回に0.01 lot以上が必要です。使用ロット・分割回数・配分を見直してください。':!sideOK?'上の「新規エントリー」で売買方向を選んでください。':!stopOK?'共通の損切り価格を入力してください。':!fxOK?'上の「新規エントリー」で円換算レートを入力または取得してください。':!budgetOK?'上の「口座資金・リスク設定」でトレード用資金を確認してください。':over?'許容損失額を超えています。ロットは変更せず表示しています。このままでは記録できません。':complete?'全'+count+'回が約定し、共通の損切り価格に達した場合の試算です。':rows.length+'／'+count+'回を計算済み。全回分の建値を確認してください。';
 }
 $('splitStop').addEventListener('input',()=>{
  $('stop').value=$('splitStop').value;
  $('stop').dispatchEvent(new Event('input',{bubbles:true}));
 });
-for(const id of ['splitCount','split1','split2','split3','weight1','weight2','weight3','splitStop']){
+for(const id of ['splitCount','splitMode','split1','split2','split3','weight1','weight2','weight3','splitStop']){
  $(id).addEventListener('input',()=>{$('splitSaved').textContent='';});
 }
 const emptyReasonMessage='エントリー根拠は記録されていません。';
@@ -1249,7 +1271,7 @@ $('export').onclick=()=>{save();const blob=new Blob([JSON.stringify({...state,_f
     $('lossMark').firstElementChild.textContent=(stopOutside?(stopY<0?'↑ ':'↓ '):'')+(actual?'損切り ':'仮 ')+(actual?stopField.value:defaultStop);
     const pipsLabel=$('stopLinePips'), stopReadout=pipsLabel.parentElement;
     pipsLabel.textContent=(Math.abs(m.entry-displayed)/m.pip).toFixed(1)+' pips';
-    const chartLoss=actual?(m.split?($('addSplit').disabled?'—':$('splitLossTotal').textContent.split(' ／ ')[0]):$('lossOut').textContent):'—';
+    const chartLoss=actual?(m.split?($('splitLossTotal').dataset.full!=='true'?'—':$('splitLossTotal').textContent.split(' ／ ')[0]):$('lossOut').textContent):'—';
     $('stopLineLoss').textContent=chartLoss;
     const near=Math.abs(ay-by)<18;
     $('entryMark').firstElementChild.style.top=near?(by>ay?'-9px':'9px'):'0';
