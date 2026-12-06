@@ -289,7 +289,38 @@ html[data-fx-design=terminal][data-fx-theme=dark]{
  [data-fx-design=terminal] #fxBrokerQuick{width:104px}
  [data-fx-design=terminal] main>.card{padding:11px}
 }
-</style><script>(()=>{const root=document.documentElement,terminal=new URLSearchParams(location.search).get('design')!=='classic';if(terminal)root.dataset.fxDesign='terminal';try{const p=localStorage.getItem('fxRiskTheme');if(p==='dark'||p==='light')root.dataset.fxTheme=p;else if(terminal)root.dataset.fxTheme='dark';}catch{if(terminal)root.dataset.fxTheme='dark';}})();</script><script>(()=>{if(performance.getEntriesByType('navigation')[0]?.type!=='reload')return;if('scrollRestoration' in history)history.scrollRestoration='manual';if(location.hash)history.replaceState(history.state,'',location.pathname+location.search);addEventListener('pageshow',()=>requestAnimationFrame(()=>scrollTo(0,0)),{once:true});})();</script></head><body><nav id="fxSidebar" aria-label="FXツールのメニュー">
+</style><script>(()=>{const root=document.documentElement,terminal=new URLSearchParams(location.search).get('design')!=='classic';if(terminal)root.dataset.fxDesign='terminal';try{const p=localStorage.getItem('fxRiskTheme');if(p==='dark'||p==='light')root.dataset.fxTheme=p;else if(terminal)root.dataset.fxTheme='dark';}catch{if(terminal)root.dataset.fxTheme='dark';}})();</script><script>(()=>{
+ const key='fx-app-refresh-view-v1',isReload=performance.getEntriesByType('navigation')[0]?.type==='reload';
+ let view=null;
+ try{
+  const raw=sessionStorage.getItem(key);
+  if(raw!==null){sessionStorage.removeItem(key);if(isReload)view=JSON.parse(raw);}
+ }catch{}
+ if(!isReload)return;
+ if('scrollRestoration' in history)history.scrollRestoration='manual';
+ const keep=view?.href===location.href&&Date.now()-view.at<60000&&Number.isFinite(view.y)&&Number.isFinite(view.x)&&Array.isArray(view.folds);
+ if(!keep){
+  if(location.hash)history.replaceState(history.state,'',location.pathname+location.search);
+  addEventListener('pageshow',()=>requestAnimationFrame(()=>scrollTo(0,0)),{once:true});
+  return;
+ }
+ const root=document.documentElement;
+ root.dataset.fxRestoringView='1';
+ root.style.overflowAnchor='none';
+ function restore(){
+  const folds=[...document.querySelectorAll('main details')];
+  if(folds.length===view.folds.length){
+   folds.forEach((node,i)=>{if(!view.folds[i])node.open=false;});
+   folds.forEach((node,i)=>{if(view.folds[i])node.open=true;});
+  }
+  scrollTo({left:view.x,top:view.y,behavior:'instant'});
+ }
+ addEventListener('DOMContentLoaded',restore,{once:true});
+ addEventListener('pageshow',()=>requestAnimationFrame(()=>{
+  restore();
+  requestAnimationFrame(()=>{root.style.overflowAnchor='';delete root.dataset.fxRestoringView;});
+ }),{once:true});
+})();</script></head><body><nav id="fxSidebar" aria-label="FXツールのメニュー">
 <button type="button" id="fxMenuClose" aria-label="メニューを閉じる">×</button><h2>FXツール</h2>
 <div class="fx-broker"><label for="fxBrokerSelect">FX業者</label><select id="fxBrokerSelect"></select>
 <details id="fxBrokerManage"><summary>業者を追加・名前変更</summary>
@@ -536,7 +567,11 @@ window.addEventListener('storage',e=>{if(e.storageArea===localStorage&&(e.key===
 $('fxAppReload').addEventListener('click',async event=>{
  const button=event.currentTarget;
  button.disabled=true;
- if(await saveConfirmed()){location.reload();return;}
+ const view={href:location.href,at:Date.now(),x:window.scrollX,y:window.scrollY,folds:[...document.querySelectorAll('main details')].map(node=>node.open)};
+ if(await saveConfirmed()){
+  try{sessionStorage.setItem('fx-app-refresh-view-v1',JSON.stringify(view));}catch{}
+  location.reload();return;
+ }
  button.disabled=false;
 });
 function reversePrice(entry, lots, yenAmount, fx, isBuy, decimals){
@@ -1533,7 +1568,7 @@ $('export').onclick=()=>{save();const blob=new Blob([JSON.stringify({...state,_f
  function route(){if(!reveal(location.hash.slice(1)))setActive('entrySection');}
  addEventListener('hashchange',route);
  updateMenu();route();
- if(targets.has(location.hash.slice(1)))requestAnimationFrame(()=>document.getElementById(location.hash.slice(1))?.scrollIntoView({block:'start'}));
+ if(!root.dataset.fxRestoringView&&targets.has(location.hash.slice(1)))requestAnimationFrame(()=>document.getElementById(location.hash.slice(1))?.scrollIntoView({block:'start'}));
 })();
 </script><script>
 (()=>{
