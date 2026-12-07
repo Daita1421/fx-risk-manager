@@ -329,6 +329,7 @@ html[data-fx-design=terminal][data-fx-theme=dark]{
 .fx-cal-nav button,#fxCalToday{min-height:44px;padding:4px}
 .fx-cal-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin:8px 0;text-align:center}
 .fx-cal-days small{font-size:.72rem}
+#fxCalGrid{touch-action:pan-y pinch-zoom}
 :root{--fx-cal-red:#a4263b;--fx-cal-blue:#1456a1}
 :root[data-fx-theme="dark"]{--fx-cal-red:#ff9bab;--fx-cal-blue:#93c4ff}
 #tradeCalendar small[data-cal-tone="red"],#fxCalGrid button[data-cal-tone="red"]:not([aria-pressed=true]),#fxCalPopupTitle[data-cal-tone="red"]{color:var(--fx-cal-red)}
@@ -891,7 +892,27 @@ $('fxCalPrev').onclick=()=>stepFxCalMonth(-1);
 $('fxCalNext').onclick=()=>stepFxCalMonth(1);
 $('fxCalToday').onclick=()=>{fxCalSelected=fxJapanDay();fxCalVisibleMonth=fxCalSelected.slice(0,7);renderTradeCalendar();};
 const fxCalPopup=$('fxCalPopup');
+const fxCalMonthGrid=$('fxCalGrid');
+let fxMonthSwipe=null,fxMonthSwipeClickUntil=-1;
+fxCalMonthGrid.addEventListener('pointerdown',event=>{
+ fxMonthSwipeClickUntil=-1;
+ fxMonthSwipe=event.isPrimary&&(event.pointerType==='touch'||event.pointerType==='pen')?{id:event.pointerId,x:event.clientX,y:event.clientY,time:event.timeStamp}:null;
+});
+fxCalMonthGrid.addEventListener('pointermove',event=>{
+ if(fxMonthSwipe?.id!==event.pointerId)return;
+ const dx=Math.abs(event.clientX-fxMonthSwipe.x),dy=Math.abs(event.clientY-fxMonthSwipe.y);
+ if(dy>15&&dy>dx)fxMonthSwipe=null;
+});
+fxCalMonthGrid.addEventListener('pointercancel',event=>{if(fxMonthSwipe?.id===event.pointerId)fxMonthSwipe=null;});
+fxCalMonthGrid.addEventListener('pointerup',event=>{
+ if(fxMonthSwipe?.id!==event.pointerId)return;
+ const start=fxMonthSwipe;fxMonthSwipe=null;
+ const dx=event.clientX-start.x,dy=Math.abs(event.clientY-start.y);
+ if(Math.abs(dx)<52||Math.abs(dx)<=dy*1.6||event.timeStamp-start.time>=1000)return;
+ fxMonthSwipeClickUntil=event.timeStamp+400;stepFxCalMonth(dx<0?1:-1);
+});
 $('fxCalGrid').onclick=event=>{
+ if(event.detail>0&&event.timeStamp<=fxMonthSwipeClickUntil)return;
  const day=event.target.closest('[data-cal-day]')?.dataset.calDay;
  if(!day||fxCalPopup.open)return;
  fxCalSelected=day;renderTradeCalendar();
@@ -1909,7 +1930,7 @@ $('export').onclick=()=>{save();const blob=new Blob([JSON.stringify({...state,_f
  });
  // Touch shortcut: open from the page without taking over chart or form gestures.
  let menuSwipe=null;
- const swipeExcluded='input,select,textarea,button,a,label,summary,[contenteditable],[role="button"],.stop-plot,iframe,dialog';
+ const swipeExcluded='input,select,textarea,button,a,label,summary,[contenteditable],[role="button"],.stop-plot,#fxCalGrid,iframe,dialog';
  main.addEventListener('pointerdown',event=>{
   if(event.pointerType!=='touch')return;
   if(!event.isPrimary){menuSwipe=null;return;}
