@@ -323,6 +323,7 @@ html[data-fx-design=terminal][data-fx-theme=dark]{
 #splitStatus.is-over-budget #splitOut{color:var(--split-alert-text);margin:0}
 :root #splitStatus.is-over-budget #splitRiskSettingsLink:not([hidden]){display:inline-flex;align-items:center;min-height:38px;margin-top:3px;color:var(--split-alert-text);font-size:13px;font-weight:700;text-decoration:underline;text-underline-offset:3px}
 #splitRiskSettingsLink[hidden]{display:none}
+@media(max-width:959.98px){#fxLayout main{touch-action:pan-y pinch-zoom}}
 </style><script>(()=>{const root=document.documentElement,terminal=new URLSearchParams(location.search).get('design')!=='classic';if(terminal)root.dataset.fxDesign='terminal';try{const p=localStorage.getItem('fxRiskTheme');if(p==='dark'||p==='light')root.dataset.fxTheme=p;else if(terminal)root.dataset.fxTheme='dark';}catch{if(terminal)root.dataset.fxTheme='dark';}})();</script><script>(()=>{
  const key='fx-app-refresh-view-v1',isReload=performance.getEntriesByType('navigation')[0]?.type==='reload';
  let view=null;
@@ -1761,6 +1762,30 @@ $('export').onclick=()=>{save();const blob=new Blob([JSON.stringify({...state,_f
   if(wide.matches){body.classList.toggle('fx-menu-collapsed');updateMenu();return;}
   if(body.classList.contains('fx-menu-open'))return dismiss(true);
   body.classList.add('fx-menu-open');updateMenu();close.focus({preventScroll:true});
+ });
+ // Touch shortcut: open from the page without taking over chart or form gestures.
+ let menuSwipe=null;
+ const swipeExcluded='input,select,textarea,button,a,label,summary,[contenteditable],[role="button"],.stop-plot,iframe,dialog';
+ main.addEventListener('pointerdown',event=>{
+  if(event.pointerType!=='touch')return;
+  if(!event.isPrimary){menuSwipe=null;return;}
+  menuSwipe=null;
+  if(wide.matches||body.classList.contains('fx-menu-open')||document.querySelector('dialog[open]')||event.target.closest(swipeExcluded))return;
+  const width=document.documentElement.clientWidth;
+  if(event.clientX<24||event.clientX>width*.76)return;
+  menuSwipe={id:event.pointerId,x:event.clientX,y:event.clientY,time:event.timeStamp};
+ });
+ main.addEventListener('pointermove',event=>{
+  if(menuSwipe?.id!==event.pointerId)return;
+  const dx=event.clientX-menuSwipe.x,dy=Math.abs(event.clientY-menuSwipe.y);
+  if(dx< -12||(dy>16&&dy>Math.max(0,dx)))menuSwipe=null;
+ });
+ main.addEventListener('pointercancel',event=>{if(menuSwipe?.id===event.pointerId)menuSwipe=null;});
+ main.addEventListener('pointerup',event=>{
+  if(menuSwipe?.id!==event.pointerId)return;
+  const start=menuSwipe;menuSwipe=null;
+  const dx=event.clientX-start.x,dy=Math.abs(event.clientY-start.y);
+  if(!wide.matches&&!body.classList.contains('fx-menu-open')&&!document.querySelector('dialog[open]')&&dx>=64&&dx>dy*1.6&&event.timeStamp-start.time<=850)toggle.click();
  });
  close.addEventListener('click',()=>dismiss(true));
  document.getElementById('fxMenuOverlay').addEventListener('click',()=>dismiss(true));
