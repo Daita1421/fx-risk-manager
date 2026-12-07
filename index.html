@@ -128,7 +128,12 @@ button.stop-tv-link{width:auto;background:var(--fx-surface,white);color:inherit}
 .split-leg .field{margin:0}
 .split-leg .split-leg-note.is-blocked{color:var(--fx-c-a72e2e,#a72e2e);font-weight:650}
 #splitWeightGrid.split-auto-layout{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px 10px}
-#splitWeightGrid.split-auto-layout .field{min-width:0}
+#splitWeightGrid.split-auto-layout .field,#splitWeightGrid[data-risk-count] .field{min-width:0}
+#splitWeightGrid[data-risk-count]{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#splitWeightGrid[data-risk-count="3"]{grid-template-columns:repeat(3,minmax(0,1fr))}
+#splitWeightGrid[data-risk-count] .field{margin:0}
+#splitWeightGrid[data-risk-count] input{min-width:0;width:100%}
+.split-weights[data-risk-mode] #splitWeightNote{margin:6px 0 9px}
 #splitRatioChart{margin:10px 0 8px}
 .split-ratio-chart{min-width:0;color:var(--fx-c-18263a,#18263a)}
 .split-ratio-track{display:flex;height:9px;overflow:hidden;border-radius:999px;background:var(--fx-c-dae5ef,#dae5ef)}
@@ -848,7 +853,11 @@ function renderSplit(){
  const sideOK=c.side==='buy'||c.side==='sell',stopOK=valid($('stop').value)&&c.stop>0,fxOK=c.quote==='JPY'||(valid($('fx').value)&&c.fx>0),budgetOK=Number.isFinite(c.free)&&c.free>0,weightsOK=Number.isFinite(sum)&&sum>0&&inputsOK&&(!autoThird||remaining>0);
  const desired=Math.round(c.lots*100),lotOK=Number.isSafeInteger(desired)&&desired>0;
  const shares=weightsOK?weights.map(w=>w/sum):[];
- $('splitWeightGrid').classList.toggle('split-auto-layout',autoThird);
+ const weightGrid=$('splitWeightGrid');
+ weightGrid.classList.toggle('split-auto-layout',autoThird);
+ if(byLot)delete weightGrid.dataset.riskCount;
+ else weightGrid.dataset.riskCount=String(count);
+ $('splitWeightSummary').parentElement.toggleAttribute('data-risk-mode',!byLot);
  if(autoThird){
    const graph=$('splitRatioChart'),segments=graph.querySelectorAll('.split-ratio-track i');
    $('splitThirdShare').value=shares.length?String(remaining):'';
@@ -863,7 +872,7 @@ function renderSplit(){
  $('splitContext').textContent=$('pair').value+' ／ '+(sideOK?(c.side==='buy'?'買い':'売り'):'売買方向は上で選択')+' ／ '+(byLot?'分割元：新規の使用ロット '+(lotOK?num(c.lots)+' lot':'未入力'):'許容損失額から逆算');
  $('splitWeightSummary').textContent=byLot?'ロットの配分を調整':'損失予算の配分を調整';
  $('splitWeightNote').hidden=autoThird;
- $('splitWeightNote').textContent=autoThird?'':byLot?'使用ロットを0.01 lot単位で配分し、端数は小数部分の大きい回から配ります。':'配分するのは損失予算です。各回の建値と共通の損切り価格からロットを逆算します。';
+ $('splitWeightNote').textContent=autoThird?'':byLot?'使用ロットを0.01 lot単位で配分し、端数は小数部分の大きい回から配ります。':'許容損失額を各回の比率で分けます。';
  $('splitLeg3').hidden=count===2;$('splitWeight3').hidden=count===2;
  let total=0,totalLot=0;
  for(let i=1;i<=count;i++){
