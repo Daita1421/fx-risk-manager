@@ -112,6 +112,7 @@ button.stop-tv-link{width:auto;background:var(--fx-surface,white);color:inherit}
 #fxSidebar #resetTradeInputs:focus-visible{outline:2px solid currentColor;outline-offset:-2px}
 #fxResetPinDialog{width:min(440px,calc(100% - 24px));height:fit-content;margin:auto;border-radius:14px}
 #fxResetPinDialog input{font-size:16px}
+#fxResetPinSubmit{min-width:0;max-width:100%;overflow-wrap:anywhere}
 #entrySaved:empty{display:none}
 .quick #stopDataNote{margin:6px 0 0}
 .quick #stopPlannerHint{margin:4px 0}
@@ -1082,7 +1083,7 @@ function cancelFxLookup(){
   $('fxResetPinTitle').textContent=setup?'初期化用の暗証番号を設定':'初期化の確認';
   $('fxResetPinInfo').textContent=setup?'この端末で使う暗証番号を設定してください。この操作ではデータは消えません。':'対象：'+broker.name+'。この業者の資金設定・ポジション・履歴・入力内容を消去します。元に戻せません。他の業者は変更しません。';
   $('fxResetPinRepeatRow').hidden=!setup;
-  submit.textContent=setup?'暗証番号を設定':'この業者を初期化';submit.classList.toggle('danger',!setup);submit.disabled=false;
+  submit.textContent=setup?'暗証番号を設定':broker.name+'を初期化';submit.classList.toggle('danger',!setup);submit.disabled=false;
   attempt++;dlg.showModal();field.focus();
  };
  $('fxResetPinCancel').onclick=()=>{attempt++;clear();dlg.close();};
