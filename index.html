@@ -341,6 +341,7 @@ html:has(#fxCalPopup[open]){overflow:hidden}
 .fx-cal-popup-head h2{margin:2px 0 0}
 #fxCalPopupClose{flex:none;width:44px;min-height:44px;padding:0;font-size:24px}
 #fxCalPopup .fx-cal-detail{min-height:0;margin:0;padding:12px 14px;overflow:auto;overscroll-behavior:contain}
+#fxCalPopup,#fxCalPopup .fx-cal-detail{touch-action:pan-y pinch-zoom}
 #fxCalPopup .fx-cal-total{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
 #fxCalPopup .fx-cal-total strong{font-size:1.25rem}
 @media(prefers-reduced-motion:no-preference){#fxCalPopup[open]{animation:fx-cal-rise 150ms ease-out}@keyframes fx-cal-rise{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:none}}}
@@ -879,6 +880,37 @@ $('fxCalGrid').onclick=event=>{
  fxCalPopup.showModal();$('fxCalDetail').scrollTop=0;
 };
 $('fxCalPopupClose').onclick=()=>fxCalPopup.close();
+function moveFxCalDay(delta){
+ if(!fxCalPopup.open||!fxCalSelected)return;
+ const day=new Date(fxCalSelected+'T00:00:00Z');
+ day.setUTCDate(day.getUTCDate()+delta);
+ fxCalSelected=day.toISOString().slice(0,10);
+ fxCalVisibleMonth=fxCalSelected.slice(0,7);
+ renderTradeCalendar();$('fxCalDetail').scrollTop=0;
+}
+let fxCalSwipe=null;
+fxCalPopup.addEventListener('pointerdown',event=>{
+ if(event.pointerType!=='touch'&&event.pointerType!=='pen')return;
+ if(!event.isPrimary||event.target===fxCalPopup||event.target.closest('button,a,input,select,textarea')){fxCalSwipe=null;return;}
+ fxCalSwipe={id:event.pointerId,x:event.clientX,y:event.clientY,time:event.timeStamp};
+});
+fxCalPopup.addEventListener('pointermove',event=>{
+ if(fxCalSwipe?.id!==event.pointerId)return;
+ const dy=Math.abs(event.clientY-fxCalSwipe.y),dx=Math.abs(event.clientX-fxCalSwipe.x);
+ if(dy>15&&dy>dx)fxCalSwipe=null;
+});
+fxCalPopup.addEventListener('pointercancel',event=>{if(fxCalSwipe?.id===event.pointerId)fxCalSwipe=null;});
+fxCalPopup.addEventListener('pointerup',event=>{
+ if(fxCalSwipe?.id!==event.pointerId)return;
+ const start=fxCalSwipe;fxCalSwipe=null;
+ const dx=event.clientX-start.x,dy=Math.abs(event.clientY-start.y);
+ if(Math.abs(dx)>=52&&Math.abs(dx)>dy*1.6&&event.timeStamp-start.time<1000)moveFxCalDay(dx<0?1:-1);
+});
+fxCalPopup.addEventListener('close',()=>{fxCalSwipe=null;});
+fxCalPopup.addEventListener('keydown',event=>{
+ if(event.altKey||event.ctrlKey||event.metaKey||event.shiftKey||!['ArrowLeft','ArrowRight'].includes(event.key))return;
+ event.preventDefault();moveFxCalDay(event.key==='ArrowLeft'?-1:1);
+});
 let fxCalBackdropStart=false;
 fxCalPopup.addEventListener('pointerdown',event=>{fxCalBackdropStart=event.target===fxCalPopup;});
 fxCalPopup.addEventListener('click',event=>{if(fxCalBackdropStart&&event.target===fxCalPopup)fxCalPopup.close();fxCalBackdropStart=false;});
