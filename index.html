@@ -465,7 +465,7 @@ html:has(#fxCalPopup[open]){overflow:hidden}
 <input id="stopCsv" type="file" accept=".csv,.txt,text/csv,text/plain" hidden>
 <p class="note"><a href="https://twelvedata.com/exchanges/physical_currency?group=reference" target="_blank" rel="noopener noreferrer">Twelve Data</a>のデータを使う場合は、個人利用が許可された自分のAPIキーをこの欄に入力してください。キーはページを閉じると消えます（履歴・バックアップには保存しません）。参考価格でありBigBossの約定価格ではありません。</p>
 <label for="stopApiKey">Twelve DataのAPIキー（任意）</label>
-<div class="row"><input id="stopApiKey" type="password" autocomplete="off" autocapitalize="none" spellcheck="false"><button type="button" id="stopConnect">取得</button></div>
+<form class="row" id="stopApiKeyForm" autocomplete="off"><input id="stopApiKey" type="password" autocomplete="off" autocapitalize="none" spellcheck="false"><button type="button" id="stopConnect">取得</button></form>
 </details>
 </details>
 <details class="quick-fold fx-menu-target" id="reverseSection" name="stop-method"><summary>損切りライン逆算</summary>
@@ -1232,8 +1232,8 @@ function cancelFxLookup(){
  const dlg=document.createElement('dialog');
  dlg.className='entry-reason-dialog';dlg.id='fxResetPinDialog';dlg.setAttribute('aria-labelledby','fxResetPinTitle');
  dlg.innerHTML='<form id="fxResetPinForm" novalidate><h2 id="fxResetPinTitle"></h2><p id="fxResetPinInfo"></p><div class="field"><label for="fxResetPinValue">暗証番号（数字4〜8桁）</label><input id="fxResetPinValue" type="password" inputmode="numeric" autocomplete="off" maxlength="8"></div><div class="field" id="fxResetPinRepeatRow"><label for="fxResetPinRepeat">暗証番号（確認用）</label><input id="fxResetPinRepeat" type="password" inputmode="numeric" autocomplete="off" maxlength="8"></div><p class="err" id="fxResetPinError" role="alert"></p><div class="row"><button type="button" class="secondary" id="fxResetPinCancel">キャンセル</button><button type="submit" id="fxResetPinSubmit"></button></div></form>';
- document.body.append(dlg);
- const field=$('fxResetPinValue'),repeat=$('fxResetPinRepeat'),submit=$('fxResetPinSubmit'),error=$('fxResetPinError');
+ const getPinElement=id=>dlg.querySelector('#'+id);
+ const field=getPinElement('fxResetPinValue'),repeat=getPinElement('fxResetPinRepeat'),submit=getPinElement('fxResetPinSubmit'),error=getPinElement('fxResetPinError');
  const hex=bytes=>Array.from(bytes,v=>v.toString(16).padStart(2,'0')).join('');
  async function digest(value,salt){
   const data=await crypto.subtle.importKey('raw',new TextEncoder().encode(value),'PBKDF2',false,['deriveBits']);
@@ -1247,16 +1247,16 @@ function cancelFxLookup(){
   status.textContent='';clear();
   try{config=localStorage.getItem(pinKey);}catch{status.textContent='端末の保存設定を確認してください。';return;}
   const setup=config===null;
-  $('fxResetPinTitle').textContent=setup?'初期化用の暗証番号を設定':'初期化の確認';
-  $('fxResetPinInfo').textContent=setup?'この端末で使う暗証番号を設定してください。この操作ではデータは消えません。':'対象：'+broker.name+'。この業者の資金設定・ポジション・履歴・入力内容を消去します。元に戻せません。他の業者は変更しません。';
-  $('fxResetPinRepeatRow').hidden=!setup;
+  getPinElement('fxResetPinTitle').textContent=setup?'初期化用の暗証番号を設定':'初期化の確認';
+  getPinElement('fxResetPinInfo').textContent=setup?'この端末で使う暗証番号を設定してください。この操作ではデータは消えません。':'対象：'+broker.name+'。この業者の資金設定・ポジション・履歴・入力内容を消去します。元に戻せません。他の業者は変更しません。';
+  getPinElement('fxResetPinRepeatRow').hidden=!setup;
   submit.textContent=setup?'暗証番号を設定':broker.name+'を初期化';submit.classList.toggle('danger',!setup);submit.disabled=false;
-  attempt++;dlg.showModal();field.focus();
+  attempt++;document.body.append(dlg);dlg.showModal();field.focus();
  };
- $('fxResetPinCancel').onclick=()=>{attempt++;clear();dlg.close();};
- dlg.addEventListener('keydown',event=>{if(event.key==='Escape'){event.stopPropagation();event.preventDefault();$('fxResetPinCancel').click();}});
- dlg.addEventListener('close',()=>{if(!dlg.open)clear();});
- $('fxResetPinForm').onsubmit=async event=>{
+ getPinElement('fxResetPinCancel').onclick=()=>{attempt++;clear();dlg.close();};
+ dlg.addEventListener('keydown',event=>{if(event.key==='Escape'){event.stopPropagation();event.preventDefault();getPinElement('fxResetPinCancel').click();}});
+ dlg.addEventListener('close',()=>{if(!dlg.open){clear();dlg.remove();}});
+ getPinElement('fxResetPinForm').onsubmit=async event=>{
   event.preventDefault();if(submit.disabled||!dlg.open)return;
   const value=field.value, expected=config, run=attempt;
   const current=()=>run===attempt&&dlg.open;
@@ -1817,6 +1817,7 @@ $('export').onclick=()=>{save();const blob=new Blob([JSON.stringify({...state,_f
       localSeries.set(pair,data);load();
     }catch(err){if(version===csvVersion&&pair===pairField.value)dataNote.textContent=err.message;}
   };
+  $('stopApiKeyForm').onsubmit=event=>event.preventDefault();
   $('stopApiKey').addEventListener('input',()=>{cancelRequest();cache.clear();if(mode==='api'){mode='auto';$('stopRefresh').hidden=false;load();}});
   $('stopConnect').onclick=()=>{++csvVersion;resetDrag();mode='api';$('stopRefresh').hidden=false;load(true);};
   $('stopRefresh').onclick=()=>{void load(true,true);};
