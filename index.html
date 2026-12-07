@@ -854,7 +854,7 @@ function renderTradeCalendar(){
  if(oldFocus&&document.activeElement===document.body)grid.querySelector('[data-cal-day="'+oldFocus+'"]')?.focus({preventScroll:true});
  if(!fxCalSelected)return;
  $('fxCalBroker').textContent=broker.name;
- $('fxCalPopupTitle').textContent=fxCalSelected.replace(/-(\d{2})-(\d{2})$/,(_,m,d)=>'年'+Number(m)+'月'+Number(d)+'日');
+ $('fxCalPopupTitle').textContent=fxCalSelected.replace(/-(\d{2})-(\d{2})$/,(_,m,d)=>'年'+Number(m)+'月'+Number(d)+'日')+'（'+'日月火水木金土'[new Date(fxCalSelected+'T00:00:00Z').getUTCDay()]+'）';
  const day=buckets.get(fxCalSelected)||{entries:[],closes:[],net:0};
  const trade=p=>esc(p.pair||'通貨ペア不明')+' ／ '+(p.side==='buy'?'買い':p.side==='sell'?'売り':'方向不明')+' ／ '+num(n(p.lot))+' lot';
  const entries=day.entries.map(({p,closeDay})=>'<li><b>'+trade(p)+'</b><small>建値 '+esc(p.entry??'—')+' ／ '+(closeDay===null?'保有中':closeDay?'決済日 '+esc(closeDay):'決済日不明')+'</small></li>').join('');
