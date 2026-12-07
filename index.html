@@ -924,7 +924,8 @@ $('fxCalPopupClose').onclick=()=>fxCalPopup.close();
 function moveFxCalDay(delta){
  if(!fxCalPopup.open||!fxCalSelected)return;
  const day=new Date(fxCalSelected+'T00:00:00Z');
- day.setUTCDate(day.getUTCDate()+delta);
+ if(delta!==1&&delta!==-1)return;
+ do{day.setUTCDate(day.getUTCDate()+delta);}while(day.getUTCDay()===0||day.getUTCDay()===6);
  fxCalSelected=day.toISOString().slice(0,10);
  fxCalVisibleMonth=fxCalSelected.slice(0,7);
  renderTradeCalendar();$('fxCalDetail').scrollTop=0;
