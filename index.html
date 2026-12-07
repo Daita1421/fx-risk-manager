@@ -126,6 +126,7 @@ button.stop-tv-link{width:auto;background:var(--fx-surface,white);color:inherit}
 .split-controls a,.chart-split-nav a{display:inline-block;font-size:.83rem;margin-top:4px}
 .split-leg{display:grid;grid-template-columns:minmax(92px,1.3fr) minmax(0,.85fr) minmax(0,1fr);gap:6px 9px;background:var(--fx-surface,#fff);border:1px solid var(--fx-c-dae5ef,#dae5ef);border-radius:9px;padding:9px;margin:7px 0;align-items:center}
 .split-leg .field{margin:0}
+.split-leg .split-leg-note.is-blocked{color:var(--fx-c-a72e2e,#a72e2e);font-weight:650}
 .split-auto-label{font-size:12px;font-weight:650;color:var(--fx-c-53647b,#53647b)}
 #splitWeightGrid.split-auto-layout{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 10px}
 .split-auto-layout #splitWeight3{grid-column:1/-1}
@@ -861,12 +862,21 @@ function renderSplit(){
  $('splitLeg3').hidden=count===2;$('splitWeight3').hidden=count===2;
  let total=0,totalLot=0;
  for(let i=1;i<=count;i++){
-   const field=$('split'+i),price=n(field.value),hasPrice=valid(field.value)&&price>0;
+   const field=$('split'+i),price=n(field.value),hasPrice=field.validity.valid&&valid(field.value)&&price>0;
    const share=shares[i-1],allocated=planOK?plan[i-1]:null;
    let note=byLot?(planOK?'配分比率 '+num(share*100,1)+'%':''):(weightsOK&&budgetOK?'損失予算 '+money(c.free*share)+'（'+num(share*100,1)+'%）':''),result;
-   if(ready&&hasPrice){
-     if(c.side==='buy'?price<=c.stop:price>=c.stop)note=c.side==='buy'?'建値は損切り価格より上にしてください。':'建値は損切り価格より下にしてください。';
-     else{
+   const hasInput=field.value!==''||field.validity.badInput;
+   if(hasInput){
+     if(!hasPrice)note='建値に0より大きい価格を入力してください。';
+     else if(!sideOK)note='先に売買方向を選択してください。';
+     else if(!stopOK)note='共通の損切り価格を入力してください。';
+     else if(c.side==='buy'?price<=c.stop:price>=c.stop)note=c.side==='buy'?'買いの建値は共通の損切り価格より上にしてください。':'売りの建値は共通の損切り価格より下にしてください。';
+     else if(!fxOK)note=c.quote+'/JPYの円換算レートを入力してください。';
+     else if(byLot&&!lotOK)note='新規エントリーの使用ロットを入力してください。';
+     else if(!weightsOK)note=allocationWarning||'ロットの配分設定を確認してください。';
+     else if(byLot&&!planOK)note=plan?.[i-1]===0?'この回に0.01 lotを配分できません。ロットか配分を見直してください。':'各回に0.01 lot以上が必要です。ロットか配分を見直してください。';
+     else if(!byLot&&!budgetOK)note='トレード用資金を確認してください。';
+     else if(ready){
        const perLot=Math.abs(price-c.stop)*100000*c.fx;
        let cents=allocated;
        if(!byLot){
@@ -880,7 +890,9 @@ function renderSplit(){
        }else note=byLot?'損失額を計算できません。価格と円換算レートを確認してください。':'この損失予算では最小ロット（0.01）に届きません。';
      }
    }
-   $('splitNote'+i).textContent=note;
+   const rowNote=$('splitNote'+i);
+   rowNote.textContent=note;
+   rowNote.classList.toggle('is-blocked',hasInput&&!result);
    $('splitLot'+i).textContent=byLot?(allocated===null?'—':num(allocated/100)+' lot'):(result?num(result.lot)+' lot':'—');
    $('splitLoss'+i).textContent=result?money(result.risk):'—';
    if(result)rows.push(result);
