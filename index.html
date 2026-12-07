@@ -333,6 +333,18 @@ html[data-fx-design=terminal][data-fx-theme=dark]{
 #fxCalGrid button[aria-pressed=true]{background:#205a93;color:#fff;border-color:#82bdff}
 #fxCalGrid button i{display:block;min-height:10px;font-style:normal;font-size:.64rem;line-height:10px}
 .fx-cal-detail{margin-top:12px;overflow-wrap:anywhere}
+#fxCalPopup{width:min(460px,calc(100% - 28px));max-width:none;max-height:min(76dvh,620px);border:1px solid var(--fx-c-dce4ee,#dce4ee);border-radius:16px;padding:0;margin:auto;background:var(--fx-surface,#fff);color:inherit;overflow:hidden;box-shadow:0 18px 60px #09162766}
+#fxCalPopup[open]{display:flex;flex-direction:column}
+#fxCalPopup::backdrop{background:#0b1523a0}
+html:has(#fxCalPopup[open]){overflow:hidden}
+.fx-cal-popup-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;border-bottom:1px solid var(--fx-c-dce4ee,#dce4ee);overflow-wrap:anywhere}
+.fx-cal-popup-head h2{margin:2px 0 0}
+#fxCalPopupClose{flex:none;width:44px;min-height:44px;padding:0;font-size:24px}
+#fxCalPopup .fx-cal-detail{min-height:0;margin:0;padding:12px 14px;overflow:auto;overscroll-behavior:contain}
+#fxCalPopup .fx-cal-total{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+#fxCalPopup .fx-cal-total strong{font-size:1.25rem}
+@media(prefers-reduced-motion:no-preference){#fxCalPopup[open]{animation:fx-cal-rise 150ms ease-out}@keyframes fx-cal-rise{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:none}}}
+
 .fx-cal-detail h3{font-size:.95rem;margin:11px 0 4px}
 .fx-cal-detail ul{margin:4px 0 10px;padding:0;list-style:none}
 .fx-cal-detail li{border-top:1px solid var(--fx-c-dce4ee,#dce4ee);padding:7px 0;font-size:.86rem}
@@ -487,7 +499,7 @@ html[data-fx-design=terminal][data-fx-theme=dark]{
 <div class="fx-cal-nav"><button type="button" class="secondary" id="fxCalPrev" aria-label="前の月">‹</button><strong id="fxCalMonth" aria-live="polite"></strong><button type="button" class="secondary" id="fxCalNext" aria-label="次の月">›</button></div>
 <div class="fx-cal-days" aria-hidden="true"><small>日</small><small>月</small><small>火</small><small>水</small><small>木</small><small>金</small><small>土</small></div><div class="fx-cal-days" id="fxCalGrid" role="group" aria-label="日付を選択"></div>
 <div class="row"><small class="note">● エントリー　◆ 決済</small><button type="button" class="secondary" id="fxCalToday">今日に戻る</button></div>
-<div id="fxCalDetail" class="fx-cal-detail" aria-live="polite"></div><p class="note">日本時間。エントリー日はポジションの登録日。登録日が記録されていない過去取引は決済日のみ表示します。</p>
+<dialog id="fxCalPopup" aria-labelledby="fxCalPopupTitle"><div class="fx-cal-popup-head"><div><span id="fxCalBroker" class="note"></span><h2 id="fxCalPopupTitle"></h2></div><button id="fxCalPopupClose" class="secondary" type="button" aria-label="取引明細を閉じる" autofocus>×</button></div><div id="fxCalDetail" class="fx-cal-detail" aria-live="polite" tabindex="0" role="region" aria-label="取引明細"></div></dialog><p class="note">日本時間。エントリー日はポジションの登録日。登録日が記録されていない過去取引は決済日のみ表示します。</p>
 </div></details>
 <details class="fx-menu-target card fold" id="historySettings"><summary>決済履歴・口座資金の自動更新</summary><div class="fold-body"><p class="note">保有ポジションを決済した場合は、上の「保有ポジション」にある「決済して履歴に登録」を使ってください。エントリー詳細も一緒に記録されます。</p><details class="item" id="manualHistory"><summary style="cursor:pointer;font-weight:700;color:#16436d">過去の未登録取引を追加</summary><p class="warn">⚠ 保有ポジションから決済登録した取引は、ここで再登録しないでください。二重登録すると口座資金が誤って増減します。</p><div class="grid"><div class="field"><label>決済日</label><input id="closeDate" type="date"></div><div class="field"><label for="pnl">売買損益（円・スワップを除く）</label><input id="pnl" type="number" step="any" placeholder="例 -2500"></div><div class="field"><label for="historySwap">スワップ（円・任意）</label><input id="historySwap" type="number" step="any" placeholder="例 -150"></div></div><p class="note">受取はプラス、支払いはマイナス。スワップなしは空欄でOK。合計を残高に反映します。</p><div class="field"><label>メモ</label><input id="memo" placeholder="任意"></div><button id="addHistory">未登録取引の損益を追加</button></details><div class="grid"><div class="metric"><small>更新後の現金残高</small><strong id="historyBalance">—</strong></div><div class="metric"><small>累計確定損益</small><strong id="historyTotal">—</strong></div></div><div class="metric" style="margin-top:10px"><small>更新後のトレード用資金（現金＋クレジット）</small><strong id="historyTradingBalance">—</strong></div><p class="note">履歴をタップすると取引の詳細を確認できます。履歴の「決済後」は現金・クレジット・合計資金をそれぞれ表示します。過去の取引・クレジット変更は日付順に再計算します。</p><div id="history"></div><div class="row fx-menu-target" id="backupSection"><button id="export" class="secondary">選択中の業者をJSONでバックアップ</button><button id="importBtn" class="secondary">バックアップを復元</button></div><input id="importFile" class="hidden" type="file" accept="application/json,.json"><p class="note">バックアップと復元は選択中の業者だけが対象です。履歴と設定はブラウザのローカル保存です。端末間で自動同期されません。ブラウザデータ削除や端末変更に備えてバックアップしてください。</p></div></details><nav id="fxAppDock" class="fx-app-dock" aria-label="取引画面に移動"><a href="#entrySection"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-8-8v16"/></svg><span>エントリー</span></a><a href="#stopMethodSection"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6zM9 12h6"/></svg><span>損切り</span></a><button id="fxDockTradingView" type="button" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19h18M5 14l4-4 4 2 5-6m-3 0h3v3"/></svg><span>チャート</span></button><a href="#positionSettings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16v12H4zM8 8V5h8v3M4 13h16"/></svg><span>保有</span></a><a href="#historySettings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5a7 7 0 1 1-7 7m0 0V8m0 4h4m3-3v4l3 2"/></svg><span>履歴</span></a></nav></main></div><dialog id="entryReasonDialog" class="entry-reason-dialog" aria-labelledby="entryReasonTitle">
 <form id="entryReasonForm"><h2 id="entryReasonTitle">エントリー根拠</h2><p id="entryReasonContext" class="note"></p>
@@ -836,16 +848,18 @@ function renderTradeCalendar(){
  let html='<span aria-hidden="true"></span>'.repeat(dayOfWeek);
  for(let day=1;day<=days;day++){
   const key=fxCalVisibleMonth+'-'+String(day).padStart(2,'0'), bucket=buckets.get(key), count=bucket?.entries.length||0, closed=bucket?.closes.length||0;
-  html+='<button type="button" class="secondary" data-cal-day="'+key+'" aria-pressed="'+(key===fxCalSelected)+'" aria-label="'+month+'月'+day+'日、エントリー'+count+'件、決済'+closed+'件">'+day+'<i aria-hidden="true">'+(count?'●':'')+(closed?'◆':'')+'</i></button>';
+  html+='<button type="button" class="secondary" data-cal-day="'+key+'" aria-haspopup="dialog" aria-pressed="'+(key===fxCalSelected)+'" aria-label="'+month+'月'+day+'日、エントリー'+count+'件、決済'+closed+'件">'+day+'<i aria-hidden="true">'+(count?'●':'')+(closed?'◆':'')+'</i></button>';
  }
  if(grid.innerHTML!==html)grid.innerHTML=html;
  if(oldFocus&&document.activeElement===document.body)grid.querySelector('[data-cal-day="'+oldFocus+'"]')?.focus({preventScroll:true});
- if(!fxCalSelected){$('fxCalDetail').textContent='日付を選ぶと、その日の取引が表示されます。';return;}
+ if(!fxCalSelected)return;
+ $('fxCalBroker').textContent=broker.name;
+ $('fxCalPopupTitle').textContent=fxCalSelected.replace(/-(\d{2})-(\d{2})$/,(_,m,d)=>'年'+Number(m)+'月'+Number(d)+'日');
  const day=buckets.get(fxCalSelected)||{entries:[],closes:[],net:0};
  const trade=p=>esc(p.pair||'通貨ペア不明')+' ／ '+(p.side==='buy'?'買い':p.side==='sell'?'売り':'方向不明')+' ／ '+num(n(p.lot))+' lot';
  const entries=day.entries.map(({p,closeDay})=>'<li><b>'+trade(p)+'</b><small>建値 '+esc(p.entry??'—')+' ／ '+(closeDay===null?'保有中':closeDay?'決済日 '+esc(closeDay):'決済日不明')+'</small></li>').join('');
  const closes=day.closes.map(h=>'<li><b>'+(h.trade?trade(h.trade):'手動登録')+' ／ '+(valid(h.pnl)?fxCalAmount(n(h.pnl)):'—')+'</b><small>エントリー日 '+esc(h.trade?.entryDay||'記録なし')+(h.memo?' ／ '+esc(h.memo):'')+'</small></li>').join('');
- $('fxCalDetail').innerHTML='<h3>'+esc(fxCalSelected)+'</h3><div class="fx-cal-total">確定収支（スワップ込み） <strong>'+fxCalAmount(day.net)+'</strong></div><h3>エントリー '+day.entries.length+'件</h3>'+(entries?'<ul>'+entries+'</ul>':'<p class="note">なし</p>')+'<h3>決済 '+day.closes.length+'件</h3>'+(closes?'<ul>'+closes+'</ul>':'<p class="note">なし</p>');
+ $('fxCalDetail').innerHTML='<div class="fx-cal-total">確定収支（スワップ込み） <strong>'+fxCalAmount(day.net)+'</strong></div><h3>エントリー '+day.entries.length+'件</h3>'+(entries?'<ul>'+entries+'</ul>':'<p class="note">なし</p>')+'<h3>決済 '+day.closes.length+'件</h3>'+(closes?'<ul>'+closes+'</ul>':'<p class="note">なし</p>');
 }
 function stepFxCalMonth(delta){
  const [year,month]=fxCalVisibleMonth.split('-').map(Number);
@@ -856,7 +870,19 @@ $('tradeCalendar').addEventListener('toggle',renderTradeCalendar);
 $('fxCalPrev').onclick=()=>stepFxCalMonth(-1);
 $('fxCalNext').onclick=()=>stepFxCalMonth(1);
 $('fxCalToday').onclick=()=>{fxCalSelected=fxJapanDay();fxCalVisibleMonth=fxCalSelected.slice(0,7);renderTradeCalendar();};
-$('fxCalGrid').onclick=event=>{const day=event.target.closest('[data-cal-day]')?.dataset.calDay;if(day){fxCalSelected=day;renderTradeCalendar();}};
+const fxCalPopup=$('fxCalPopup');
+$('fxCalGrid').onclick=event=>{
+ const day=event.target.closest('[data-cal-day]')?.dataset.calDay;
+ if(!day||fxCalPopup.open)return;
+ fxCalSelected=day;renderTradeCalendar();
+ $('fxCalGrid').querySelector('[data-cal-day="'+day+'"]').focus({preventScroll:true});
+ fxCalPopup.showModal();$('fxCalDetail').scrollTop=0;
+};
+$('fxCalPopupClose').onclick=()=>fxCalPopup.close();
+let fxCalBackdropStart=false;
+fxCalPopup.addEventListener('pointerdown',event=>{fxCalBackdropStart=event.target===fxCalPopup;});
+fxCalPopup.addEventListener('click',event=>{if(fxCalBackdropStart&&event.target===fxCalPopup)fxCalPopup.close();fxCalBackdropStart=false;});
+fxCalPopup.addEventListener('close',()=>{fxCalBackdropStart=false;$('fxCalGrid').querySelector('[data-cal-day="'+fxCalSelected+'"]')?.focus({preventScroll:true});});
 let calc=null;function refresh(persist=true){if(persist&&!save())return false;const [base,quote]=$('pair').value.split('/'),yen=quote==='JPY';$('fxBox').classList.toggle('hidden',yen);$('fxLabel').textContent=quote+'/JPY 換算レート（1 '+quote+' = 何円）';const account=ledger(),cash=account.cash,credit=account.credit,balance=account.total,allow=balance*n($('risk').value)/100,open=state.positions.reduce((a,p)=>a+n(p.risk),0),free=allow,entry=n($('entry').value),stop=n($('stop').value),fx=yen?1:n($('fx').value),side=$('side').value,sideSelected=side==='buy'||side==='sell',sideOK=sideSelected&&(side==='buy'?stop<entry:stop>entry),ready=valid($('entry').value)&&valid($('stop').value)&&entry>0&&stop>0&&sideOK&&(yen||(valid($('fx').value)&&fx>0))&&balance>0&&valid($('initial').value)&&n($('initial').value)>=0&&valid($('credit').value)&&n($('credit').value)>=0&&credit>=0;const pip=yen?.01:.0001;let lots=NaN,loss=NaN,pips=NaN,qty=NaN,diff=NaN,reverse=NaN;let message='';if(!valid($('initial').value)||n($('initial').value)<0||!valid($('credit').value)||n($('credit').value)<0||credit<0)message='初期現金とクレジットは0以上の数値を入力してください。';else if(!Number.isFinite(balance)||balance<=0)message='トレード用資金はプラスの数値にしてください。';else if(!valid($('entry').value)||!valid($('stop').value)||entry<=0||stop<=0)message='有効なエントリー価格と損切り価格を入力してください。';else if(!sideSelected)message='売買方向を選択してください。';else if(!sideOK)message=side==='buy'?'買いは損切り価格をエントリーより下にしてください。':'売りは損切り価格をエントリーより上にしてください。';else if(!yen&&(!valid($('fx').value)||fx<=0))message='円換算レートを入力または取得してください。';const lotField=$('entryLot'),manualLot=lotField.value!==''||lotField.validity.badInput;
  const manualValue=n(lotField.value),cents=Math.round(manualValue*100);
  const manualValid=manualLot&&lotField.validity.valid&&Number.isSafeInteger(cents)&&cents>0;
