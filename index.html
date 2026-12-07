@@ -330,11 +330,12 @@ html[data-fx-design=terminal][data-fx-theme=dark]{
 .fx-cal-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin:8px 0;text-align:center}
 .fx-cal-days small{font-size:.72rem}
 #fxCalGrid{touch-action:pan-y pinch-zoom}
-:root{--fx-cal-red:#a4263b;--fx-cal-blue:#1456a1}
-:root[data-fx-theme="dark"]{--fx-cal-red:#ff9bab;--fx-cal-blue:#93c4ff}
+:root{--fx-cal-red:#a4263b;--fx-cal-amber:#815000}
+:root[data-fx-theme="dark"]{--fx-cal-red:#ff9bab;--fx-cal-amber:#ffd275}
 #tradeCalendar small[data-cal-tone="red"],#fxCalGrid button[data-cal-tone="red"]:not([aria-pressed=true]),#fxCalPopupTitle[data-cal-tone="red"]{color:var(--fx-cal-red)}
-#tradeCalendar small[data-cal-tone="blue"],#fxCalGrid button[data-cal-tone="blue"]:not([aria-pressed=true]),#fxCalPopupTitle[data-cal-tone="blue"]{color:var(--fx-cal-blue)}
+#tradeCalendar small[data-cal-tone="amber"],#fxCalGrid button[data-cal-tone="amber"]:not([aria-pressed=true]),#fxCalPopupTitle[data-cal-tone="amber"]{color:var(--fx-cal-amber)}
 #fxCalGrid button[data-cal-tone="red"][aria-pressed=true]{background:#8b2840;border-color:#ff9bab}
+#fxCalGrid button[data-cal-tone="amber"][aria-pressed=true]{background:#774600;color:#fff3cf;border-color:#ffd275}
 
 #fxCalGrid button{min-width:0;min-height:42px;padding:2px 0;border:1px solid transparent;font-size:.88rem}
 #fxCalGrid button[aria-pressed=true]{background:#205a93;color:#fff;border-color:#82bdff}
@@ -505,7 +506,7 @@ html:has(#fxCalPopup[open]){overflow:hidden}
 <div id="splitStatus"><p id="splitOut" class="note" role="status"></p><a id="splitRiskSettingsLink" href="#accountSettings" hidden>口座資金・リスク設定へ ↑</a></div>
 <button id="addSplit" type="button" class="secondary" disabled>分割分をまとめて記録</button><p class="note" id="splitSaved" role="status"></p><p class="note">このツール内の保有ポジションに記録します。発注はしません。</p></details></section><details class="fx-menu-target card fold" id="positionSettings"><summary><span class="positions-title">保有ポジション <span id="positionCount" class="tag">0件</span></span><small id="positionSummary" class="positions-summary" hidden></small></summary><div class="fold-body"><div class="grid"><div class="metric"><small>保有中の想定損失合計</small><strong id="openRisk">—</strong></div><div class="metric"><small>保有中の合計リスク率</small><strong id="freeRisk">—</strong></div></div><div id="positions"></div><p class="note">各エントリーの損失許容率は登録時に記録され、次のエントリーでは自由に変更できます。合計リスクは警告用の参考表示で、新規ロットから差し引きません。保有ポジションの想定損失は、登録時の換算レートを使用。最新のレート・手数料・スリッページは自動反映されません。</p></div></details><details class="fx-menu-target card fold" id="tradeCalendar"><summary>取引カレンダー</summary><div class="fold-body">
 <div class="fx-cal-nav"><button type="button" class="secondary" id="fxCalPrev" aria-label="前の月">‹</button><strong id="fxCalMonth" aria-live="polite"></strong><button type="button" class="secondary" id="fxCalNext" aria-label="次の月">›</button></div>
-<div class="fx-cal-days" aria-hidden="true"><small data-cal-tone="red">日</small><small>月</small><small>火</small><small>水</small><small>木</small><small>金</small><small data-cal-tone="blue">土</small></div><div class="fx-cal-days" id="fxCalGrid" role="group" aria-label="日付を選択"></div>
+<div class="fx-cal-days" aria-hidden="true"><small data-cal-tone="red">日</small><small>月</small><small>火</small><small>水</small><small>木</small><small>金</small><small data-cal-tone="amber">土</small></div><div class="fx-cal-days" id="fxCalGrid" role="group" aria-label="日付を選択"></div>
 <div class="row"><small class="note">● エントリー　◆ 決済</small><button type="button" class="secondary" id="fxCalToday">今日に戻る</button></div>
 <dialog id="fxCalPopup" aria-labelledby="fxCalPopupTitle"><div class="fx-cal-popup-head"><div><span id="fxCalBroker" class="note"></span><h2 id="fxCalPopupTitle"></h2></div><button id="fxCalPopupClose" class="secondary" type="button" aria-label="取引明細を閉じる" autofocus>×</button></div><div id="fxCalDetail" class="fx-cal-detail" aria-live="polite" tabindex="0" role="region" aria-label="取引明細"></div></dialog><p class="note">日本時間。エントリー日はポジションの登録日。登録日が記録されていない過去取引は決済日のみ表示します。</p>
 </div></details>
@@ -845,7 +846,7 @@ const fxCalJapanHolidays={
 function fxCalDayStyle(key){
  const holiday=fxCalJapanHolidays[key.slice(0,4)]?.has(key.slice(5))||false;
  const weekday=new Date(key+'T00:00:00Z').getUTCDay();
- return {holiday,tone:holiday||weekday===0?'red':weekday===6?'blue':'normal'};
+ return {holiday,tone:holiday||weekday===0?'red':weekday===6?'amber':'normal'};
 }
 function fxCalendarBuckets(data){
  const result=new Map(),isDay=value=>typeof value==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(value);
