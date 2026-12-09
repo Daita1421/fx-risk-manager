@@ -331,3 +331,62 @@ test('comparison handles sell entries, missing lots, and a fixed conversion rate
     await assertComparison(page, 'Risk', ['0.18 lot', '18,000円', '2,000円']);
   });
 }));
+
+test('320px: closed trades keep their original rationale and persist a separate note per broker', async suite => withApp(async page => {
+  const snapshots = {};
+  await eachBroker(page, suite, async id => {
+    const key = id === 'original' ? stateKey : stateKey + ':' + id;
+    const rationale = '200SMA reaction / ' + id;
+    const original = { id: 'old', date: '2026-12-08', pnl: 2300, tradePnl: 2500, swap: -200,
+      memo: 'settlement memo', trade: { pair: 'USD/JPY', side: 'buy', entry: 150, stop: 149.5, lot: .1, entryReason: rationale } };
+    const manual = { id: 'manual', date: '2026-12-09', pnl: -300, memo: 'manual record' };
+    await page.evaluate(({ key, original, manual }) => {
+      localStorage.setItem(key, JSON.stringify({ initial: '100000', history: [original, manual] }));
+    }, { key, original, manual });
+    await page.reload();
+    const button = id => page.locator('[data-history-reason="' + id + '"]');
+    const show = async id => {
+      const outer = field(page, 'historySettings');
+      if (!await outer.evaluate(el => el.open)) await outer.locator(':scope > summary').click();
+      const target = button(id);
+      await target.evaluate(el => { el.closest('details').open = true; });
+      await target.evaluate(el => el.scrollIntoView({ block: 'center', behavior: 'instant' }));
+      await target.click();
+    };
+    const savedHistory = () => page.evaluate(key => JSON.parse(localStorage.getItem(key)).history, key);
+    const balance = await shown(page, 'historyBalance');
+    await show('old');
+    assert.equal(await value(page, 'entryReasonText'), rationale);
+    assert.ok(await field(page, 'entryReasonText').evaluate(el => el.readOnly));
+    assert.equal(await value(page, 'afterCloseNote'), '');
+    await fill(page, 'afterCloseNote', 'cancel this draft');
+    await field(page, 'entryReasonCancel').click();
+    await field(page, 'entryReasonDialog').waitFor({ state: 'hidden' });
+    assert.deepEqual(await savedHistory(), [original, manual]);
+    await show('old');
+    const note = 'Review after settlement / ' + id + '\nSecond line.';
+    await fill(page, 'afterCloseNote', note);
+    await field(page, 'entryReasonSave').click();
+    await field(page, 'entryReasonDialog').waitFor({ state: 'hidden' });
+    assert.ok(await button('old').evaluate(el => el.closest('details').open));
+    assert.equal(await shown(page, 'historyBalance'), balance);
+    await page.reload();
+    await show('old');
+    assert.equal(await value(page, 'entryReasonText'), rationale);
+    assert.equal(await value(page, 'afterCloseNote'), note);
+    await field(page, 'entryReasonCancel').click();
+    await field(page, 'entryReasonDialog').waitFor({ state: 'hidden' });
+    await show('manual');
+    assert.equal(await value(page, 'entryReasonText'), '');
+    await fill(page, 'afterCloseNote', 'an observation without an original rationale');
+    await field(page, 'entryReasonSave').click();
+    await field(page, 'entryReasonDialog').waitFor({ state: 'hidden' });
+    snapshots[id] = [{ ...original, afterCloseNote: note }, { ...manual, afterCloseNote: 'an observation without an original rationale' }];
+    assert.deepEqual(await savedHistory(), snapshots[id]);
+  });
+  for (const [id, history] of Object.entries(snapshots)) {
+    await switchTo(page, id);
+    const key = id === 'original' ? stateKey : stateKey + ':' + id;
+    assert.deepEqual(await page.evaluate(key => JSON.parse(localStorage.getItem(key)).history, key), history);
+  }
+}));
