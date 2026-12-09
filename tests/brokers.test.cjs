@@ -1,0 +1,333 @@
+const assert = require('node:assert/strict');
+const { readFileSync } = require('node:fs');
+const { join } = require('node:path');
+const { before, after, test } = require('node:test');
+const { chromium, devices } = require('playwright');
+
+const html = readFileSync(join(__dirname, '../index.html'), 'utf8');
+const url = 'http://localhost:8123/';
+const stateKey = 'fx_risk_manager_official_v1';
+const profileKey = 'fxrisk_broker_profiles_v1';
+const brokers = [
+  { id: 'original' },
+  ...['BigBoss', 'bitcastle', '追加業者（テスト）'].map((name, i) => ({
+    id: 'b-test-broker-' + (i + 1), name
+  }))
+];
+
+let browser;
+before(async () => {
+  browser = await chromium.launch({
+    executablePath: process.env.FX_CHROMIUM_PATH || undefined
+  });
+});
+after(async () => browser?.close());
+
+async function withApp(run) {
+  const context = await browser.newContext({
+    ...devices['Pixel 7'],
+    viewport: { width: 320, height: 800 },
+    permissions: ['clipboard-read', 'clipboard-write']
+  });
+  const errors = [];
+  const page = await context.newPage();
+  page.setDefaultTimeout(5000);
+  page.on('pageerror', error => errors.push(error.message));
+  try {
+    await context.route('**/*', route => {
+      const request = new URL(route.request().url());
+      if (request.origin === new URL(url).origin && request.pathname === '/') {
+        return route.fulfill({ contentType: 'text/html; charset=utf-8', body: html });
+      }
+      return route.abort();
+    });
+    await context.addInitScript(({ profileKey, brokers }) => {
+      if (!localStorage.getItem(profileKey)) {
+        localStorage.setItem(profileKey, JSON.stringify(brokers.filter(broker => broker.name)));
+      }
+    }, { profileKey, brokers });
+    await page.goto(url);
+    await run(page);
+    assert.deepEqual(errors, []);
+  } finally {
+    await context.close();
+  }
+}
+
+const field = (page, id) => page.locator('#' + id);
+const value = (page, id) => field(page, id).inputValue();
+const shown = (page, id) => field(page, id).textContent();
+const fill = (page, id, input) => field(page, id).fill(String(input));
+const select = (page, id, input) => field(page, id).selectOption(input);
+const waitText = (page, id, expected) => page.waitForFunction(
+  ({ id, expected }) => document.getElementById(id).textContent.includes(expected), { id, expected }
+);
+
+async function open(page, id) {
+  await field(page, id).evaluate(element => { element.open = true; });
+}
+
+async function switchTo(page, id) {
+  if (await value(page, 'fxBrokerQuick') === id) return;
+  await Promise.all([
+    page.waitForURL(target => target.searchParams.get('broker') === id),
+    select(page, 'fxBrokerQuick', id)
+  ]);
+  assert.equal(await value(page, 'fxBrokerQuick'), id);
+}
+
+async function seedTrade(page) {
+  await open(page, 'accountSettings');
+  await fill(page, 'initial', 100000);
+  await fill(page, 'entry', 150);
+  await fill(page, 'stop', 149.5);
+  await fill(page, 'entryLot', '0.50');
+}
+
+async function splitTrade(page) {
+  await seedTrade(page);
+  await open(page, 'splitWorkbench');
+  for (const [i, price] of [150, 150.5, 151].entries()) {
+    await fill(page, 'split' + (i + 1), price);
+  }
+  await page.locator('.split-weights').evaluate(element => { element.open = true; });
+}
+
+async function eachBroker(page, suite, run) {
+  const options = await field(page, 'fxBrokerQuick').locator('option').evaluateAll(
+    options => options.map(option => ({ id: option.value, name: option.textContent }))
+  );
+  assert.equal(options.length, brokers.length);
+  for (const { id, name } of options) {
+    await suite.test(name, async () => {
+      await switchTo(page, id);
+      await run(id);
+    });
+  }
+}
+
+test('320px: stop chart, touch drag, clipboard and reverse stop', async suite => withApp(async page => {
+  await eachBroker(page, suite, async () => {
+    await seedTrade(page);
+    assert.equal(await page.evaluate(() => innerWidth), 320);
+    assert.equal(await shown(page, 'pipsOut'), '50.0 pips');
+    assert.equal(await shown(page, 'lossOut'), '25,000円');
+    await open(page, 'stopPlanner');
+    const handle = field(page, 'stopHandle');
+    await handle.scrollIntoViewIfNeeded();
+    const { x, y, width, height } = await handle.boundingBox();
+    const session = await page.context().newCDPSession(page);
+    const point = { x: x + width / 2, y: y + height / 2 };
+    try {
+      await session.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [point] });
+      await session.send('Input.dispatchTouchEvent', {
+        type: 'touchMove', touchPoints: [{ ...point, y: point.y - 28 }]
+      });
+      await session.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+    } finally {
+      await session.detach();
+    }
+    const stop = await value(page, 'stop');
+    const distance = 150 - Number(stop);
+    assert.ok(distance > 0 && distance < 0.5, stop);
+    assert.equal(await shown(page, 'pipsOut'), (distance * 100).toFixed(1) + ' pips');
+    assert.equal(await shown(page, 'lossOut'), Math.round(distance * 50000).toLocaleString('ja-JP') + '円');
+    assert.equal(await value(page, 'splitStop'), stop);
+    const displayed = await shown(page, 'mt4TransferStop');
+    assert.equal(Number(displayed), Number(stop));
+    // Center the button clear of the fixed bottom navigation and its touch area.
+    await field(page, 'copyStop').evaluate(element => element.scrollIntoView({ block: 'center', behavior: 'instant' }));
+    await field(page, 'copyStop').click();
+    await waitText(page, 'copyStopStatus', 'をコピーしました');
+    assert.equal(await shown(page, 'copyStopStatus'), displayed + ' をコピーしました。');
+    assert.equal(await page.evaluate(() => navigator.clipboard.readText()), displayed);
+
+    await open(page, 'reverseSection');
+    await fill(page, 'reverseYen', 10000);
+    assert.equal(Number(await value(page, 'stop')), 149.8);
+    assert.equal(Number(await value(page, 'splitStop')), 149.8);
+    await open(page, 'stopPlanner');
+    await waitText(page, 'lossMark', '損切り 149.800');
+    assert.equal(await shown(page, 'stopLinePips'), '20.0 pips');
+    assert.equal(await shown(page, 'stopLineLoss'), '10,000円');
+  });
+}));
+
+test('320px: tap copies the displayed price when focus leaves an input above the dock', async suite => withApp(async page => {
+  await eachBroker(page, suite, async () => {
+    await seedTrade(page);
+    await fill(page, 'stop', '149.375');
+    const button = field(page, 'copyStop');
+    const displayed = await shown(page, 'mt4TransferStop');
+    assert.equal(displayed, '149.375');
+    await page.evaluate(() => navigator.clipboard.writeText('copy-test-sentinel'));
+    await field(page, 'entryLot').focus();
+    const position = await button.evaluate(element => {
+      const dock = document.getElementById('fxAppDock');
+      const dockTop = dock.getBoundingClientRect().top;
+      const buttonBox = element.getBoundingClientRect();
+      scrollBy({ top: buttonBox.top - dockTop, behavior: 'instant' });
+      const { top, height } = element.getBoundingClientRect();
+      return { focused: document.activeElement.id, dock: getComputedStyle(dock).visibility, y: top + height / 2, dockTop };
+    });
+    assert.equal(position.focused, 'entryLot');
+    assert.equal(position.dock, 'hidden');
+    assert.ok(position.y > position.dockTop);
+    await button.tap();
+    await waitText(page, 'copyStopStatus', 'をコピーしました');
+    assert.equal(await shown(page, 'copyStopStatus'), displayed + ' をコピーしました。');
+    assert.equal(await page.evaluate(() => navigator.clipboard.readText()), displayed);
+    await page.waitForFunction(() => getComputedStyle(document.getElementById('fxAppDock')).visibility === 'visible');
+  });
+}));
+
+test('broker switching and reloading preserve separate balances, records and splits', async suite => withApp(async page => {
+  const expected = new Map();
+  await eachBroker(page, suite, async id => {
+    const index = expected.size;
+    await splitTrade(page);
+    await fill(page, 'initial', 1000001 + index);
+    await fill(page, 'credit', 10001 + index);
+    await fill(page, 'split1', 152 + index);
+    await fill(page, 'weight1', 40 + index);
+    await select(page, 'splitMode', index % 2 ? 'risk' : 'lot');
+    await select(page, 'splitCount', index % 2 ? '2' : '3');
+    await field(page, 'addSplit').click();
+    await waitText(page, 'splitSaved', '記録しました');
+    await fill(page, 'split1', 153 + index);
+    await open(page, 'historySettings');
+    await open(page, 'manualHistory');
+    await fill(page, 'closeDate', '2025-01-15');
+    await fill(page, 'pnl', 501 + index);
+    await fill(page, 'memo', '架空取引 ' + id);
+    page.once('dialog', dialog => dialog.accept());
+    await field(page, 'addHistory').click();
+    await page.waitForFunction(({ key }) => JSON.parse(localStorage.getItem(key) || '{}').history?.length === 1,
+      { key: id === 'original' ? stateKey : stateKey + ':' + id });
+    expected.set(id, index);
+  });
+  for (const [id, index] of [...expected].reverse()) {
+    await switchTo(page, id);
+    await page.reload();
+    assert.equal(await value(page, 'fxBrokerQuick'), id);
+    assert.equal(await value(page, 'initial'), String(1000001 + index));
+    assert.equal(await value(page, 'credit'), String(10001 + index));
+    assert.equal(await shown(page, 'balanceOut'), (1010503 + index * 3).toLocaleString('ja-JP') + '円');
+    assert.equal(await value(page, 'split1'), String(153 + index));
+    assert.equal(await value(page, 'weight1'), String(40 + index));
+    assert.equal(await value(page, 'splitMode'), index % 2 ? 'risk' : 'lot');
+    assert.equal(await value(page, 'splitCount'), index % 2 ? '2' : '3');
+    assert.equal(await shown(page, 'positionCount'), (index % 2 ? '2' : '3') + '件');
+    const key = id === 'original' ? stateKey : stateKey + ':' + id;
+    const saved = await page.evaluate(key => JSON.parse(localStorage.getItem(key)), key);
+    assert.equal(saved.positions[0].entry, 152 + index);
+    assert.deepEqual(saved.history.map(trade => trade.memo), ['架空取引 ' + id]);
+  }
+}));
+
+async function assertLots(page, lots, total) {
+  for (const [i, lot] of lots.entries()) assert.equal(await shown(page, 'splitLot' + (i + 1)), lot);
+  assert.equal(await shown(page, 'splitLotTotal'), total);
+}
+
+test('fixed-lot split: exact allocation, rounding, remainder and overflow', async suite => withApp(async page => {
+  await eachBroker(page, suite, async () => {
+    await splitTrade(page);
+    await assertLots(page, ['0.25 lot', '0.15 lot', '0.10 lot'], '0.50 lot');
+    await fill(page, 'entryLot', '0.53');
+    await assertLots(page, ['0.26 lot', '0.16 lot', '0.11 lot'], '0.53 lot');
+    await fill(page, 'weight1', 45);
+    await fill(page, 'weight2', 25);
+    assert.equal(await value(page, 'splitThirdShare'), '30');
+    await assertLots(page, ['0.24 lot', '0.13 lot', '0.16 lot'], '0.53 lot');
+    await fill(page, 'weight1', 80);
+    assert.match(await shown(page, 'splitWeightWarning'), /100％を超え/);
+    assert.equal(await value(page, 'splitThirdShare'), '');
+    await assertLots(page, ['—', '—', '—'], '—');
+    assert.ok(await field(page, 'addSplit').isDisabled());
+  });
+}));
+
+test('risk split sizes each leg from loss budget and rounds down', async suite => withApp(async page => {
+  await eachBroker(page, suite, async () => {
+    await splitTrade(page);
+    await select(page, 'splitMode', 'risk');
+    await fill(page, 'entryLot', '');
+    await assertLots(page, ['0.20 lot', '0.06 lot', '0.02 lot'], '0.28 lot');
+    assert.equal(await shown(page, 'splitLossTotal'), '19,000円');
+    assert.ok(await field(page, 'addSplit').isEnabled());
+  });
+}));
+
+async function assertComparison(page, mode, values) {
+  for (const [i, metric] of ['Total', 'Loss', 'Remaining'].entries()) {
+    assert.equal(await shown(page, 'splitCompare' + mode + metric), values[i]);
+  }
+}
+
+test('320px: comparison uses one allocation and only the selected mode is recorded', async suite => withApp(async page => {
+  await eachBroker(page, suite, async () => {
+    await splitTrade(page);
+    await assertComparison(page, 'Lot', ['0.50 lot', '42,500円', '22,500円超過']);
+    await assertComparison(page, 'Risk', ['0.28 lot', '19,000円', '1,000円']);
+    assert.ok(await field(page, 'splitCompareLotRemaining').evaluate(element => element.classList.contains('is-over-budget')));
+    assert.ok(await field(page, 'addSplit').isDisabled());
+    assert.match(await shown(page, 'splitOut'), /このままでは記録できません/);
+
+    for (const theme of ['dark', 'light']) {
+      await page.evaluate(theme => { document.documentElement.dataset.fxTheme = theme; }, theme);
+      assert.ok(await page.locator('.split-comparison-grid').evaluate(grid => {
+        const [left, right] = Array.from(grid.children, column => column.getBoundingClientRect());
+        return left.top === right.top && left.left >= 0 && left.right <= right.left &&
+          right.right <= innerWidth && grid.scrollWidth === grid.clientWidth &&
+          document.documentElement.scrollWidth === innerWidth;
+      }), theme + ' comparison fits side by side');
+    }
+    await fill(page, 'split3', '');
+    for (const mode of ['Lot', 'Risk']) {
+      await assertComparison(page, mode, ['—', '—', '—']);
+      assert.match(await shown(page, 'splitCompare' + mode + 'Reason'), /建値/);
+    }
+    await fill(page, 'split3', 151);
+    await fill(page, 'weight1', 40);
+    assert.equal(await value(page, 'weight3'), '20');
+    assert.equal(await value(page, 'splitThirdShare'), '30');
+    await assertComparison(page, 'Lot', ['0.50 lot', '47,500円', '27,500円超過']);
+    await assertComparison(page, 'Risk', ['0.26 lot', '20,000円', '0円']);
+    assert.equal(await value(page, 'splitMode'), 'lot');
+    await select(page, 'splitMode', 'risk');
+    await fill(page, 'weight3', 30);
+    await assertComparison(page, 'Risk', ['0.26 lot', '20,000円', '0円']);
+    await field(page, 'addSplit').click();
+    await waitText(page, 'splitSaved', '記録しました');
+    const id = await value(page, 'fxBrokerQuick');
+    const key = id === 'original' ? stateKey : stateKey + ':' + id;
+    const saved = await page.evaluate(key => JSON.parse(localStorage.getItem(key)), key);
+    assert.equal(saved.splitMode, 'risk');
+    assert.deepEqual(saved.positions.map(position => position.lot), [0.16, 0.06, 0.04]);
+  });
+}));
+
+test('comparison handles sell entries, missing lots, and a fixed conversion rate', async suite => withApp(async page => {
+  await eachBroker(page, suite, async () => {
+    await splitTrade(page);
+    await select(page, 'pair', 'EUR/USD');
+    await select(page, 'side', 'sell');
+    await fill(page, 'entry', '1.100');
+    await fill(page, 'entryLot', '0.50');
+    await fill(page, 'splitStop', '1.105');
+    for (const [i, price] of ['1.100', '1.095', '1.090'].entries()) await fill(page, 'split' + (i + 1), price);
+    assert.equal(await value(page, 'stop'), '1.105');
+    for (const mode of ['Lot', 'Risk']) {
+      await assertComparison(page, mode, ['—', '—', '—']);
+      assert.match(await shown(page, 'splitCompare' + mode + 'Reason'), /USD\/JPYの円換算レート/);
+    }
+    await fill(page, 'fx', 150);
+    await assertComparison(page, 'Lot', ['0.50 lot', '63,750円', '43,750円超過']);
+    await assertComparison(page, 'Risk', ['0.18 lot', '18,000円', '2,000円']);
+    await fill(page, 'entryLot', '');
+    await assertComparison(page, 'Lot', ['—', '—', '—']);
+    assert.match(await shown(page, 'splitCompareLotReason'), /使用ロット/);
+    await assertComparison(page, 'Risk', ['0.18 lot', '18,000円', '2,000円']);
+  });
+}));

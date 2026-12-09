@@ -158,6 +158,22 @@ button.stop-tv-link{width:auto;background:var(--fx-surface,white);color:inherit}
 .split-total>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,46%);align-items:baseline;gap:8px}
 .split-total>div:last-child{padding-top:5px;border-top:1px solid var(--fx-c-bfd6e6,#bfd6e6)}
 .split-total strong{margin:0;text-align:right}
+.split-comparison{margin:12px 0;min-width:0}
+.split-comparison h3{margin:0 0 6px;font-size:.9rem}
+.split-comparison .note{margin:0 0 6px;overflow-wrap:anywhere}
+.split-comparison-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.split-comparison-grid>section{min-width:0;padding:7px;border:1px solid var(--fx-c-dae5ef,#dae5ef);border-radius:9px;background:var(--fx-surface,#fff);overflow-wrap:anywhere}
+.split-comparison-grid h4{margin:0 0 5px;font-size:.78rem;line-height:1.4}
+.split-comparison-grid dl{margin:0;font-variant-numeric:tabular-nums}
+.split-comparison-grid dt{margin-top:5px;color:var(--fx-c-48627a,#48627a);font-size:.7rem}
+.split-comparison-grid dd{margin:0;font-size:.82rem;font-weight:700}
+.split-comparison-grid .is-over-budget{color:var(--fx-c-a32626,#a32626)}
+.split-comparison-grid .split-comparison-reason{margin:6px 0 0}
+.split-comparison-reason:empty{display:none}
+@supports(grid-template-rows:subgrid){
+ .split-comparison-grid{grid-template-rows:repeat(4,auto);row-gap:0}
+ .split-comparison-grid>section{display:grid;grid-row:span 4;grid-template-rows:subgrid}
+}
 #positionSettings>summary .positions-title{display:inline-flex;align-items:center;flex-wrap:wrap;gap:6px}
 .positions-summary{font-size:.8rem;color:var(--fx-c-975022,#975022);margin-left:8px;font-weight:650}
 .position-card{border:1px solid var(--fx-c-d4e2ec,#d4e2ec);border-radius:11px;padding:11px;margin:9px 0;background:var(--fx-surface,#fff);color:var(--fx-c-17374d,#17374d)}
@@ -313,6 +329,11 @@ html[data-fx-design=terminal][data-fx-theme=dark]{
  [data-fx-design=terminal] .fx-app-dock a[aria-current=location]{background:var(--term-accent-bg);color:var(--term-accent)!important}
  [data-fx-design=terminal] .fx-app-dock svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
  [data-fx-design=terminal] body.fx-menu-open .fx-app-dock,[data-fx-design=terminal]:has(input:focus,textarea:focus) .fx-app-dock{visibility:hidden}
+ @media(pointer:coarse){
+  /* Let the touch click finish before the dock covers the control that blurred an input. */
+  [data-fx-design=terminal] .fx-app-dock{transition:visibility 0s 300ms}
+  [data-fx-design=terminal] body.fx-menu-open .fx-app-dock,[data-fx-design=terminal]:has(input:focus,textarea:focus) .fx-app-dock{transition-delay:0s}
+ }
 }
 @media(max-width:359px){
  [data-fx-design=terminal] #fxBrokerQuick{width:104px}
@@ -505,6 +526,28 @@ html:has(#fxCalPopup[open]){overflow:hidden}
 <div class="split-leg" id="splitLeg1"><div class="field"><label for="split1">1回目の建値</label><input id="split1" type="number" min="0" step="any" inputmode="decimal" placeholder="価格"><button id="splitUseEntry" class="secondary split-copy-entry" type="button" disabled>新規の建値を使う</button></div><div class="split-result"><small>ロット</small><strong id="splitLot1">—</strong></div><div class="split-result"><small>想定損失</small><strong id="splitLoss1">—</strong></div><p class="note split-leg-note" id="splitNote1"></p></div><div class="split-leg" id="splitLeg2"><div class="field"><label for="split2">2回目の建値</label><input id="split2" type="number" min="0" step="any" inputmode="decimal" placeholder="価格"></div><div class="split-result"><small>ロット</small><strong id="splitLot2">—</strong></div><div class="split-result"><small>想定損失</small><strong id="splitLoss2">—</strong></div><p class="note split-leg-note" id="splitNote2"></p></div><div class="split-leg" id="splitLeg3"><div class="field"><label for="split3">3回目の建値</label><input id="split3" type="number" min="0" step="any" inputmode="decimal" placeholder="価格"></div><div class="split-result"><small>ロット</small><strong id="splitLot3">—</strong></div><div class="split-result"><small>想定損失</small><strong id="splitLoss3">—</strong></div><p class="note split-leg-note" id="splitNote3"></p></div>
 <details class="split-weights"><summary id="splitWeightSummary">ロットの配分を調整</summary><p class="note" id="splitWeightNote"></p><div id="splitRatioChart" class="split-ratio-chart" aria-label="配分比率" hidden><div class="split-ratio-track" aria-hidden="true"><i></i><i></i><i></i></div><ul class="split-ratio-legend"><li>①</li><li>②</li><li>③</li></ul></div><div class="grid3" id="splitWeightGrid"><div class="field" id="splitWeight1"><label for="weight1" id="splitWeightLabel1">1回目の比率</label><input id="weight1" type="number" min="0" step="any" value="50"></div><div class="field" id="splitWeight2"><label for="weight2" id="splitWeightLabel2">2回目の比率</label><input id="weight2" type="number" min="0" step="any" value="30"></div><div class="field" id="splitWeight3"><label for="weight3" id="splitWeightManualLabel">3回目の比率</label><input id="weight3" type="number" min="0" step="any" value="20"><label for="splitThirdShare" id="splitWeightAutoLabel" hidden>3回目（％）</label><input id="splitThirdShare" type="number" readonly autocomplete="off" placeholder="—" aria-label="3回目（自動配分・％）" hidden></div></div><p id="splitWeightWarning" class="warn" role="status" hidden></p></details>
 <div class="split-total"><div><small>合計ロット</small><strong id="splitLotTotal">—</strong></div><div><small>今回の想定損失</small><strong id="splitLossTotal">—</strong></div><div><small>許容損失額（設定）</small><strong id="splitLossLimit">—</strong></div></div>
+<section class="split-comparison" aria-labelledby="splitComparisonTitle">
+<h3 id="splitComparisonTitle">2方式の比較（プレビュー）</h3>
+<p class="note">同じ建値・損切り価格・配分で試算します。記録には選択中の方式を使います。</p>
+<div class="split-comparison-grid">
+<section aria-labelledby="splitCompareLotTitle">
+<h4 id="splitCompareLotTitle">使用ロットを分ける</h4>
+<p class="note">入力した合計ロットを各回に配分します。</p>
+<dl><dt>合計ロット</dt><dd id="splitCompareLotTotal">—</dd>
+<dt>今回の想定損失</dt><dd id="splitCompareLotLoss">—</dd>
+<dt>許容損失額までの残り</dt><dd id="splitCompareLotRemaining">—</dd></dl>
+<p id="splitCompareLotReason" class="note split-comparison-reason"></p>
+</section>
+<section aria-labelledby="splitCompareRiskTitle">
+<h4 id="splitCompareRiskTitle">許容損失額から逆算</h4>
+<p class="note">損失予算を各回に配分し、損切りまでの距離からロットを求めます。</p>
+<dl><dt>合計ロット</dt><dd id="splitCompareRiskTotal">—</dd>
+<dt>今回の想定損失</dt><dd id="splitCompareRiskLoss">—</dd>
+<dt>許容損失額までの残り</dt><dd id="splitCompareRiskRemaining">—</dd></dl>
+<p id="splitCompareRiskReason" class="note split-comparison-reason"></p>
+</section>
+</div>
+</section>
 <div id="splitStatus"><p id="splitOut" class="note" role="status"></p><a id="splitRiskSettingsLink" href="#accountSettings" hidden>口座資金・リスク設定へ ↑</a></div>
 <button id="addSplit" type="button" class="secondary" disabled>分割分をまとめて記録</button><p class="note" id="splitSaved" role="status"></p><p class="note">このツール内の保有ポジションに記録します。発注はしません。</p></details></section><details class="fx-menu-target card fold" id="positionSettings"><summary><span class="positions-title">保有ポジション <span id="positionCount" class="tag">0件</span></span><small id="positionSummary" class="positions-summary" hidden></small></summary><div class="fold-body"><div class="grid"><div class="metric"><small>保有中の想定損失合計</small><strong id="openRisk">—</strong></div><div class="metric"><small>保有中の合計リスク率</small><strong id="freeRisk">—</strong></div></div><div id="positions"></div><p class="note">各エントリーの損失許容率は登録時に記録され、次のエントリーでは自由に変更できます。合計リスクは警告用の参考表示で、新規ロットから差し引きません。保有ポジションの想定損失は、登録時の換算レートを使用。最新のレート・手数料・スリッページは自動反映されません。</p></div></details><details class="fx-menu-target card fold" id="tradeCalendar"><summary>取引カレンダー</summary><div class="fold-body">
 <div class="fx-cal-nav"><button type="button" class="secondary" id="fxCalPrev" aria-label="前の月">‹</button><strong id="fxCalMonth" aria-live="polite"></strong><button type="button" class="secondary" id="fxCalNext" aria-label="次の月">›</button></div>
@@ -1011,12 +1054,78 @@ function splitLotPlan(cents, shares){
  for(let k=0;k<remainder;k++)plan[order[k].i]++;
  return plan.reduce((a,b)=>a+b,0)===cents?plan:null;
 }
+function calculateSplit(c, byLot, inputs){
+ const {legs,shares,allocationWarning,sideOK,stopOK,fxOK,budgetOK,desired,lotOK}=inputs;
+ const weightsOK=shares.length>0;
+ const plan=byLot&&lotOK&&weightsOK?splitLotPlan(desired,shares):null;
+ const planOK=!!plan&&plan.every(x=>x>0);
+ const ready=sideOK&&stopOK&&fxOK&&(byLot?planOK:budgetOK&&weightsOK);
+ const rows=[];
+ let total=0,totalLot=0;
+ const details=legs.map(({price,hasPrice,hasInput},index)=>{
+   const share=shares[index],allocated=planOK?plan[index]:null;
+   let note=byLot?(planOK?'配分比率 '+num(share*100,1)+'%':''):(weightsOK&&budgetOK?'損失予算 '+money(c.free*share)+'（'+num(share*100,1)+'%）':''),result;
+   if(hasInput){
+     if(!hasPrice)note='建値に0より大きい価格を入力してください。';
+     else if(!sideOK)note='先に売買方向を選択してください。';
+     else if(!stopOK)note='共通の損切り価格を入力してください。';
+     else if(c.side==='buy'?price<=c.stop:price>=c.stop)note=c.side==='buy'?'買いの建値は共通の損切り価格より上にしてください。':'売りの建値は共通の損切り価格より下にしてください。';
+     else if(!fxOK)note=c.quote+'/JPYの円換算レートを入力してください。';
+     else if(byLot&&!lotOK)note='新規エントリーの使用ロットを入力してください。';
+     else if(!weightsOK)note=allocationWarning||'ロットの配分設定を確認してください。';
+     else if(byLot&&!planOK)note=plan?.[index]===0?'この回に0.01 lotを配分できません。ロットか配分を見直してください。':'各回に0.01 lot以上が必要です。ロットか配分を見直してください。';
+     else if(!byLot&&!budgetOK)note='トレード用資金を確認してください。';
+     else if(ready){
+       const perLot=Math.abs(price-c.stop)*100000*c.fx;
+       let cents=allocated;
+       if(!byLot){
+         const target=c.free*share;
+         cents=Math.floor((target/perLot+1e-10)*100);
+         if(Number.isSafeInteger(cents)&&cents/100*perLot>target+Math.max(1,target)*1e-10)cents--;
+       }
+       if(Number.isSafeInteger(cents)&&cents>=1&&Number.isFinite(cents/100*perLot)){
+         const lot=cents/100,risk=lot*perLot;
+         result={i:index+1,price,lot,risk};total+=risk;totalLot+=cents;
+         rows.push(result);
+       }else note=byLot?'損失額を計算できません。価格と円換算レートを確認してください。':'この損失予算では最小ロット（0.01）に届きません。';
+     }
+   }
+   return {allocated,note,result,hasInput};
+ });
+ const full=ready&&rows.length===legs.length&&Number.isSafeInteger(totalLot)&&Number.isFinite(total)&&(!byLot||totalLot===desired);
+ const over=full&&budgetOK&&total>c.free+Math.max(1,c.free)*1e-10;
+ return {details,rows,total,totalLot,planOK,full,over,complete:full&&budgetOK&&!over};
+}
+function renderSplitComparison(c, inputs, label, result){
+ const {legs,shares,allocationWarning,sideOK,stopOK,fxOK,budgetOK,lotOK}=inputs;
+ const {full,over,totalLot,total,planOK,details}=result;
+ const remaining=full&&budgetOK?c.free-total:NaN;
+ $('splitCompare'+label+'Total').textContent=full?num(totalLot/100)+' lot':'—';
+ $('splitCompare'+label+'Loss').textContent=full?money(total):'—';
+ const balance=$('splitCompare'+label+'Remaining');
+ balance.textContent=over?money(Math.max(1,-remaining))+'超過':money(Math.max(0,remaining));
+ balance.classList.toggle('is-over-budget',over);
+ let reason='';
+ if(!sideOK)reason='売買方向を選択してください。';
+ else if(!stopOK)reason='共通の損切り価格を入力してください。';
+ else if(!fxOK)reason=c.quote+'/JPYの円換算レートを入力してください。';
+ else if(!shares.length)reason=allocationWarning||'各回の配分を入力してください。';
+ else if(label==='Lot'&&!lotOK)reason='使用ロットを入力してください。';
+ else if(label==='Lot'&&!planOK)reason='各回に0.01 lot以上が必要です。';
+ else if(!budgetOK)reason='トレード用資金を確認してください。';
+ else if(legs.some(leg=>!leg.hasInput))reason='全回分の建値を入力してください。';
+ else if(!full){
+   const invalid=details.findIndex(leg=>!leg.result);
+   reason=invalid<0?'合計を計算できません。':(invalid+1)+'回目：'+details[invalid].note;
+ }
+ $('splitCompare'+label+'Reason').textContent=reason;
+}
 function renderSplit(){
  const source=splitEntrySource(),useEntry=$('splitUseEntry');
  useEntry.disabled=!source;
  useEntry.textContent=source?source+'を使う':'新規の建値を使う';
  useEntry.setAttribute('aria-label',source?'新規の建値 '+source+' を1回目に使う':'新規の建値を1回目に使う');
- const c=calc,count=$('splitCount').value==='2'?2:3,byLot=$('splitMode').value!=='risk',rows=[];
+ const c=calc,count=$('splitCount').value==='2'?2:3,byLot=$('splitMode').value!=='risk';
  const autoThird=byLot&&count===3,weightFields=Array.from({length:autoThird?2:count},(_,i)=>$('weight'+(i+1)));
  const weights=weightFields.map(field=>n(field.value));
  const inputsOK=weightFields.every(field=>field.validity.valid&&valid(field.value)&&n(field.value)>0);
@@ -1046,53 +1155,30 @@ function renderSplit(){
      segments[i].style.width=(pct??0)+'%';
    }
  }
- const plan=byLot&&lotOK&&weightsOK?splitLotPlan(desired,shares):null,planOK=!!plan&&plan.every(x=>x>0);
- const ready=sideOK&&stopOK&&fxOK&&(byLot?planOK:budgetOK&&weightsOK);
+ const legs=Array.from({length:count},(_,index)=>{
+   const field=$('split'+(index+1)),price=n(field.value);
+   return {price,hasPrice:field.validity.valid&&valid(field.value)&&price>0,hasInput:field.value!==''||field.validity.badInput};
+ });
+ // Use the selected mode's effective shares for both calculations.
+ const inputs={legs,shares,allocationWarning,sideOK,stopOK,fxOK,budgetOK,desired,lotOK};
+ const fixed=calculateSplit(c,true,inputs),reverse=calculateSplit(c,false,inputs);
+ const {details,rows,total,totalLot,planOK,full,over,complete}=byLot?fixed:reverse;
+ renderSplitComparison(c,inputs,'Lot',fixed);
+ renderSplitComparison(c,inputs,'Risk',reverse);
  if($('splitStop').value!==$('stop').value)$('splitStop').value=$('stop').value;
  $('splitContext').textContent=$('pair').value+' ／ '+(sideOK?(c.side==='buy'?'買い':'売り'):'売買方向は上で選択')+' ／ '+(byLot?'分割元：新規の使用ロット '+(lotOK?num(c.lots)+' lot':'未入力'):'許容損失額から逆算');
  $('splitWeightSummary').textContent=byLot?'ロットの配分を調整':'損失予算の配分を調整';
  $('splitWeightNote').hidden=autoThird;
  $('splitWeightNote').textContent=autoThird?'':byLot?'使用ロットを0.01 lot単位で配分し、端数は小数部分の大きい回から配ります。':'許容損失額を各回の比率で分けます。';
  $('splitLeg3').hidden=count===2;$('splitWeight3').hidden=count===2;
- let total=0,totalLot=0;
  for(let i=1;i<=count;i++){
-   const field=$('split'+i),price=n(field.value),hasPrice=field.validity.valid&&valid(field.value)&&price>0;
-   const share=shares[i-1],allocated=planOK?plan[i-1]:null;
-   let note=byLot?(planOK?'配分比率 '+num(share*100,1)+'%':''):(weightsOK&&budgetOK?'損失予算 '+money(c.free*share)+'（'+num(share*100,1)+'%）':''),result;
-   const hasInput=field.value!==''||field.validity.badInput;
-   if(hasInput){
-     if(!hasPrice)note='建値に0より大きい価格を入力してください。';
-     else if(!sideOK)note='先に売買方向を選択してください。';
-     else if(!stopOK)note='共通の損切り価格を入力してください。';
-     else if(c.side==='buy'?price<=c.stop:price>=c.stop)note=c.side==='buy'?'買いの建値は共通の損切り価格より上にしてください。':'売りの建値は共通の損切り価格より下にしてください。';
-     else if(!fxOK)note=c.quote+'/JPYの円換算レートを入力してください。';
-     else if(byLot&&!lotOK)note='新規エントリーの使用ロットを入力してください。';
-     else if(!weightsOK)note=allocationWarning||'ロットの配分設定を確認してください。';
-     else if(byLot&&!planOK)note=plan?.[i-1]===0?'この回に0.01 lotを配分できません。ロットか配分を見直してください。':'各回に0.01 lot以上が必要です。ロットか配分を見直してください。';
-     else if(!byLot&&!budgetOK)note='トレード用資金を確認してください。';
-     else if(ready){
-       const perLot=Math.abs(price-c.stop)*100000*c.fx;
-       let cents=allocated;
-       if(!byLot){
-         const target=c.free*share;
-         cents=Math.floor((target/perLot+1e-10)*100);
-         if(Number.isSafeInteger(cents)&&cents/100*perLot>target+Math.max(1,target)*1e-10)cents--;
-       }
-       if(Number.isSafeInteger(cents)&&cents>=1&&Number.isFinite(cents/100*perLot)){
-         const lot=cents/100,risk=lot*perLot;
-         result={i,price,lot,risk};total+=risk;totalLot+=cents;
-       }else note=byLot?'損失額を計算できません。価格と円換算レートを確認してください。':'この損失予算では最小ロット（0.01）に届きません。';
-     }
-   }
+   const {allocated,note,result,hasInput}=details[i-1];
    const rowNote=$('splitNote'+i);
    rowNote.textContent=note;
    rowNote.classList.toggle('is-blocked',hasInput&&!result);
    $('splitLot'+i).textContent=byLot?(allocated===null?'—':num(allocated/100)+' lot'):(result?num(result.lot)+' lot':'—');
    $('splitLoss'+i).textContent=result?money(result.risk):'—';
-   if(result)rows.push(result);
  }
- const full=ready&&rows.length===count&&Number.isSafeInteger(totalLot)&&Number.isFinite(total)&&(!byLot||totalLot===desired);
- const over=full&&budgetOK&&total>c.free+Math.max(1,c.free)*1e-10,complete=full&&budgetOK&&!over;
  c.splits=complete?rows:[];
  $('addSplit').disabled=!complete;
  $('splitLotTotal').textContent=byLot?(planOK?num(desired/100)+' lot':'—'):(rows.length?num(totalLot/100)+' lot':'—');
