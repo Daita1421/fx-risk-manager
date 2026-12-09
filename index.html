@@ -1704,7 +1704,7 @@ $('export').onclick=()=>{save();const blob=new Blob([JSON.stringify({...state,_f
       lossLabel.style.top=baseline+delta+'px';
     }
     if(stopOutside){
-      $('stopPlannerHint').textContent='損切りは画面外です。赤いつまみで調整できます。';
+      $('stopPlannerHint').textContent='損切りは画面外です。赤いつまみで微調整できます。ライン全体を見るには「建値・損切りも表示」を選んでください。';
     }
     }
     $('stopAxis').replaceChildren(...[0.17,0.5,0.83].map(f=>{const el=document.createElement('span');el.style.top=f*100+'%';el.textContent=(s.high-f*(s.high-s.low)).toFixed(m.digits);return el;}));
@@ -1743,11 +1743,9 @@ $('export').onclick=()=>{save();const blob=new Blob([JSON.stringify({...state,_f
     if(!e.isPrimary||e.button!==0||!scaleState||drag||handle.disabled)return;
     const m=ie(), rect=plot.getBoundingClientRect();
     if(rect.height<=0)return;
-    let s=scaleState;
-    if(tf>5&&(coord(s.displayed,s)<0||coord(s.displayed,s)>216)){
-      s=scaleFor(m,s.displayed,visibleBars(),true);
-    }
-    drag={id:e.pointerId, original:stopField.value, originY:e.clientY, model:m, scale:s, rect,moved:false};
+    // Keep the visible zoom. A far-away stop must not flatten the candles
+    // or change the sensitivity of a small drag on the first touch.
+    drag={id:e.pointerId, original:stopField.value, originY:e.clientY, model:m, scale:scaleState, rect,moved:false};
     handle.setPointerCapture(e.pointerId);
     render();
     e.preventDefault();
