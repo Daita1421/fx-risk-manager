@@ -390,3 +390,32 @@ test('320px: closed trades keep their original rationale and persist a separate 
     assert.deepEqual(await page.evaluate(key => JSON.parse(localStorage.getItem(key)).history, key), history);
   }
 }));
+
+test('320px: an off-scale stop exposes a display shortcut without changing the price', async () => withApp(async page => {
+  await seedTrade(page);
+  await open(page, 'stopPlanner');
+  await open(page, 'chartSettings');
+  await page.locator('[data-tf="5"]').tap();
+  const csv = ['2026.12.10,10:00,150.001,150.010,149.998,150.006',
+    '2026.12.10,10:05,150.006,150.012,150.001,150.007',
+    '2026.12.10,10:10,150.007,150.015,150.003,150.013'].join('\n');
+  await field(page, 'stopCsv').setInputFiles({ name: 'test.csv', mimeType: 'text/csv', buffer: Buffer.from(csv) });
+  const shortcut = field(page, 'showStopLine'), line = field(page, 'lossMark');
+  await shortcut.waitFor({ state: 'visible' });
+  assert.equal(await field(page, 'stopHandle').isVisible(), true);
+  assert.match(await line.getAttribute('class'), /outside/);
+  const price = await value(page, 'stop');
+  const loss = await shown(page, 'lossOut');
+  await shortcut.tap();
+  await shortcut.waitFor({ state: 'hidden' });
+  assert.equal(await value(page, 'stopScale'), '50');
+  assert.doesNotMatch(await line.getAttribute('class'), /outside/);
+  assert.notEqual(await line.evaluate(el => getComputedStyle(el).borderTopColor), 'rgba(0, 0, 0, 0)');
+  assert.equal(await value(page, 'stop'), price);
+  assert.equal(await shown(page, 'lossOut'), loss);
+  await select(page, 'stopScale', 'auto');
+  await shortcut.waitFor({ state: 'visible' });
+  await fill(page, 'stop', '149.999');
+  await shortcut.waitFor({ state: 'hidden' });
+  assert.doesNotMatch(await line.getAttribute('class'), /outside/);
+}));

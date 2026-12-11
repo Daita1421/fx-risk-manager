@@ -59,7 +59,8 @@ button.stop-tv-link{width:auto;background:var(--fx-surface,white);color:inherit}
 .stop-chart-tools button[aria-pressed=true]{background:var(--fx-c-164c81,#164c81);color:white}
 .stop-chart-setup{margin:8px 0;padding:10px;background:var(--fx-surface,white);border:1px solid var(--fx-c-d1ddef,#d1ddef);border-radius:9px}
 .stop-chart-setup summary{font-size:13px}
-.stop-mark[hidden]{display:none}
+.stop-mark[hidden],#showStopLine[hidden]{display:none}
+#showStopLine{margin:4px 0 10px;min-height:44px;width:auto}
 .stop-last{--line:var(--fx-c-6942a2,#6942a2);border-top:1px dotted var(--line)}
 .stop-last span{background:var(--fx-c-f0e7fc,#f0e7fc);color:var(--fx-c-522887,#522887);font-size:11px}
 .stop-mark.outside{border-top-color:transparent}.stop-mark.outside span{left:6px;font-size:11px}.stop-planner .stop-handle.outside{font-size:12px;min-width:86px}
@@ -490,6 +491,7 @@ html:has(#fxCalPopup[open]){overflow:hidden}
 
 <p id="stopDataNote" class="note" role="status">開くとローソク足を取得します。</p>
 <p id="stopPlannerHint" class="note">先にエントリー価格を入力してください。</p>
+<button type="button" id="showStopLine" class="secondary" aria-controls="stopPlot" hidden>損切りラインを表示</button>
 <details class="stop-chart-setup" id="chartSettings">
 <summary>データ出典・チャート設定</summary>
 <p class="note" id="stopDataDetail"></p>
@@ -1679,6 +1681,7 @@ $('export').onclick=()=>{save();const blob=new Blob([JSON.stringify({...state,_f
     plot.hidden=!hasLine&&!candles.length;
     handle.hidden=handle.disabled=!hasLine;
     $('entryMark').hidden=$('lossMark').hidden=!hasLine;
+    $('showStopLine').hidden=true;
     $('stopPlannerHint').textContent=!hasLine?(!sideSelected?'損切りラインを動かすには売買方向を選択してください。':(m.split?'損切りラインを動かすには分割1回目の建値を入力してください。':'損切りラインを動かすにはエントリー価格を入力してください。')):actual?
       '':
       '点線は仮の位置。つまみを動かすと価格に反映されます。';
@@ -1752,6 +1755,7 @@ $('export').onclick=()=>{save();const blob=new Blob([JSON.stringify({...state,_f
       lossLabel.style.top=baseline+delta+'px';
     }
     if(stopOutside){
+      $('showStopLine').hidden=false;
       $('stopPlannerHint').textContent='損切りは画面外です。赤いつまみで微調整できます。ライン全体を見るには「建値・損切りも表示」を選んでください。';
     }
     }
@@ -1961,6 +1965,12 @@ $('export').onclick=()=>{save();const blob=new Blob([JSON.stringify({...state,_f
   pairField.addEventListener('change',soon);
   document.addEventListener('fx-state-sync',()=>{resetDrag();if(renderedPair!==pairField.value){keepSplitStopVisible=false;renderedPair=pairField.value;if(mode==='csv'&&!localSeries.has(renderedPair))mode='auto';if(planner.open)load();}renderedSide=sideField.value;soon();});
   sideField.addEventListener('change',soon);
+  $('showStopLine').addEventListener('click',()=>{
+    const scale=$('stopScale');
+    scale.value='50';
+    scale.dispatchEvent(new Event('change'));
+    handle.focus({preventScroll:true});
+  });
   $('stopScale').addEventListener('change',()=>{keepSplitStopVisible=false;resetDrag();soon();});
   new ResizeObserver(soon).observe(plot);
   $('stopAuto').onclick=()=>{++csvVersion;resetDrag();mode='auto';$('stopRefresh').hidden=false;load(true);};
