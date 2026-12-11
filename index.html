@@ -417,21 +417,7 @@ html:has(#fxCalPopup[open]){overflow:hidden}
   restore();
   requestAnimationFrame(()=>{root.style.overflowAnchor='';delete root.dataset.fxRestoringView;});
  }),{once:true});
-})();</script><style>
-.fx-alert-inbox{width:min(calc(100vw - 20px),480px);max-width:none;max-height:85dvh;border:1px solid var(--fx-c-dbe4ef,#9aa9bf);border-radius:16px;background:var(--fx-surface,#fff);color:var(--fx-text,inherit);padding:16px;box-sizing:border-box}
-.fx-alert-inbox::backdrop{background:#0a1529b5}
-.fx-alert-inbox .fx-alert-top{display:flex;align-items:center;justify-content:space-between;gap:8px;background:transparent;color:inherit;padding:0}
-.fx-alert-inbox h3{margin:0;font-size:1.08rem}
-.fx-alert-inbox button{min-height:44px}
-.fx-alert-inbox [role=status]{margin:8px 0;line-height:1.45}
-.fx-alert-inbox ol{list-style:none;padding:0;margin:12px 0}
-.fx-alert-inbox li{margin:0;padding:10px 0;border-top:1px solid var(--fx-c-dbe4ef,#8796ae);overflow-wrap:anywhere}
-.fx-alert-inbox li span,.fx-alert-inbox li time{display:block}
-.fx-alert-inbox li time{font-size:.85rem;margin-top:3px}
-.fx-alert-inbox .fx-alert-form{display:grid;gap:7px}
-.fx-alert-inbox [hidden]{display:none!important}
-.fx-alert-inbox input{width:100%;min-width:0;box-sizing:border-box}
-</style></head><body><nav id="fxSidebar" aria-label="FXツールのメニュー">
+})();</script></head><body><nav id="fxSidebar" aria-label="FXツールのメニュー">
 <button type="button" id="fxMenuClose" aria-label="メニューを閉じる">×</button><h2>FXツール</h2>
 <div class="fx-broker"><label for="fxBrokerSelect">FX業者</label><select id="fxBrokerSelect"></select>
 <details id="fxBrokerManage"><summary>業者を追加・名前変更</summary>
@@ -468,7 +454,7 @@ html:has(#fxCalPopup[open]){overflow:hidden}
 <button type="button" class="secondary" id="stopMethodChart" aria-controls="stopPlanner" aria-pressed="true">チャートで決める</button>
 <button type="button" class="secondary" id="stopMethodReverse" aria-controls="reverseSection" aria-pressed="false">金額から逆算</button>
 </div>
-<details id="stopPlanner" class="fx-menu-target stop-planner" name="stop-method" open><summary>チャートで損切りを調整</summary><div class="stop-chart-pair"><small>通貨ペア</small><strong id="stopChartPair"></strong><a id="stopTradingView" class="stop-tv-link" target="_blank" rel="noopener noreferrer" hidden>TradingViewで開く ↗</a><button id="tvPreviewOpen" type="button" class="stop-tv-link" aria-haspopup="dialog" hidden>TradingView</button><button type="button" id="tvAlertOpen" class="stop-tv-link" aria-haspopup="dialog">アラート履歴</button></div><div class="stop-chart-tools" role="group" aria-label="ローソク足の時間足">
+<details id="stopPlanner" class="fx-menu-target stop-planner" name="stop-method" open><summary>チャートで損切りを調整</summary><div class="stop-chart-pair"><small>通貨ペア</small><strong id="stopChartPair"></strong><a id="stopTradingView" class="stop-tv-link" target="_blank" rel="noopener noreferrer" hidden>TradingViewで開く ↗</a><button id="tvPreviewOpen" type="button" class="stop-tv-link" aria-haspopup="dialog" hidden>TradingView</button></div><div class="stop-chart-tools" role="group" aria-label="ローソク足の時間足">
 <button type="button" class="secondary" data-tf="1" aria-pressed="false">1分</button>
 <button type="button" class="secondary" data-tf="5" aria-pressed="false">5分</button>
 <button type="button" class="secondary" data-tf="30" aria-pressed="false">30分</button>
@@ -2166,60 +2152,5 @@ $('export').onclick=()=>{save();const blob=new Blob([JSON.stringify({...state,_f
  window.addEventListener('resize',schedule);viewport?.addEventListener('resize',schedule);
  const size=new ResizeObserver(schedule);size.observe(main);size.observe(header);
  schedule();
-})();
-</script><dialog class="fx-alert-inbox" id="tvAlertDialog" aria-labelledby="tvAlertTitle">
-<div class="fx-alert-top"><h3 id="tvAlertTitle">TradingView アラート履歴</h3><form method="dialog"><button class="secondary" type="submit">閉じる</button></form></div>
-<p id="tvAlertStatus" role="status">閲覧キーを入力してください。</p>
-<ol id="tvAlertList" aria-label="新着順のアラート"></ol>
-<form id="tvAlertForm" class="fx-alert-form" autocomplete="off">
-<label for="tvAlertToken">閲覧キー</label><input type="password" id="tvAlertToken" required autocomplete="off" minlength="32">
-<button class="secondary" type="submit">履歴を読み込む</button>
-</form>
-<button id="tvAlertRefresh" class="secondary" type="button" hidden>履歴を更新</button>
-</dialog>
-<script>
-(()=>{
- const el=id=>document.getElementById(id), dlg=el('tvAlertDialog'), list=el('tvAlertList'), status=el('tvAlertStatus');
- const form=el('tvAlertForm'), refresh=el('tvAlertRefresh'), key=el('tvAlertToken');
- const endpoint='https://fx-alert-inbox.okumura-daita.workers.dev/api/alerts';
- const time=new Intl.DateTimeFormat('ja-JP',{timeZone:'Asia/Tokyo',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'});
- const frames={'1':'1分足','5':'5分足','15':'15分足','30':'30分足','60':'1時間足','240':'4時間足','D':'日足','1D':'日足'};
- let auth=null, pending=null;
- async function load(){
-  if(!auth)return;
-  pending?.abort();
-  const current=new AbortController();pending=current;
-  refresh.disabled=true; status.textContent='読み込み中…';
-  try{
-   const res=await fetch(endpoint,{credentials:'omit',redirect:'error',cache:'no-store',headers:{Authorization:'Bearer '+auth},signal:AbortSignal.any([current.signal,AbortSignal.timeout(8000)])});
-   if(!res.ok)throw Error(res.status===401?'閲覧キーを確認してください。':'通知の履歴を取得できませんでした。');
-   const {alerts}=await res.json();
-   if(!Array.isArray(alerts))throw Error('履歴の形式が正しくありません。');
-   if(current.signal.aborted)return;
-   const frag=document.createDocumentFragment();
-   const rows=alerts.slice(0,100).filter(a=>Number.isSafeInteger(a?.id)&&Number.isFinite(Date.parse(a.received_at))).sort((a,b)=>b.id-a.id);
-   for(const a of rows){
-    const item=document.createElement('li'),title=document.createElement('strong'),msg=document.createElement('span'),stamp=document.createElement('time');
-    title.textContent=String(a.symbol??'').slice(0,70)+' ｜ '+(Object.hasOwn(frames,a.timeframe)?frames[a.timeframe]:String(a.timeframe??'').slice(0,12));
-    msg.textContent=String(a.message??'').slice(0,240);
-    stamp.dateTime=new Date(a.received_at).toISOString();stamp.textContent=time.format(new Date(a.received_at))+' 受信（日本時間）';
-    item.append(title,msg,stamp);frag.append(item);
-   }
-   list.replaceChildren(frag);
-   status.textContent=rows.length?rows.length+'件 ｜ 新着順':'まだ受信したアラートはありません。';
-   form.hidden=true;refresh.hidden=false;
-  }catch(e){
-   if(!current.signal.aborted){list.replaceChildren();status.textContent=e.name==='Error'?e.message:'接続できませんでした。受け取り先を確認してください。';form.hidden=false;refresh.hidden=true;auth=null;}
-  }finally{if(pending===current){pending=null;refresh.disabled=false;}}
- }
- form.addEventListener('submit',e=>{
-  e.preventDefault();
-  const candidate=key.value.trim();key.value='';
-  if(candidate.length<32){status.textContent='閲覧キーを確認してください。';return;}
-  auth=candidate;load();
- });
- refresh.addEventListener('click',load);
- el('tvAlertOpen').addEventListener('click',()=>{dlg.showModal();if(auth)load();});
- dlg.addEventListener('close',()=>{pending?.abort();list.replaceChildren();status.textContent='閲覧キーを入力してください。';auth=null;key.value='';form.hidden=false;refresh.hidden=true;});
 })();
 </script></body></html>
