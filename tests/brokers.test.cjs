@@ -838,11 +838,11 @@ test('320px: chart stop marks a loss above the account allowance and clears at o
   assert.equal(await value(page,'stop'),'149.599');
   assert.equal(await warning.isVisible(),true);
   assert.equal((await style()).bold,true);
-  assert.equal(await warning.evaluate(e=>getComputedStyle(e.parentElement).backgroundColor),'rgba(249, 224, 228, 0.8)');
+  assert.deepEqual(await warning.evaluate(e=>{const s=getComputedStyle(e.parentElement);return [s.backgroundColor,s.boxShadow,s.borderTopWidth];}),['rgba(255, 237, 240, 0.7)','none','0px']);
   assert.ok(await warning.getAttribute('aria-label'));
   assert.notEqual((await style()).color,normal.color);
   assert.match(await shown(page,'stopLineLoss'),/20,050/);
-  await page.locator('.stop-plot').screenshot({path:'stop-over-budget-translucent-preview.png'});
+  await page.locator('.stop-plot').screenshot({path:'stop-over-budget-borderless-preview.png'});
   await knob.press('ArrowUp');
   assert.equal(await warning.isVisible(),false);
   await knob.press('ArrowUp');
