@@ -191,9 +191,9 @@ test('broker switching and reloading preserve separate balances, records and spl
     await fill(page, 'initial', 1000001 + index);
     await fill(page, 'credit', 10001 + index);
     await fill(page, 'split1', 152 + index);
-    await fill(page, 'weight1', 40 + index);
     await select(page, 'splitMode', index % 2 ? 'risk' : 'lot');
     await select(page, 'splitCount', index % 2 ? '2' : '3');
+    await fill(page, 'weight1', 40 + index);
     await field(page, 'addSplit').click();
     await waitText(page, 'splitSaved', '記録しました');
     await fill(page, 'split1', 153 + index);
@@ -298,7 +298,7 @@ test('320px: comparison uses one allocation and only the selected mode is record
     await assertComparison(page, 'Risk', ['0.26 lot', '20,000円', '0円']);
     assert.equal(await value(page, 'splitMode'), 'lot');
     await select(page, 'splitMode', 'risk');
-    await fill(page, 'weight3', 30);
+    assert.equal(await value(page, 'splitThirdShare'), '30');
     await assertComparison(page, 'Risk', ['0.26 lot', '20,000円', '0円']);
     await field(page, 'addSplit').click();
     await waitText(page, 'splitSaved', '記録しました');
@@ -1006,13 +1006,14 @@ test('320px: split allocation sliders sync with manual input and respect automat
   assert.equal(await value(page,'weight2'),'9');
   assert.equal(await value(page,'splitThirdShare'),'1');
   await select(page,'splitMode','risk');
-  assert.equal(await third.isVisible(),true);
-  assert.equal(await value(page,'weightSlider3'),'20');
-  await third.press('ArrowRight');
-  assert.equal(await value(page,'weight3'),'21');
-  await select(page,'splitCount','2');
   assert.equal(await third.isVisible(),false);
-  assert.equal(await value(page,'weight3'),'21');
+  await fill(page,'weight1','60');
+  await fill(page,'weight2','25');
+  assert.equal(await value(page,'splitThirdShare'),'15');
+  await select(page,'splitCount','2');
+  assert.equal(await second.isVisible(),false);
+  await fill(page,'weight1','72');
+  assert.equal(await value(page,'splitSecondShare'),'28');
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),320);
 }));
 
@@ -1104,8 +1105,9 @@ test('320px: settings, new-entry reverse, and split display the same whole-yen a
 test('320px: chart drag and vertical swipe over risk allocation leave weights unchanged', async () => withApp(async page=>{
   await splitTrade(page);
   await select(page,'splitMode','risk');
-  for(const [i,v] of [71,6,9].entries())await fill(page,'weight'+(i+1),v);
-  const weights=()=>Promise.all([1,2,3].map(i=>value(page,'weight'+i)));
+  await fill(page,'weight1','71');
+  await fill(page,'weight2','6');
+  const weights=()=>Promise.all(['weight1','weight2','splitThirdShare'].map(id=>value(page,id)));
   const session=await page.context().newCDPSession(page);
   const move=async(target,xf,dx,dy)=>{
     await target.evaluate(e=>e.scrollIntoView({block:'center',behavior:'instant'}));
@@ -1122,13 +1124,53 @@ test('320px: chart drag and vertical swipe over risk allocation leave weights un
     const stop=await value(page,'splitStop');
     await move(field(page,'stopHandle'),.5,0,-32);
     assert.notEqual(await value(page,'splitStop'),stop);
-    assert.deepEqual(await weights(),['71','6','9'],'chart drag must not alter allocation');
+    assert.deepEqual(await weights(),['71','6','23'],'chart drag must not alter allocation');
     const scrollBefore=await move(field(page,'weightSlider1'),.28,0,-85);
     await page.waitForFunction(y=>scrollY>y+15,scrollBefore);
-    assert.deepEqual(await weights(),['71','6','9'],'vertical gesture starting over a slider must not alter allocation');
+    assert.deepEqual(await weights(),['71','6','23'],'vertical gesture starting over a slider must not alter allocation');
     await move(field(page,'weightSlider1'),.71,-45,0);
     const [first,...others]=await weights();
     assert.ok(+first<71 && +first>1,first);
-    assert.deepEqual(others,['6','9']);
+    assert.deepEqual(others,['6',String(94-Number(first))]);
   }finally{await session.detach();}
+}));
+
+test('320px: legacy risk ratios migrate to percentages; final leg is automatic and invalid totals block recording', async()=>withApp(async page=>{
+  const metric=id=>value(page,id).then(Number);
+  const first=await metric('weight1'),second=await metric('weight2'),third=await metric('splitThirdShare');
+  assert.ok(Math.abs(first-71/86*100)<1e-9);
+  assert.ok(Math.abs(second-6/86*100)<1e-9);
+  assert.ok(Math.abs(third-9/86*100)<1e-9);
+  assert.equal(await field(page,'weightSlider3').isVisible(),false);
+  await assertLots(page,['0.46 lot','0.01 lot','0.01 lot'],'0.48 lot');
+  await open(page,'splitWorkbench');
+  await page.locator('.split-weights').evaluate(e=>e.open=true);
+  await fill(page,'weight1',70);
+  await fill(page,'weight2',40);
+  await waitText(page,'splitWeightWarning','100％を超えています');
+  assert.equal(await value(page,'splitThirdShare'),'');
+  assert.equal(await field(page,'addSplit').isDisabled(),true);
+  const firstTrack=await value(page,'weightSlider1');
+  await field(page,'weightSlider2').press('ArrowLeft');
+  assert.equal(await value(page,'weightSlider1'),firstTrack);
+  assert.equal(await value(page,'weight2'),'29');
+  assert.equal(await value(page,'splitThirdShare'),'1');
+  await fill(page,'weight1',60);
+  await fill(page,'weight2',30);
+  await select(page,'splitCount','2');
+  await fill(page,'weight1',65);
+  assert.equal(await value(page,'splitSecondShare'),'35');
+  await fill(page,'weight1','100');
+  assert.equal(await value(page,'splitSecondShare'),'');
+  assert.equal(await field(page,'addSplit').isDisabled(),true);
+  await fill(page,'weight1',65);
+  await select(page,'splitCount','3');
+  assert.deepEqual(await Promise.all(['weight1','weight2','splitThirdShare'].map(id=>value(page,id))),['60','30','10']);
+  await page.waitForFunction(k=>JSON.parse(localStorage.getItem(k)||'{}').riskPercent3?.[0]==='60',stateKey);
+  await page.reload();
+  assert.equal(await value(page,'weight1'),'60');
+},async context=>{
+  await context.addInitScript(({k})=>{
+    if(!localStorage.getItem(k))localStorage.setItem(k,JSON.stringify({initial:'100000',credit:'0',risk:'28',pair:'USD/JPY',side:'buy',entry:'150',stop:'149.5',entryLot:'0.5',split1:'150',split2:'150.5',split3:'151',splitMode:'risk',splitCount:'3',weight1:'71',weight2:'6',weight3:'9'}));
+  },{k:stateKey});
 }));

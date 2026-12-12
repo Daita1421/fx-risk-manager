@@ -701,7 +701,7 @@ html:has(#fxCalPopup[open]){overflow:hidden}
 <div class="field"><label for="splitStop">共通の損切り価格</label><input id="splitStop" type="number" min="0" step="any" inputmode="decimal" placeholder="価格"><a href="#stopPlanner" id="splitChartJump">チャートで調整 ↑</a></div>
 </div>
 <div class="split-leg" id="splitLeg1"><div class="field"><label for="split1">1回目の建値</label><input id="split1" type="number" min="0" step="any" inputmode="decimal" placeholder="価格"><button id="splitUseEntry" class="secondary split-copy-entry" type="button" disabled>新規の建値を使う</button></div><div class="split-result"><small>ロット</small><strong id="splitLot1">—</strong></div><div class="split-result"><small>想定損失</small><strong id="splitLoss1">—</strong></div><p class="note split-leg-note" id="splitNote1"></p></div><div class="split-leg" id="splitLeg2"><div class="field"><label for="split2">2回目の建値</label><input id="split2" type="number" min="0" step="any" inputmode="decimal" placeholder="価格"></div><div class="split-result"><small>ロット</small><strong id="splitLot2">—</strong></div><div class="split-result"><small>想定損失</small><strong id="splitLoss2">—</strong></div><p class="note split-leg-note" id="splitNote2"></p></div><div class="split-leg" id="splitLeg3"><div class="field"><label for="split3">3回目の建値</label><input id="split3" type="number" min="0" step="any" inputmode="decimal" placeholder="価格"></div><div class="split-result"><small>ロット</small><strong id="splitLot3">—</strong></div><div class="split-result"><small>想定損失</small><strong id="splitLoss3">—</strong></div><p class="note split-leg-note" id="splitNote3"></p></div>
-<details class="split-weights"><summary id="splitWeightSummary">ロットの配分を調整</summary><p class="note" id="splitWeightNote"></p><div id="splitRatioChart" class="split-ratio-chart" aria-label="配分比率" hidden><div class="split-ratio-track" aria-hidden="true"><i></i><i></i><i></i></div><ul class="split-ratio-legend"><li>①</li><li>②</li><li>③</li></ul></div><div class="grid3" id="splitWeightGrid"><div class="field" id="splitWeight1"><label for="weight1" id="splitWeightLabel1">1回目の比率</label><input id="weight1" type="number" min="0" step="any" value="50"></div><div class="field" id="splitWeight2"><label for="weight2" id="splitWeightLabel2">2回目の比率</label><input id="weight2" type="number" min="0" step="any" value="30"></div><div class="field" id="splitWeight3"><label for="weight3" id="splitWeightManualLabel">3回目の比率</label><input id="weight3" type="number" min="0" step="any" value="20"><label for="splitThirdShare" id="splitWeightAutoLabel" hidden>3回目（％）</label><input id="splitThirdShare" type="number" readonly autocomplete="off" placeholder="—" aria-label="3回目（自動配分・％）" hidden></div></div><div class="split-weight-sliders" role="group" aria-label="つまみで配分を調整"><div class="split-weight-slider-row" id="splitWeightSliderRow1" ><label for="weightSlider1">1回目</label><input type="range" id="weightSlider1" min="1" max="100" step="1" value="50"></div><div class="split-weight-slider-row" id="splitWeightSliderRow2" ><label for="weightSlider2">2回目</label><input type="range" id="weightSlider2" min="1" max="100" step="1" value="30"></div><div class="split-weight-slider-row" id="splitWeightSliderRow3" hidden><label for="weightSlider3">3回目</label><input type="range" id="weightSlider3" min="1" max="100" step="1" value="20"></div></div><p id="splitWeightWarning" class="warn" role="status" hidden></p></details>
+<details class="split-weights"><summary id="splitWeightSummary">ロットの配分を調整</summary><p class="note" id="splitWeightNote"></p><div id="splitRatioChart" class="split-ratio-chart" aria-label="配分比率" hidden><div class="split-ratio-track" aria-hidden="true"><i></i><i></i><i></i></div><ul class="split-ratio-legend"><li>①</li><li>②</li><li>③</li></ul></div><div class="grid3" id="splitWeightGrid"><div class="field" id="splitWeight1"><label for="weight1" id="splitWeightLabel1">1回目の比率</label><input id="weight1" type="number" min="0" step="any" value="50"></div><div class="field" id="splitWeight2"><label for="weight2" id="splitWeightLabel2">2回目の比率</label><input id="weight2" type="number" min="0" step="any" value="30"><label for="splitSecondShare" id="splitSecondAutoLabel" hidden>2回目（自動％）</label><input id="splitSecondShare" type="number" readonly autocomplete="off" placeholder="—" hidden></div><div class="field" id="splitWeight3"><label for="weight3" id="splitWeightManualLabel">3回目の比率</label><input id="weight3" type="number" min="0" step="any" value="20"><label for="splitThirdShare" id="splitWeightAutoLabel" hidden>3回目（％）</label><input id="splitThirdShare" type="number" readonly autocomplete="off" placeholder="—" aria-label="3回目（自動配分・％）" hidden></div></div><div class="split-weight-sliders" role="group" aria-label="つまみで配分を調整"><div class="split-weight-slider-row" id="splitWeightSliderRow1" ><label for="weightSlider1">1回目</label><input type="range" id="weightSlider1" min="1" max="100" step="1" value="50"></div><div class="split-weight-slider-row" id="splitWeightSliderRow2" ><label for="weightSlider2">2回目</label><input type="range" id="weightSlider2" min="1" max="100" step="1" value="30"></div><div class="split-weight-slider-row" id="splitWeightSliderRow3" hidden><label for="weightSlider3">3回目</label><input type="range" id="weightSlider3" min="1" max="100" step="1" value="20"></div></div><p id="splitWeightWarning" class="warn" role="status" hidden></p></details>
 <div class="split-total"><div><small>合計ロット</small><strong id="splitLotTotal">—</strong></div><div><small>今回の想定損失</small><strong id="splitLossTotal">—</strong></div><div><small>許容損失額（設定）</small><strong id="splitLossLimit">—</strong></div></div>
 <section class="split-comparison" aria-labelledby="splitComparisonTitle">
 <h3 id="splitComparisonTitle">2方式の比較（プレビュー）</h3>
@@ -807,7 +807,40 @@ function decodeState(raw){
  return data;
 }
 let state=decodeState(storageRaw);
-const ids=['initial','credit','risk','pair','side','entry','stop','fx','entryLot','marginLeverage','splitCount','splitMode','split1','split2','split3','weight1','weight2','weight3'];function formatEntryLot(){const field=$('entryLot'),value=field.value;if(/^[0-9]+$/.test(value)&&Number.isFinite(Number(value)))field.value=value+'.0';}
+const weightIds=['weight1','weight2','weight3'];
+let activeWeightKey;
+function splitWeightKey(){return $('splitMode').value==='risk'?($('splitCount').value==='2'?'riskPercent2':'riskPercent3'):'lot';}
+function roundShare(value){return Number(value.toFixed(10));}
+function normalizeLegacyWeights(count,preferLotPercent){
+ const raw=weightIds.slice(0,count).map(id=>Number(state[id]));
+ if(count===3&&preferLotPercent&&raw[0]>0&&raw[1]>0&&raw[0]+raw[1]<100)return raw.slice(0,2).map(String);
+ let sum=raw.reduce((a,b)=>a+b,0);
+ if(!Number.isFinite(sum)||!raw.every(x=>Number.isFinite(x)&&x>0)){
+   raw.splice(0,count,...weightIds.slice(0,count).map(id=>Number(defaults[id])));
+   sum=raw.reduce((a,b)=>a+b,0);
+ }
+ // Retain legacy ratios to ten decimal places, reserving a positive remainder.
+ let available=100;
+ return raw.slice(0,-1).map((value,index)=>{
+   const percent=Math.max(1e-10,Math.min(roundShare(available-(count-index-1)*1e-10),roundShare(value/sum*100)));
+   available=roundShare(available-percent);
+   return String(percent);
+ });
+}
+function showSplitWeights(next){
+ activeWeightKey=next;
+ if(next==='lot'){weightIds.forEach(id=>$(id).value=state[id]);return;}
+ const count=Number(next.at(-1));
+ if(!Array.isArray(state[next])||state[next].length!==count-1)state[next]=normalizeLegacyWeights(count,true);
+ weightIds.forEach((id,index)=>$(id).value=state[next][index]??'');
+}
+function saveSplitWeights(){
+ const next=splitWeightKey();
+ if(activeWeightKey==='lot')weightIds.forEach(id=>state[id]=$(id).value);
+ else if(activeWeightKey)state[activeWeightKey]=weightIds.slice(0,Number(activeWeightKey.at(-1))-1).map(id=>$(id).value);
+ if(activeWeightKey!==next)showSplitWeights(next);
+}
+const ids=['initial','credit','risk','pair','side','entry','stop','fx','entryLot','marginLeverage','splitCount','splitMode','split1','split2','split3'];function formatEntryLot(){const field=$('entryLot'),value=field.value;if(/^[0-9]+$/.test(value)&&Number.isFinite(Number(value)))field.value=value+'.0';}
 let appliedRisk='20';
 function riskValue(raw){
  const clean=String(raw??'').normalize('NFKC').trim();
@@ -872,6 +905,11 @@ function restoreFields(){
   }
   field.value=value;
  });
+ if(state.splitMode==='risk'&&!Array.isArray(state.riskPercent2)&&!Array.isArray(state.riskPercent3)){
+   state.riskPercent2=normalizeLegacyWeights(2,false);
+   state.riskPercent3=normalizeLegacyWeights(3,false);
+ }
+ showSplitWeights(splitWeightKey());
  formatEntryLot();
 }
 $('entryLot').addEventListener('blur',formatEntryLot);
@@ -920,6 +958,7 @@ async function saveConfirmed(){
 function save(){
  try{if(!syncStored())return false;}
  catch{saveNotice('この端末の保存データを確認できません。');return false;}
+ saveSplitWeights();
  ids.forEach(id=>state[id]=$(id).value);
  const next=JSON.stringify(state);
  if(next===storageRaw&&pendingRaw===null)return true;
@@ -1418,31 +1457,32 @@ function renderSplitComparison(c, inputs, label, result){
  }
  $('splitCompare'+label+'Reason').textContent=reason;
 }
-function splitWeightSliderMax(i,autoThird){
- if(!autoThird)return 100;
+function splitWeightSliderMax(i,percent,editable){
+ if(!percent)return 100;
+ if(editable===1)return 99;
  const other=$('weight'+(i===1?2:1));
  const total=other.validity.valid&&valid(other.value)?Math.max(0,n(other.value)):0;
  return Math.max(0,Math.min(99,Math.floor(99.9999999-total)));
 }
-function syncSplitWeightSliders(count,autoThird){
+function syncSplitWeightSliders(editable,percent){
  for(let i=1;i<=3;i++){
   const range=$('weightSlider'+i),row=$('splitWeightSliderRow'+i),field=$('weight'+i);
-  const hidden=i>count||(i===3&&autoThird);
+  const hidden=i>editable;
   row.hidden=hidden;range.disabled=hidden;
   if(hidden)continue;
-  const max=autoThird?99:100;
+  const max=percent?99:100;
   if(n(range.max)!==max)range.max=String(max);
   const value=valid(field.value)?Math.min(max,Math.max(1,Math.round(n(field.value)))):1;
   if(n(range.value)!==value)range.value=String(value);
-  range.setAttribute('aria-valuetext',field.value?(autoThird?field.value+'%':'比率 '+field.value):'未入力');
+  range.setAttribute('aria-valuetext',field.value?(percent?field.value+'%':'比率 '+field.value):'未入力');
  }
 }
 for(let i=1;i<=3;i++)$('weightSlider'+i).addEventListener('input',event=>{
  const range=event.currentTarget, field=$('weight'+i);
  if(range.disabled)return;
- const count=$('splitCount').value==='2'?2:3,autoThird=$('splitMode').value!=='risk'&&count===3;
- const max=splitWeightSliderMax(i,autoThird);
- if(max<1){syncSplitWeightSliders(count,autoThird);return;}
+ const count=$('splitCount').value==='2'?2:3,percent=$('splitMode').value==='risk'||count===3,editable=percent?count-1:count;
+ const max=splitWeightSliderMax(i,percent,editable);
+ if(max<1){syncSplitWeightSliders(editable,percent);return;}
  const next=String(Math.min(max,n(range.value)));
  if(range.value!==next)range.value=next;
  if(field.value===next)return;
@@ -1511,21 +1551,26 @@ function renderSplit(){
  useEntry.textContent=source?source+'を使う':'新規の建値を使う';
  useEntry.setAttribute('aria-label',source?'新規の建値 '+source+' を1回目に使う':'新規の建値を1回目に使う');
  const c=calc,count=$('splitCount').value==='2'?2:3,byLot=$('splitMode').value!=='risk';
- const autoThird=byLot&&count===3,weightFields=Array.from({length:autoThird?2:count},(_,i)=>$('weight'+(i+1)));
+ const percent=!byLot||count===3,editable=percent?count-1:count;
+ const autoSecond=percent&&count===2,autoThird=percent&&count===3;
+ const weightFields=weightIds.slice(0,editable).map($);
  const weights=weightFields.map(field=>n(field.value));
  const inputsOK=weightFields.every(field=>field.validity.valid&&valid(field.value)&&n(field.value)>0);
- const entered=weights.reduce((a,b)=>a+b,0),remaining=Number((100-entered).toFixed(10));
- const allocationWarning=autoThird?(remaining<0?'1・2回目の合計が100％を超えています。':remaining===0?'合計が100％です。3回目の分を残してください。':''):'';
- if(autoThird)weights.push(remaining);
- const sum=autoThird?100:entered;
- $('splitWeightLabel1').textContent=autoThird?'1回目（％）':'1回目の比率';
- $('splitWeightLabel2').textContent=autoThird?'2回目（％）':'2回目の比率';
+ const entered=weights.reduce((a,b)=>a+b,0),remaining=roundShare(100-entered);
+ const allocationWarning=percent?(remaining<0?'入力した配分が100％を超えています。':remaining===0?'合計が100％です。'+count+'回目の分を残してください。':''):'';
+ if(percent)weights.push(remaining);
+ const sum=percent?100:entered;
+ $('splitWeightLabel1').textContent=percent?'1回目（％）':'1回目の比率';
+ $('splitWeightLabel2').textContent=percent?'2回目（％）':'2回目の比率';
+ $('splitWeightLabel2').hidden=$('weight2').hidden=autoSecond;
+ $('splitSecondAutoLabel').hidden=$('splitSecondShare').hidden=!autoSecond;
  $('splitWeightManualLabel').hidden=$('weight3').hidden=autoThird;
- $('splitWeightAutoLabel').hidden=$('splitThirdShare').hidden=$('splitRatioChart').hidden=!autoThird;
+ $('splitWeightAutoLabel').hidden=$('splitThirdShare').hidden=!autoThird;
+ $('splitRatioChart').hidden=!percent;
  $('splitWeightWarning').hidden=!allocationWarning;
  $('splitWeightWarning').textContent=allocationWarning;
- syncSplitWeightSliders(count,autoThird);
- const sideOK=c.side==='buy'||c.side==='sell',stopOK=valid($('stop').value)&&c.stop>0,fxOK=c.quote==='JPY'||(valid($('fx').value)&&c.fx>0),budgetOK=Number.isFinite(c.free)&&c.free>0,weightsOK=Number.isFinite(sum)&&sum>0&&inputsOK&&(!autoThird||remaining>0);
+ syncSplitWeightSliders(editable,percent);
+ const sideOK=c.side==='buy'||c.side==='sell',stopOK=valid($('stop').value)&&c.stop>0,fxOK=c.quote==='JPY'||(valid($('fx').value)&&c.fx>0),budgetOK=Number.isFinite(c.free)&&c.free>0,weightsOK=Number.isFinite(sum)&&sum>0&&inputsOK&&(!percent||remaining>0);
  const desired=Math.round(c.lots*100),lotOK=Number.isSafeInteger(desired)&&desired>0;
  const shares=weightsOK?weights.map(w=>w/sum):[];
  const weightGrid=$('splitWeightGrid');
@@ -1533,9 +1578,11 @@ function renderSplit(){
  if(byLot)delete weightGrid.dataset.riskCount;
  else weightGrid.dataset.riskCount=String(count);
  $('splitWeightSummary').parentElement.toggleAttribute('data-risk-mode',!byLot);
- if(autoThird){
+ if(percent){
    const graph=$('splitRatioChart'),segments=graph.querySelectorAll('.split-ratio-track i');
-   $('splitThirdShare').value=shares.length?String(remaining):'';
+   $('splitSecondShare').value=autoSecond&&shares.length?String(remaining):'';
+   $('splitThirdShare').value=autoThird&&shares.length?String(remaining):'';
+   graph.querySelector('li:last-child').hidden=autoSecond;
    for(let i=0;i<3;i++){
      const pct=shares.length?weights[i]:null;
      segments[i].style.width=(pct??0)+'%';
@@ -1556,8 +1603,8 @@ function renderSplit(){
  if($('splitStop').value!==$('stop').value)$('splitStop').value=$('stop').value;
  $('splitContext').textContent=$('pair').value+' ／ '+(sideOK?(c.side==='buy'?'買い':'売り'):'売買方向は上で選択')+' ／ '+(byLot?'分割元：新規の使用ロット '+(lotOK?num(c.lots)+' lot':'未入力'):'許容損失額から逆算');
  $('splitWeightSummary').textContent=byLot?'ロットの配分を調整':'損失予算の配分を調整';
- $('splitWeightNote').hidden=autoThird;
- $('splitWeightNote').textContent=autoThird?'':byLot?'使用ロットを0.01 lot単位で配分し、端数は小数部分の大きい回から配ります。':'許容損失額を各回の比率で分けます。';
+ $('splitWeightNote').hidden=byLot&&autoThird;
+ $('splitWeightNote').textContent=byLot?(autoThird?'':'使用ロットを0.01 lot単位で配分し、端数は小数部分の大きい回から配ります。'):'損失予算を％で配分し、最後の回は残りを自動で割り当てます。';
  $('splitLeg3').hidden=count===2;$('splitWeight3').hidden=count===2;
  for(let i=1;i<=count;i++){
    const {allocated,note,result,hasInput}=details[i-1];
@@ -1889,7 +1936,7 @@ function cancelFxLookup(){
   finally{if(run===attempt)submit.disabled=false;}
  };
 })();
-ids.forEach(id=>$(id).addEventListener('input',()=>{
+[...ids,...weightIds].forEach(id=>$(id).addEventListener('input',()=>{
  if(id==='risk'){
   if($('risk').value==='custom'){openRiskEditor();return;}
   setRisk($('risk').value);closeRiskEditor();
