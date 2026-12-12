@@ -905,3 +905,35 @@ test('320px: split chart shortcut shows the shared stop before leg one and keeps
   assert.equal(await value(page,'split1'),'150');
   assert.equal(await value(page,'stopScale'),'auto');
 }));
+
+test('320px: a blank stop shows an on-scale provisional line in new and split entries', async () => withApp(async page=>{
+  await select(page,'pair','USD/JPY');
+  await select(page,'side','buy');
+  await fill(page,'entry','150');
+  await open(page,'stopPlanner');
+  await open(page,'chartSettings');
+  await page.locator('[data-tf="5"]').tap();
+  const csv=['2026.12.10,10:00,150.501,150.510,150.498,150.506',
+    '2026.12.10,10:05,150.506,150.512,150.501,150.507',
+    '2026.12.10,10:10,150.507,150.515,150.503,150.513'].join('\n');
+  await field(page,'stopCsv').setInputFiles({name:'test.csv',mimeType:'text/csv',buffer:Buffer.from(csv)});
+  await page.waitForFunction(()=>document.querySelector('#stopCandles rect'));
+  const line=field(page,'lossMark'),handle=field(page,'stopHandle');
+  await waitText(page,'lossMark','149.900');
+  assert.doesNotMatch(await line.getAttribute('class'),/outside/);
+  await open(page,'splitWorkbench');
+  await handle.waitFor({state:'visible'});
+  await waitText(page,'lossMark','149.900');
+  assert.equal(await value(page,'stop'),'');
+  assert.equal(await value(page,'stopScale'),'auto');
+  await fill(page,'split1','150.300');
+  await field(page,'splitChartJump').tap();
+  await waitText(page,'lossMark','150.200');
+  assert.doesNotMatch(await line.getAttribute('class'),/outside/);
+  assert.match(await line.getAttribute('class'),/preview/);
+  assert.equal(await value(page,'splitStop'),'');
+  await page.locator('.stop-plot').screenshot({path:'provisional-stop-preview.png'});
+  await handle.press('ArrowDown');
+  assert.equal(Number(await value(page,'splitStop')),150.199);
+  assert.doesNotMatch(await line.getAttribute('class'),/preview/);
+}));

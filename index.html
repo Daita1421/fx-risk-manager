@@ -47,7 +47,7 @@
 .stop-mark{--line:var(--fx-c-22598c,#22598c);position:absolute;left:0;right:0;border-top:2px dashed var(--line);color:var(--line);pointer-events:none}
 .stop-mark span{position:absolute;left:62px;right:auto;transform:translateY(-50%);border-radius:4px;padding:1px 4px;background:var(--fx-surface,#fff);font-size:12px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
 .stop-loss{--line:#a82838;border-top-style:solid}
-.stop-loss.preview{border-top-style:dotted}
+.stop-loss.preview{border-top-style:dashed}
 .stop-loss .stop-distance,.stop-loss.outside .stop-distance{left:auto;right:6px;top:0;transform:none;font-size:14px;line-height:18px;text-align:right;z-index:3}.stop-distance b{display:block}
 .stop-planner .stop-handle{position:absolute;left:50%;right:auto;transform:translate(-50%,-50%);z-index:2;min-height:44px;min-width:80px;padding:0 10px;margin:0;border:2px solid #fff;border-radius:24px;background:#a82838;color:#fff;touch-action:none;cursor:ns-resize;user-select:none;-webkit-user-select:none;box-shadow:0 1px 5px var(--fx-c-36131a38,#36131a38)}
 .stop-planner .stop-handle:focus-visible{outline:2px solid var(--fx-c-14263e,#14263e);outline-offset:1px}
@@ -2004,8 +2004,9 @@ $('export').onclick=()=>{save();const blob=new Blob([JSON.stringify({...state,_f
   const number = field => field.value !== '' && Number.isFinite(Number(field.value)) ? Number(field.value) : NaN;
   const ie = () => {
     const yen = pairField.value.endsWith('/JPY');
-    const split=$('splitWorkbench').open;
-    return {entry:number(split?$('split1'):entryField), split, stop:number(stopField), buy:sideField.value === 'buy',
+    const first=number($('split1')),single=number(entryField);
+    const split=$('splitWorkbench').open&&(keepSplitStopVisible||first>0||!(single>0));
+    return {entry:split?first:single, split, stop:number(stopField), buy:sideField.value === 'buy',
       pip: yen ? .01 : .0001, step: yen ? .001 : .00001, digits: yen ? 3 : 5};
   };
   const positive = x => Number.isFinite(x) && x > 0;
@@ -2048,8 +2049,9 @@ $('export').onclick=()=>{save();const blob=new Blob([JSON.stringify({...state,_f
       load();
     }
     if(renderedSide!==sideField.value){renderedSide=sideField.value;resetDrag();}
-    const m=ie(), sideSelected=sideField.value==='buy'||sideField.value==='sell', ready=sideSelected&&positive(m.entry)&&Math.abs(m.entry/m.step)<Number.MAX_SAFE_INTEGER;
     if(fromSplitJump)keepSplitStopVisible=true;
+    const m=ie();
+    const sideSelected=sideField.value==='buy'||sideField.value==='sell', ready=sideSelected&&positive(m.entry)&&Math.abs(m.entry/m.step)<Number.MAX_SAFE_INTEGER;
     const actual=ready&&validStop(m), defaultStop=ready?inSide(m,m.entry+(m.buy?-1:1)*10*m.pip):null;
     const storedSplitStop=m.split&&keepSplitStopVisible&&positive(m.stop)&&m.stop/m.step<Number.MAX_SAFE_INTEGER;
     const shownStop=actual||storedSplitStop;
@@ -2074,7 +2076,7 @@ $('export').onclick=()=>{save();const blob=new Blob([JSON.stringify({...state,_f
     if(plot.hidden){scaleState=undefined;draw();return;}
     const bars=visibleBars();
     let s=drag?.scale??(hasLine?scaleFor(scaleModel,displayed,bars):scaleFor({...m,entry:candles.at(-1).c},candles.at(-1).c,bars));
-    if(!drag&&m.split&&keepSplitStopVisible&&hasLine&&s.market&&
+    if(!drag&&((m.split&&keepSplitStopVisible)||!shownStop)&&hasLine&&s.market&&
        (displayed<=s.low||displayed>=s.high||(hasEntry&&(m.entry<=s.low||m.entry>=s.high)))){
       s=scaleFor(scaleModel,displayed,bars,true);
     }
@@ -2375,7 +2377,7 @@ $('export').onclick=()=>{save();const blob=new Blob([JSON.stringify({...state,_f
     methodChart.setAttribute('aria-pressed',String(planner.open));
     methodReverse.setAttribute('aria-pressed',String(reversePanel.open));
   };
-  methodChart.onclick=()=>{planner.open=true;syncStopMethod();};
+  methodChart.onclick=()=>{planner.open=true;syncStopMethod();soon();};
   methodReverse.onclick=()=>{reversePanel.open=true;syncStopMethod();};
   $('splitChartJump').addEventListener('click',event=>{
     if(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
