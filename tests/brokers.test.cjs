@@ -965,3 +965,45 @@ test('320px: opening split entry copies a valid new entry only into an empty fir
   await select(page,'pair','EUR/JPY');
   assert.equal(await value(page,'split1'),'');
 }));
+
+test('320px: split allocation sliders sync with manual input and respect automatic third share', async () => withApp(async page => {
+  await splitTrade(page);
+  await select(page,'splitCount','3');
+  await select(page,'splitMode','lot');
+  const first=field(page,'weightSlider1'),second=field(page,'weightSlider2'),third=field(page,'weightSlider3');
+  assert.equal(await first.isVisible(),true);
+  assert.equal(await second.isVisible(),true);
+  assert.equal(await third.isVisible(),false);
+  await fill(page,'weight1','50');
+  await fill(page,'weight2','30');
+  assert.equal(await value(page,'weightSlider1'),'50');
+  assert.equal(await value(page,'splitThirdShare'),'20');
+  await first.press('ArrowRight');
+  assert.equal(await value(page,'weight1'),'51');
+  assert.equal(await value(page,'splitThirdShare'),'19');
+  // Exercise the touch control at its far end; total still reserves the remaining leg.
+  await first.tap({position:{x:(await first.boundingBox()).width-4,y:22}});
+  assert.equal(await value(page,'weight1'),'69');
+  assert.equal(await value(page,'splitThirdShare'),'1');
+  assert.equal(await field(page,'splitWeightWarning').isVisible(),false);
+  await fill(page,'weight1','50');
+  await second.press('ArrowLeft');
+  assert.equal(await value(page,'weight2'),'29');
+  assert.equal(await value(page,'splitThirdShare'),'21');
+  await page.locator('.split-weights').screenshot({path:'allocation-slider-preview.png'});
+  await fill(page,'weight1','90');
+  assert.equal(await field(page,'splitWeightWarning').isVisible(),true);
+  assert.equal(await value(page,'weightSlider2'),'9');
+  await second.press('ArrowLeft');
+  assert.equal(await value(page,'weight2'),'8');
+  assert.equal(await value(page,'splitThirdShare'),'2');
+  await select(page,'splitMode','risk');
+  assert.equal(await third.isVisible(),true);
+  assert.equal(await value(page,'weightSlider3'),'20');
+  await third.press('ArrowRight');
+  assert.equal(await value(page,'weight3'),'21');
+  await select(page,'splitCount','2');
+  assert.equal(await third.isVisible(),false);
+  assert.equal(await value(page,'weight3'),'21');
+  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),320);
+}));
