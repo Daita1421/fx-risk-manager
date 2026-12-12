@@ -459,7 +459,10 @@ test('320px: chart stop copy sits left of TradingView and copies the current val
   await withApp(async page => {
     await open(page,'stopPlanner');
     const copy=field(page,'copyChartStop'), tv=field(page,'tvMenuToggle');
-    assert.equal(await shown(page,'copyStop'),'損切りコピー');
+    const cardCopy=field(page,'copyStop');
+    assert.ok(await cardCopy.isDisabled());
+    assert.equal(await cardCopy.locator('#mt4TransferStop').textContent(),'—');
+    assert.ok(!(await field(page,'copyStopHint').isVisible()));
     assert.equal(await copy.textContent(),'損切りコピー');
     assert.ok(await copy.isDisabled());
     await select(page,'pair','USD/JPY');
@@ -467,6 +470,15 @@ test('320px: chart stop copy sits left of TradingView and copies the current val
     await fill(page,'entry','150.000');
     await fill(page,'stop','149.375');
     assert.ok(await copy.isEnabled());
+    assert.ok(await cardCopy.isEnabled());
+    assert.equal(await cardCopy.locator('#mt4TransferStop').textContent(),'149.375');
+    assert.equal(await cardCopy.locator('#copyStopHint').textContent(),'タップでコピー');
+    assert.ok(await cardCopy.locator('#copyStopHint').isVisible());
+    assert.ok((await cardCopy.boundingBox()).height >= 44);
+    await cardCopy.locator('#mt4TransferStop').tap();
+    await waitText(page,'copyStopStatus','149.375');
+    assert.equal(await page.evaluate(()=>navigator.clipboard.readText()),'149.375');
+    await copy.evaluate(el=>el.scrollIntoView({block:'center',behavior:'instant'}));
     const [a,b]=await Promise.all([copy.boundingBox(),tv.boundingBox()]);
     assert.ok(a.x+a.width<=b.x && Math.abs(a.y-b.y)<2 && b.x+b.width<=320 && a.height>=44 && Math.abs(a.width-b.width)<1);
     await copy.evaluate(el=>el.scrollIntoView({block:'center',behavior:'instant'}));

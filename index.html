@@ -18,6 +18,13 @@
 .mt4-transfer-values dt{font-size:.75rem}
 .mt4-transfer-values dd{margin:2px 0 0;font-size:1rem;font-weight:650;font-variant-numeric:tabular-nums}
 .mt4-transfer .stop-tools{margin-bottom:0}
+.mt4-transfer .mt4-stop-copy{width:auto;max-width:100%;min-height:44px;margin:0;padding:4px 8px;display:inline-grid;grid-template-columns:auto min-content;gap:1px 6px;align-items:center;text-align:left;cursor:pointer;font:inherit;font-variant-numeric:tabular-nums;color:inherit;background:var(--term-card,var(--fx-surface,#fff));border:1px solid var(--term-border,var(--fx-c-dbe4ef,#dbe4ef));border-radius:7px;box-shadow:none}
+.mt4-stop-copy #mt4TransferStop{overflow-wrap:anywhere}
+.mt4-stop-copy svg,.mt4-stop-copy #copyStopHint{color:var(--term-muted,var(--fx-c-53647b,#53647b))}
+.mt4-stop-copy #copyStopHint{grid-column:1/-1;font-size:.69rem;line-height:1.2;font-weight:600}
+.mt4-transfer .mt4-stop-copy:disabled{opacity:1;cursor:default;background:transparent;border-color:transparent}
+.mt4-stop-copy:disabled :is(svg,#copyStopHint){visibility:hidden}
+.mt4-stop-copy:focus-visible{outline:2px solid var(--term-accent,#0f5caa);outline-offset:2px}
 #mt4TransferBroker{min-width:0;overflow-wrap:anywhere;font-weight:700}
 #copyStopStatus:empty,#copyChartStopStatus:empty{display:none}
 .stop-plot{position:relative;height:288px;background:var(--fx-surface,#fff);border:1px solid var(--fx-c-d1ddef,#d1ddef);border-radius:9px;margin:12px 0 8px;overflow:hidden;isolation:isolate}
@@ -649,9 +656,9 @@ html:has(#fxCalPopup[open]){overflow:hidden}
 <div><dt>通貨ペア</dt><dd id="mt4TransferPair">—</dd></div>
 <div><dt>売買方向</dt><dd id="mt4TransferSide">—</dd></div>
 <div><dt>使用ロット</dt><dd id="mt4TransferLot">—</dd></div>
-<div><dt>損切り価格</dt><dd id="mt4TransferStop">—</dd></div>
+<div><dt id="mt4StopLabel">損切り価格</dt><dd><button id="copyStop" class="mt4-stop-copy" type="button" aria-labelledby="mt4StopLabel mt4TransferStop copyStopHint" aria-describedby="mt4TransferBroker" disabled><span id="mt4TransferStop">—</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span id="copyStopHint">タップでコピー</span></button></dd></div>
 </dl>
-<div class="stop-tools"><span id="mt4TransferBroker"></span><button id="copyStop" class="secondary" type="button" aria-describedby="mt4TransferBroker" disabled>損切りコピー</button></div>
+<div class="stop-tools"><span id="mt4TransferBroker"></span></div>
 <div id="copyStopStatus" class="note" role="status"></div>
 </section>
 <div class="quick-result" aria-label="ロット計算結果">
