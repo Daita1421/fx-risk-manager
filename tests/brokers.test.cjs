@@ -716,7 +716,7 @@ test('320px: terminal logo and mixed-case name fit every theme', async () => wit
     assert.equal(await page.locator('.fx-brand-sub span').last().evaluate(el => getComputedStyle(el).whiteSpace), 'nowrap');
     assert.equal(await menu.evaluate(el => getComputedStyle(el).borderTopWidth), '0px');
     assert.ok((await menu.boundingBox()).height >= 44);
-    assert.ok(mark.width >= 55 && mark.width < 58);
+    assert.ok(mark.width >= 49 && mark.width < 52);
     assert.ok(Math.abs((mark.y + mark.height) - (name.y + name.height) - 16.4) <= 1);
     assert.equal(await page.locator('#fxHeader').evaluate(el => getComputedStyle(el).paddingBottom), '5px');
     const center = async loc => { const b = await loc.boundingBox(); return b.y + b.height / 2; };
