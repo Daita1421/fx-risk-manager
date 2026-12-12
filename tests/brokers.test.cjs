@@ -674,6 +674,20 @@ test('320px: terminal logo and mixed-case name fit every theme', async () => wit
     const name = await brand.locator('.fx-brand-wordmark').boundingBox();
     assert.ok(mark && name && name.x >= mark.x + mark.width && name.x + name.width <= 320);
     assert.ok(await page.locator('#fxMenuToggle').isVisible());
+    const menu = page.locator('#fxMenuToggle');
+    assert.equal(await menu.evaluate(el => getComputedStyle(el).borderTopWidth), '0px');
+    assert.ok((await menu.boundingBox()).height >= 44);
+    assert.ok(mark.width >= 42);
+    assert.equal(await page.locator('#fxHeader').evaluate(el => getComputedStyle(el).paddingBottom), '5px');
+    const center = async loc => { const b = await loc.boundingBox(); return b.y + b.height / 2; };
+    const menuCenter = await center(menu);
+    for (const target of ['.fx-brand-sub','#fxBrokerBadge','#fxAppReload']) {
+      assert.ok(Math.abs(await center(page.locator(target)) - menuCenter) <= 1);
+    }
+    await menu.tap();
+    assert.equal(await menu.getAttribute('aria-expanded'), 'true');
+    await page.locator('#fxMenuClose').tap();
+    assert.equal(await menu.getAttribute('aria-expanded'), 'false');
     assert.ok(await page.locator('#fxAppReload').isVisible());
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 320);
     if (process.env.FX_LOGO_PREVIEW) {
