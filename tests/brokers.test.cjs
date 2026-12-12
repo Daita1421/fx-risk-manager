@@ -558,3 +558,41 @@ test('320px: TradingView Android app link follows pair and timeframe without rep
     await page.waitForFunction(()=>document.activeElement.id==='tvMenuToggle');
   });
 });
+
+test('320px: TradingView handoff derives each timeframe from the current chart', async()=>{
+ await withApp(async page=>{
+  await select(page,'pair','USD/JPY');
+  for(const [tf,interval] of [[1,'1'],[5,'5'],[30,'30'],[60,'60'],[240,'240'],[1440,'D']]){
+   await page.locator('[data-tf="'+tf+'"]').tap();
+   await field(page,'tvMenuToggle').tap();
+   assert.ok((await shown(page,'tvMenuContext')).startsWith('USD/JPY'));
+   assert.match(await field(page,'tvAppLink').getAttribute('href'), new RegExp('interval='+interval+'#Intent;'));
+   await field(page,'tvMenuToggle').press('Escape');
+  }
+ });
+});
+test('320px: same-account tab sync replaces the prior reference quote and app link',async()=>{
+ await withApp(async page=>{
+  await select(page,'pair','USD/JPY');
+  await page.locator('[data-tf="5"]').tap();
+  await waitText(page,'entryQuotePrice','150.125');
+  const other=await page.context().newPage();
+  await other.goto(url);
+  await select(other,'pair','EUR/USD');
+  await other.waitForFunction(key=>JSON.parse(localStorage.getItem(key))?.pair==='EUR/USD',stateKey);
+  await page.waitForFunction(()=>document.getElementById('pair').value==='EUR/USD');
+  assert.notEqual(await shown(page,'entryQuotePrice'),'150.125');
+  await page.bringToFront();
+  await waitText(page,'entryQuotePrice','1.12347');
+  assert.match(await field(page,'tvAppLink').getAttribute('href'),/OANDA%3AEURUSD&interval=5#Intent;/);
+  await field(page,'tvMenuToggle').tap();
+  assert.equal(await shown(page,'tvMenuContext'),'EUR/USD ・ 5分');
+  await other.close();
+ },async context=>{
+  await context.route('https://biquote.io/api/*',route=>{
+   const symbol=route.request().url().slice(-6);
+   if(symbol==='EURUSD')return route.fulfill({json:{symbol,marketState:'open',timestamp:new Date().toISOString(),bid:1.12346,ask:1.12348},headers:{'Access-Control-Allow-Origin':'*'}});
+   return route.fulfill({json:{symbol,marketState:'open',timestamp:new Date().toISOString(),bid:150.124,ask:150.126},headers:{'Access-Control-Allow-Origin':'*'}});
+  });
+ });
+});

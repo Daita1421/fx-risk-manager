@@ -45,6 +45,7 @@
 #tvMenuToggle::after{content:'';width:.38em;height:.38em;margin-inline-start:8px;margin-block-start:-3px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}
 #tvMenuToggle[aria-expanded=true]::after{transform:rotate(225deg);margin-block-start:3px}
 .stop-tv-menu-panel{position:absolute;z-index:6;inset-inline-end:0;top:calc(100% + 5px);width:164px;padding:4px;display:grid;gap:2px;background:var(--fx-surface,white);color:inherit;border:1px solid var(--fx-c-d1ddef,#d1ddef);border-radius:10px;box-shadow:0 4px 16px #0002}
+.tv-menu-context{padding:5px 10px 4px;font-size:.72rem;font-weight:650;line-height:1.25;color:inherit;opacity:.86;border-bottom:1px solid var(--fx-c-d1ddef,#d1ddef)}
 .stop-tv-menu-panel[hidden],.stop-tv-menu-panel .stop-tv-link[hidden]{display:none}
 .stop-tv-menu-panel .stop-tv-link{width:100%;justify-content:flex-start;border:0;border-radius:6px;min-height:44px;padding-inline:10px;font-size:.8rem}
 .stop-tv-menu-panel .stop-tv-link:is(:hover,:focus-visible){background:var(--term-accent-bg,#e9f1fa)}
@@ -473,7 +474,7 @@ html:has(#fxCalPopup[open]){overflow:hidden}
 <button type="button" class="secondary" id="stopMethodChart" aria-controls="stopPlanner" aria-pressed="true">チャートで決める</button>
 <button type="button" class="secondary" id="stopMethodReverse" aria-controls="reverseSection" aria-pressed="false">金額から逆算</button>
 </div>
-<details id="stopPlanner" class="fx-menu-target stop-planner" name="stop-method" open><summary>チャートで損切りを調整</summary><div class="stop-chart-pair"><small>通貨ペア</small><strong id="stopChartPair"></strong><div class="stop-chart-actions"><button id="copyChartStop" class="stop-tv-link secondary" type="button" disabled>損切りコピー</button><div id="tvMenu" class="stop-tv-menu"><button id="tvMenuToggle" class="stop-tv-link secondary" type="button" aria-expanded="false" aria-controls="tvMenuPanel">TradingView</button><div id="tvMenuPanel" class="stop-tv-menu-panel" hidden><a id="tvAppLink" class="stop-tv-link" rel="noopener noreferrer">アプリで開く ↗</a><button id="tvPreviewOpen" type="button" class="stop-tv-link" aria-haspopup="dialog" hidden>プレビュー</button></div></div></div></div><div id="copyChartStopStatus" class="note" role="status"></div><div class="stop-chart-tools" role="group" aria-label="ローソク足の時間足">
+<details id="stopPlanner" class="fx-menu-target stop-planner" name="stop-method" open><summary>チャートで損切りを調整</summary><div class="stop-chart-pair"><small>通貨ペア</small><strong id="stopChartPair"></strong><div class="stop-chart-actions"><button id="copyChartStop" class="stop-tv-link secondary" type="button" disabled>損切りコピー</button><div id="tvMenu" class="stop-tv-menu"><button id="tvMenuToggle" class="stop-tv-link secondary" type="button" aria-expanded="false" aria-controls="tvMenuPanel">TradingView</button><div id="tvMenuPanel" class="stop-tv-menu-panel" hidden><div class="tv-menu-context" id="tvMenuContext"></div><a id="tvAppLink" class="stop-tv-link" rel="noopener noreferrer">アプリで開く ↗</a><button id="tvPreviewOpen" type="button" class="stop-tv-link" aria-haspopup="dialog" hidden>プレビュー</button></div></div></div></div><div id="copyChartStopStatus" class="note" role="status"></div><div class="stop-chart-tools" role="group" aria-label="ローソク足の時間足">
 <button type="button" class="secondary" data-tf="1" aria-pressed="false">1分</button>
 <button type="button" class="secondary" data-tf="5" aria-pressed="false">5分</button>
 <button type="button" class="secondary" data-tf="30" aria-pressed="false">30分</button>
@@ -1590,6 +1591,7 @@ $('export').onclick=()=>{save();const blob=new Blob([JSON.stringify({...state,_f
   function syncTradingViewLink(){
     const href=tradingViewChartUrl(pairField.value,tf),android=/Android/i.test(navigator.userAgent);
     tvMenuToggle.disabled=!href;
+    $('tvMenuContext').textContent=href?pairField.value+' ・ '+tvTimeLabels[tf]:'';
     if(!href)setTvMenu(false);
     if(href&&android){
       const url=new URL(href);
@@ -1607,13 +1609,14 @@ $('export').onclick=()=>{save();const blob=new Blob([JSON.stringify({...state,_f
   const tvPreviewEnabled=new URLSearchParams(location.search).get('tvPreview')!=='0'&&typeof HTMLDialogElement!=='undefined';
   const tvPreviewButton=$('tvPreviewOpen'),tvDockButton=$('fxDockTradingView');
   const tvMenu=$('tvMenu'),tvMenuToggle=$('tvMenuToggle'),tvMenuPanel=$('tvMenuPanel'),appLink=$('tvAppLink');
+  const tvTimeLabels={1:'1分',5:'5分',30:'30分',60:'1時間',240:'4時間',1440:'日足'};
   function setTvMenu(open,restoreFocus=false){
     tvMenuPanel.hidden=!open;
     tvMenuToggle.setAttribute('aria-expanded',String(open));
     if(restoreFocus)tvMenuToggle.focus({preventScroll:true});
   }
-  tvMenuToggle.addEventListener('click',()=>setTvMenu(tvMenuPanel.hidden));
-  appLink.addEventListener('click',()=>setTvMenu(false,true));
+  tvMenuToggle.addEventListener('click',()=>{syncTradingViewLink();if(!tvMenuToggle.disabled)setTvMenu(tvMenuPanel.hidden);});
+  appLink.addEventListener('click',event=>{syncTradingViewLink();if(!appLink.hasAttribute('href'))event.preventDefault();setTvMenu(false,true);});
   document.addEventListener('pointerdown',event=>{if(!tvMenuPanel.hidden&&!tvMenu.contains(event.target))setTvMenu(false);});
   document.addEventListener('focusin',event=>{if(!tvMenuPanel.hidden&&!tvMenu.contains(event.target))setTvMenu(false);});
   tvMenu.addEventListener('keydown',event=>{if(event.key==='Escape'&&!tvMenuPanel.hidden){event.preventDefault();setTvMenu(false,true);}});
@@ -1626,7 +1629,6 @@ $('export').onclick=()=>{save();const blob=new Blob([JSON.stringify({...state,_f
     document.body.append(dialog);
     const content=dialog.querySelector('.tv-preview-content');
     const title=dialog.querySelector('h3');
-    const labels={1:'1分足',5:'5分足',30:'30分足',60:'1時間足',240:'4時間足',1440:'日足'};
     let tvOpener=tvPreviewButton;
     function openTradingView(event){
       const url=tradingViewChartUrl(pairField.value,tf);
@@ -1635,7 +1637,7 @@ $('export').onclick=()=>{save();const blob=new Blob([JSON.stringify({...state,_f
       setTvMenu(false);
       const params=new URL(url).searchParams;
       const ticker=params.get('symbol'), interval=params.get('interval');
-      title.textContent=pairField.value+'・'+labels[tf]+'（OANDA）';
+      title.textContent=pairField.value+'・'+tvTimeLabels[tf]+'（OANDA）';
       const cfg={symbol:ticker,interval,timezone:'Asia/Tokyo',theme:document.documentElement.dataset.fxTheme==='dark'?'dark':'light',style:'1',locale:'ja',allow_symbol_change:false,hide_side_toolbar:true,hide_volume:true,autosize:true};
       const frame=document.createElement('iframe');
       frame.title='TradingView '+title.textContent;
@@ -1656,6 +1658,7 @@ $('export').onclick=()=>{save();const blob=new Blob([JSON.stringify({...state,_f
     tvDockButton?.addEventListener('click',()=>{const href=tradingViewChartUrl(pairField.value,tf);if(href)window.open(href,'_blank','noopener,noreferrer');});
   }
   pairField.addEventListener('input',syncTradingViewLink);
+  document.addEventListener('fx-state-sync',syncTradingViewLink);
   syncTradingViewLink();
   const dataNote=$('stopDataNote'),dataDetail=$('stopDataDetail');
   const nowFmt=new Intl.DateTimeFormat('ja-JP',{timeZone:'Asia/Tokyo',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
@@ -2276,8 +2279,8 @@ $('export').onclick=()=>{save();const blob=new Blob([JSON.stringify({...state,_f
  function show(value,message){price.textContent=value;stamp.textContent=message;}
  async function update(){
   clearTimeout(timer);active?.abort();active=null;
-  if(document.hidden)return;
   const selected=pair.value;
+  if(document.hidden){if(selected!==previousPair)show('—','取得待ち');return;}
   if(!/^[A-Z]{3}\/[A-Z]{3}$/.test(selected)){show('—','未取得');return;}
   if(selected!==previousPair){previousPair=selected;show('—','取得中');}
   const symbol=selected.replace('/','');
@@ -2301,6 +2304,7 @@ $('export').onclick=()=>{save();const blob=new Blob([JSON.stringify({...state,_f
   }
  }
  pair.addEventListener('change',update);
+ document.addEventListener('fx-state-sync',()=>{if(pair.value!==previousPair)update();});
  document.addEventListener('visibilitychange',update);
  update();
 })();
