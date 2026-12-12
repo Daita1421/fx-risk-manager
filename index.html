@@ -668,7 +668,7 @@ html:has(#fxCalPopup[open]){overflow:hidden}
 <details class="quick-fold fx-menu-target" id="reverseSection" name="stop-method"><summary>損切りライン逆算</summary>
 <div class="grid reverse-input-row">
 <div class="field"><label for="reverseLot">新規エントリーの使用ロット</label><output id="reverseLot">—</output></div>
-<div class="field"><label for="reverseYen">許容損失額（円）</label><input id="reverseYen" type="text" inputmode="numeric" autocomplete="off" placeholder="例 3000" aria-describedby="reverseYenSource reverseStatus"></div>
+<div class="field"><label id="reverseYenLabel" for="reverseYen">許容損失額（円）</label><input id="reverseYen" type="text" inputmode="numeric" autocomplete="off" placeholder="例 3000" aria-describedby="reverseYenSource reverseStatus"></div>
 </div>
 <div class="reverse-allowance-actions"><small id="reverseYenSource" class="note"></small><button type="button" class="secondary" id="reverseUseAllowance">設定額を適用</button></div>
 <div class="metric"><small>逆算した損切り価格</small><strong id="reverseStop">—</strong><div class="note" id="reverseStatus" role="status"></div><button type="button" class="secondary" id="adjustReverseStop" aria-controls="stopPlanner" disabled>チャートで微調整</button></div>
@@ -953,8 +953,9 @@ function readReverseYen(){
 }
 let reverseArmed=false, applyingReverse=false, reverseManual=false, reverseAllowance=NaN;
 function resetReverseAmount(){reverseArmed=false;reverseManual=false;reverseAllowance=NaN;$('reverseYen').value='';}
+const wholeAllowanceYen=allow=>Math.floor(allow+Math.min(1e-7,Math.abs(allow)*Number.EPSILON*4));
 function syncReverseAllowance(allow){
- const whole=Math.floor(allow+Math.min(1e-7,Math.abs(allow)*Number.EPSILON*4));
+ const whole=wholeAllowanceYen(allow);
  reverseAllowance=valid($('initial').value)&&n($('initial').value)>=0&&valid($('credit').value)&&n($('credit').value)>=0&&Number.isSafeInteger(whole)&&whole>0?whole:NaN;
  const available=Number.isFinite(reverseAllowance);
  if(!reverseManual){
@@ -962,6 +963,7 @@ function syncReverseAllowance(allow){
   if($('reverseYen').value!==amount) $('reverseYen').value=amount;
  }
  $('reverseUseAllowance').disabled=!available;
+ $('reverseYenLabel').textContent=reverseManual?'今回の許容損失額（円）':'許容損失額（円）';
  $('reverseYenSource').textContent=reverseManual?'今回だけ手入力':available?'口座資金・リスク設定から自動入力':'設定額なし。手入力もできます。';
 }
 function applyReverseStop(){
@@ -1322,7 +1324,7 @@ else{
  reverse=reversePrice(entry,lots,budget,fx,side==='buy',yen?3:5);
  reverseStatus=Number.isFinite(reverse)?(Number($('stop').value)===reverse?'新規エントリーの損切り価格に反映済み。':'現在の損切り価格は変更していません。設定額を適用するか、金額を入力してください。'):'この金額では有効な損切り価格を設定できません。';
 }
-$('adjustReverseStop').disabled=!(reverseArmed&&Number.isFinite(reverse)&&Number($('stop').value)===reverse);$('reverseStatus').textContent=reverseStatus;$('balanceOut').textContent=money(balance);$('cashOut').textContent=money(cash);$('creditOut').textContent=money(credit);renderCreditHistory();$('allowOut').textContent=money(allow);$('openRisk').textContent=money(open);$('freeRisk').textContent=balance>0?num(open/balance*100,2)+'%':'—';$('freeRisk').style.color=balance>0&&open/balance>=.5?'#a32626':'';$('usedLotOut').textContent=usableLot?num(lots)+' lot':'—';$('pipsOut').textContent=Number.isFinite(pips)?num(pips,1)+' pips':'—';$('qtyOut').textContent=Number.isFinite(qty)?num(qty,0)+'通貨':'—';$('lossOut').textContent=money(loss);$('lossPct').textContent=Number.isFinite(loss)?num(loss/balance*100)+'%':'—';$('remainOut').textContent=money(Math.max(0,allow-loss));$('diffOut').textContent=money(diff);$('reverseStop').textContent=num(reverse,yen?3:5);$('validation').textContent=message;$('validation').classList.toggle('hidden',!message);$('addSingle').disabled=!usableLot||!sideSelected;calc={balance,cash,credit,allow,open,free,base,quote,entry,stop,fx,side,ready,riskInputsReady,lots,loss,pips,qty,reverse,overBudget};renderMargin(entry,lots,fx,balance,valid($('initial').value)&&n($('initial').value)>=0&&valid($('credit').value)&&n($('credit').value)>=0,loss);renderPositions();renderHistory();renderTradeCalendar();renderSplit();renderMT4Transfer(side,entry,stop,lots);return true}
+$('adjustReverseStop').disabled=!(reverseArmed&&Number.isFinite(reverse)&&Number($('stop').value)===reverse);$('reverseStatus').textContent=reverseStatus;$('balanceOut').textContent=money(balance);$('cashOut').textContent=money(cash);$('creditOut').textContent=money(credit);renderCreditHistory();$('allowOut').textContent=money(wholeAllowanceYen(allow));$('openRisk').textContent=money(open);$('freeRisk').textContent=balance>0?num(open/balance*100,2)+'%':'—';$('freeRisk').style.color=balance>0&&open/balance>=.5?'#a32626':'';$('usedLotOut').textContent=usableLot?num(lots)+' lot':'—';$('pipsOut').textContent=Number.isFinite(pips)?num(pips,1)+' pips':'—';$('qtyOut').textContent=Number.isFinite(qty)?num(qty,0)+'通貨':'—';$('lossOut').textContent=money(loss);$('lossPct').textContent=Number.isFinite(loss)?num(loss/balance*100)+'%':'—';$('remainOut').textContent=money(Math.max(0,allow-loss));$('diffOut').textContent=money(diff);$('reverseStop').textContent=num(reverse,yen?3:5);$('validation').textContent=message;$('validation').classList.toggle('hidden',!message);$('addSingle').disabled=!usableLot||!sideSelected;calc={balance,cash,credit,allow,open,free,base,quote,entry,stop,fx,side,ready,riskInputsReady,lots,loss,pips,qty,reverse,overBudget};renderMargin(entry,lots,fx,balance,valid($('initial').value)&&n($('initial').value)>=0&&valid($('credit').value)&&n($('credit').value)>=0,loss);renderPositions();renderHistory();renderTradeCalendar();renderSplit();renderMT4Transfer(side,entry,stop,lots);return true}
 function renderCreditHistory(){const rows=state.creditHistory||[];$('creditHistory').innerHTML=rows.length?rows.slice().reverse().map(h=>`<div class="item"><b>${esc(h.date)}</b>　${n(h.amount)>0?'+':''}${money(n(h.amount))}<div class="small">${esc(h.memo||'メモなし')}</div><button class="danger" type="button" data-credit-delete="${esc(h.id)}">この変更を取り消す</button></div>`).join(''):'<p class="note">追加・減額の履歴はまだありません。</p>'}
 function splitEntrySource(){
  const field=$('entry');
@@ -1532,7 +1534,7 @@ function renderSplit(){
  $('splitLotTotal').textContent=byLot?(planOK?num(desired/100)+' lot':'—'):(rows.length?num(totalLot/100)+' lot':'—');
  $('splitLossTotal').dataset.full=String(full);
  $('splitLossTotal').textContent=full||(!byLot&&rows.length)?money(total):'—';
- $('splitLossLimit').textContent=budgetOK?money(c.free):'—';
+ $('splitLossLimit').textContent=budgetOK?money(wholeAllowanceYen(c.free)):'—';
  const showRiskLink=over&&!allocationWarning;
  $('splitStatus').classList.toggle('is-over-budget',showRiskLink);
  $('splitRiskSettingsLink').hidden=!showRiskLink;

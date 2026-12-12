@@ -1075,3 +1075,27 @@ test('320px: provisional cross-currency loss never substitutes a missing convers
   await fill(page,'fx','');
   await waitText(page,'stopLineLoss','—');
 }));
+
+test('320px: settings, new-entry reverse, and split display the same whole-yen allowance', async () => withApp(async page => {
+  await seedTrade(page);
+  await fill(page,'initial',100003);
+  await fill(page,'credit',0);
+  await select(page,'risk','20');
+  await open(page,'splitWorkbench');
+  await open(page,'reverseSection');
+  assert.equal(await shown(page,'allowOut'),'20,000円');
+  assert.equal(await shown(page,'splitLossLimit'),'20,000円');
+  assert.equal(await value(page,'reverseYen'),'20,000');
+  await fill(page,'reverseYen','15,000');
+  await waitText(page,'reverseYenLabel','今回の許容損失額（円）');
+  assert.equal(await value(page,'reverseYen'),'15,000');
+  assert.equal(await shown(page,'splitLossLimit'),'20,000円');
+  assert.equal(await shown(page,'allowOut'),'20,000円');
+  await field(page,'reverseUseAllowance').click();
+  assert.equal(await shown(page,'reverseYenLabel'),'許容損失額（円）');
+  assert.equal(await value(page,'reverseYen'),'20,000');
+  await fill(page,'initial',105007);
+  assert.equal(await shown(page,'allowOut'),'21,001円');
+  assert.equal(await shown(page,'splitLossLimit'),'21,001円');
+  assert.equal(await value(page,'reverseYen'),'21,001');
+}));
