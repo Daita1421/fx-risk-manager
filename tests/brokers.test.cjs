@@ -662,3 +662,22 @@ test('320px: Bunko theme can be selected and remembered without affecting trade 
   await choice('dark').tap();
   assert.deepEqual(await getTheme(), { theme:'dark', body:'rgb(9, 15, 25)' });
 }));
+
+test('320px: terminal logo and mixed-case name fit every theme', async () => withApp(async page => {
+  for (const mode of ['dark','light','bunko']) {
+    await page.evaluate(value => { localStorage.setItem('fxRiskTheme', value); }, mode);
+    await page.reload();
+    assert.equal(await page.locator('html').getAttribute('data-fx-theme'), mode);
+    const brand = page.locator('.fx-brand-terminal');
+    assert.equal(await brand.locator('.fx-brand-wordmark').textContent(), 'FX Risk Terminal');
+    const mark = await brand.locator('svg').boundingBox();
+    const name = await brand.locator('.fx-brand-wordmark').boundingBox();
+    assert.ok(mark && name && name.x >= mark.x + mark.width && name.x + name.width <= 320);
+    assert.ok(await page.locator('#fxMenuToggle').isVisible());
+    assert.ok(await page.locator('#fxAppReload').isVisible());
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 320);
+    if (process.env.FX_LOGO_PREVIEW) {
+      await page.locator('#fxHeader').screenshot({path:join(process.env.FX_LOGO_PREVIEW, mode + '.png')});
+    }
+  }
+}));
