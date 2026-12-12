@@ -986,7 +986,8 @@ test('320px: split allocation sliders sync with manual input and respect automat
   assert.equal(await value(page,'weight1'),'51');
   assert.equal(await value(page,'splitThirdShare'),'19');
   // Exercise the touch control at its far end; total still reserves the remaining leg.
-  await first.tap({position:{x:(await first.boundingBox()).width-4,y:22}});
+  const firstTouch=page.locator('#splitWeightSliderRow1 .split-weight-touch');
+  await firstTouch.tap({position:{x:(await firstTouch.boundingBox()).width-4,y:22}});
   assert.equal(await value(page,'weight1'),'69');
   assert.deepEqual(await secondState(),unchangedSecond);
   assert.equal(await value(page,'splitThirdShare'),'1');
@@ -1098,4 +1099,36 @@ test('320px: settings, new-entry reverse, and split display the same whole-yen a
   assert.equal(await shown(page,'allowOut'),'21,001円');
   assert.equal(await shown(page,'splitLossLimit'),'21,001円');
   assert.equal(await value(page,'reverseYen'),'21,001');
+}));
+
+test('320px: chart drag and vertical swipe over risk allocation leave weights unchanged', async () => withApp(async page=>{
+  await splitTrade(page);
+  await select(page,'splitMode','risk');
+  for(const [i,v] of [71,6,9].entries())await fill(page,'weight'+(i+1),v);
+  const weights=()=>Promise.all([1,2,3].map(i=>value(page,'weight'+i)));
+  const session=await page.context().newCDPSession(page);
+  const move=async(target,xf,dx,dy)=>{
+    await target.evaluate(e=>e.scrollIntoView({block:'center',behavior:'instant'}));
+    const r=await target.boundingBox();
+    const p={x:r.x+r.width*xf,y:r.y+r.height/2};
+    const scrollBefore=await page.evaluate(()=>scrollY);
+    await session.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[p]});
+    for(let i=1;i<=4;i++)await session.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:p.x+dx*i/4,y:p.y+dy*i/4}]});
+    await session.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
+    return scrollBefore;
+  };
+  try{
+    await field(page,'splitChartJump').tap();
+    const stop=await value(page,'splitStop');
+    await move(field(page,'stopHandle'),.5,0,-32);
+    assert.notEqual(await value(page,'splitStop'),stop);
+    assert.deepEqual(await weights(),['71','6','9'],'chart drag must not alter allocation');
+    const scrollBefore=await move(field(page,'weightSlider1'),.28,0,-85);
+    await page.waitForFunction(y=>scrollY>y+15,scrollBefore);
+    assert.deepEqual(await weights(),['71','6','9'],'vertical gesture starting over a slider must not alter allocation');
+    await move(field(page,'weightSlider1'),.71,-45,0);
+    const [first,...others]=await weights();
+    assert.ok(+first<71 && +first>1,first);
+    assert.deepEqual(others,['6','9']);
+  }finally{await session.detach();}
 }));
