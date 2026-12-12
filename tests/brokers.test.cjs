@@ -643,3 +643,22 @@ test('320px: entry classifications carry to history and review does not change t
   await switchTo(page,'original');
   assert.deepEqual((await saved()).history[0],record);
 }));
+
+test('320px: Bunko theme can be selected and remembered without affecting trade inputs', async () => withApp(async page => {
+  await field(page, 'fxMenuToggle').tap();
+  const choice = name => page.locator('[data-fx-theme-choice="' + name + '"]');
+  const getTheme = () => page.evaluate(() => ({ theme:document.documentElement.dataset.fxTheme, body:getComputedStyle(document.documentElement).backgroundColor }));
+  assert.deepEqual(await getTheme(), { theme:'dark', body:'rgb(9, 15, 25)' });
+  await choice('light').tap();
+  assert.deepEqual(await getTheme(), { theme:'light', body:'rgb(237, 242, 248)' });
+  await choice('bunko').tap();
+  assert.deepEqual(await getTheme(), { theme:'bunko', body:'rgb(238, 227, 205)' });
+  assert.equal(await choice('bunko').getAttribute('aria-pressed'), 'true');
+  const saved = await page.evaluate(k => localStorage.getItem(k), stateKey);
+  await page.reload();
+  assert.deepEqual(await getTheme(), { theme:'bunko', body:'rgb(238, 227, 205)' });
+  assert.equal(await page.evaluate(k => localStorage.getItem(k), stateKey), saved);
+  await field(page, 'fxMenuToggle').tap();
+  await choice('dark').tap();
+  assert.deepEqual(await getTheme(), { theme:'dark', body:'rgb(9, 15, 25)' });
+}));

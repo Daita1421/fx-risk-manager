@@ -411,7 +411,105 @@ html:has(#fxCalPopup[open]){overflow:hidden}
 .fx-cal-detail li{border-top:1px solid var(--fx-c-dce4ee,#dce4ee);padding:7px 0;font-size:.86rem}
 .fx-cal-detail li small{display:block;font-size:.78rem}
 .fx-cal-total{background:var(--fx-c-f1f5fa,#f1f5fa);padding:9px;border-radius:8px}
-</style><script>(()=>{const root=document.documentElement,terminal=new URLSearchParams(location.search).get('design')!=='classic';if(terminal)root.dataset.fxDesign='terminal';try{const p=localStorage.getItem('fxRiskTheme');if(p==='dark'||p==='light')root.dataset.fxTheme=p;else if(terminal)root.dataset.fxTheme='dark';}catch{if(terminal)root.dataset.fxTheme='dark';}})();</script><script>(()=>{
+:root[data-fx-theme=bunko]{
+ color-scheme:light;--fx-focus:#355c48;
+ --term-bg:#eee3cd;--term-card:#fcf0d8;--term-panel:#f6e8ce;--term-text:#443524;--term-muted:#594936;
+ --term-border:#b4a082;--term-accent:#345744;--term-accent-bg:#dacfb1;--term-dock:#f6e8ce;
+ --fx-surface:#fcf0d8;--fx-c-eef2f6:#eee3cd;--fx-c-18263a:#443524;--fx-c-53647b:#594936;--fx-c-617187:#645746;
+ --fx-c-125397:#355747;--fx-c-223950:#3d3429;--fx-c-526980:#605646;--fx-c-16436d:#385545;--fx-c-172e4b:#3b352c;
+ --fx-c-506a81:#5f5546;--fx-c-65768b:#5d5143;--fx-c-455b73:#5b5145;--fx-c-48627a:#5d5143;--fx-c-455f72:#5e5142;
+ --fx-c-14528e:#335647;--fx-c-104c93:#325645;--fx-c-17548a:#33584a;--fx-c-174e79:#345545;--fx-c-143d5e:#3b4335;
+ --fx-c-17374d:#342e25;--fx-c-3d556d:#4b4234;--fx-c-5c7085:#584d40;--fx-c-34475c:#4e4337;--fx-c-124d82:#315744;
+ --fx-c-cad4e0:#b7a78e;--fx-c-d8e2ed:#c7baa1;--fx-c-bfd6e6:#b8ac92;--fx-c-98b4cb:#98896f;--fx-c-dbe4ef:#c7baa1;
+ --fx-c-dce4ee:#d2c6ae;--fx-c-e0e6ed:#d6c9b0;--fx-c-c5d7e9:#c3b69c;--fx-c-d1ddef:#cbbda3;--fx-c-dae5ef:#cfc1a6;--fx-c-d4e2ec:#ccbea4;--fx-c-bbd4e9:#b5baa0;
+ --fx-c-f1f5fa:#e4d5bb;--fx-c-f3f8fd:#e5d7bc;--fx-c-f8fbff:#ebdec5;--fx-c-f4f9fd:#e6d8be;--fx-c-f7fbff:#ede1c9;--fx-c-f7f9fc:#e8dac0;
+ --fx-c-eef2f7:#dfd0b4;--fx-c-eef3f5:#e2d4ba;--fx-c-eff5fa:#e4d5bb;--fx-c-e8eff7:#dfd0b4;--fx-c-e7eef6:#dfd0b4;
+ --fx-c-e5f0ff:#e4e9d8;--fx-c-e9f2ff:#e3e8d9;--fx-c-e8f2ff:#e5eadb;--fx-c-e0eef8:#e5e8d7;--fx-c-dceafa:#e0e7d6;--fx-c-dcecff:#e0e7d6;--fx-c-e8f2fb:#e4e9d8;
+ --fx-c-fff0ee:#f0dacf;--fx-c-ffebea:#f0dacf;--fx-c-fde3e5:#ebd1c7;--fx-c-f9e6e7:#efdbd0;--fx-c-a72e2e:#862f2a;--fx-c-a32626:#802b26;--fx-c-8e2132:#7f282b;
+ --fx-c-ffebda:#f0dec8;--fx-c-fff4dd:#efe1c6;--fx-c-fff3c4:#ede0bf;--fx-c-e3f3eb:#e0e8d4;--fx-c-e5f3ed:#e0e8d4;
+ --fx-cal-red:#8f3e2b;--fx-cal-amber:#805416;
+ --fx-c-1762b0:#3a6049;--fx-c-164c81:#385742;--fx-c-22598c:#47664b;--fx-c-133c5c:#3c4f39;
+ --fx-c-6942a2:#776038;--fx-c-f0e7fc:#e4d5b8;--fx-c-522887:#624d29;--fx-c-805200:#755226;
+ --fx-c-fde3e5:#e8cbb9;--fx-c-f9e6e7:#e9d1bd;--fx-c-fff0ee:#efdbc8;--fx-c-ffebea:#ebd2bd;--fx-c-fff1e7:#eed9bc;
+ --fx-c-8e2132:#7d372a;--fx-c-9d313a:#803c2c;--fx-c-982d38:#853e2e;--fx-c-ad3950:#94452e;--fx-c-e5c6ca:#c79c83;
+ --fx-c-087a66:#436446;--fx-c-1c6344:#355c3c;
+}
+.fx-theme-picker{min-width:0;margin:10px 0 0;padding:0;border:0}
+.fx-theme-picker legend{font-size:.8rem;font-weight:700;padding:0;margin-bottom:5px}
+.fx-theme-picker .fx-theme-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+.fx-theme-picker [data-fx-theme-choice]{font-size:.77rem;padding:5px 2px;min-height:44px;margin:0;line-height:1.2;text-align:center;border:1px solid var(--term-border,#cad4e0);background:var(--term-panel,#f5f8fc);color:var(--term-text,#18263a)}
+.fx-theme-picker [aria-pressed=true]{background:var(--term-accent-bg,#e0edfc);color:var(--term-accent,#16436d);border:2px solid currentColor;font-weight:750}
+:root[data-fx-theme=bunko] #fxHeader{background:linear-gradient(112deg,#594633,#3e3024);border-color:#8c7255}
+:root[data-fx-theme=bunko] :is(#addSingle:not(:disabled),.reason-tags button[aria-pressed=true],.reason-tags button[aria-expanded=true]){background-color:#365b47;color:#fff}
+:root[data-fx-theme=bunko] .stop-loss{--line:#a63832}
+:root[data-fx-theme=bunko] .fx-brand-terminal{background:linear-gradient(180deg,#584633,#3c2d20);color:#efdfc0}
+:root[data-fx-theme=bunko] .fx-brand-terminal :is(b,.fx-brand-wordmark){--brand-metal:linear-gradient(180deg,#f9edce,#ead6b0 46%,#bb9d75 51%,#e3c9a1 100%);-webkit-text-stroke:.25px #e2c99e80;filter:drop-shadow(0 1px 0 #7b5c3a) drop-shadow(0 2px 1px #261b12)}
+:root[data-fx-theme=bunko] :is(.fx-brand-sub,#fxAppReload,#fxBrokerBadge){color:#e2d0b0}
+:root[data-fx-theme=bunko] #fxMenuToggle{background:#504131;color:#eddfc5;border-color:#927d63}
+:root[data-fx-theme=bunko] .stop-axis span{background:#fcf0d8ed}
+:root[data-fx-theme=bunko] .stop-handle{border-color:#ede1c9}
+:root[data-fx-theme=bunko] button:not(.secondary):not(.danger){--fx-c-1762b0:#3a6049}
+:root[data-fx-theme=bunko] #splitStatus.is-over-budget{--split-alert-bg:#ead2be;--split-alert-text:#773529;--split-alert-edge:#b47c5f}
+:root[data-fx-theme=bunko] .stop-loss{--line:#93482e}
+:root[data-fx-theme=bunko] .stop-handle{background:#93482e}
+:root[data-fx-theme=bunko] .split-ratio-track i:nth-child(1),:root[data-fx-theme=bunko] .split-ratio-legend li:nth-child(1){--share-color:#537451}
+:root[data-fx-theme=bunko] .split-ratio-track i:nth-child(2),:root[data-fx-theme=bunko] .split-ratio-legend li:nth-child(2){--share-color:#9b5d43}
+:root[data-fx-theme=bunko] .split-ratio-track i:nth-child(3),:root[data-fx-theme=bunko] .split-ratio-legend li:nth-child(3){--share-color:#a98039}
+:root[data-fx-theme=bunko] :is(#fxAppReload,#fxBrokerBadge):focus-visible{outline-color:#e1c99b}
+:root[data-fx-theme=bunko] #fxAppReload:hover{background:#65513b}
+:root[data-fx-theme=bunko] #fxSaveNotice{background:#514030!important;border-color:#a88962!important;color:#f5e7cc!important}
+:root[data-fx-theme=bunko] .quick-result{background:#e5d4b4;border:1px solid #bda681}
+:root[data-fx-theme=bunko] .quick-result strong{color:#473522}
+:root[data-fx-theme=bunko] .err:not(:empty){background:#e1ccaa;color:#6b381e;border-inline-start:3px solid #a06a38}
+:root[data-fx-theme=bunko][data-fx-design=terminal] .fx-app-dock a[aria-current=location]{background:#6a5033;color:#fff1d5!important}
+:root[data-fx-theme=bunko]{--fx-c-14263e:#514030;--fx-c-263d5b:#514030;--fx-c-526a85:#977e5a;--fx-c-b7d7c8:#a6af91;--fx-c-fff9:#ede1c9ed;--fx-c-142a43a8:#302317a8;--fx-c-12253e80:#30231780}
+:root[data-fx-theme=bunko] a{color:#405e48}
+:root[data-fx-theme=bunko] a:visited{color:#405e48}
+:root[data-fx-theme=bunko] .reason-tags button[aria-pressed=true],:root[data-fx-theme=bunko] .reason-tags button[aria-expanded=true]{border-color:#819573}
+:root[data-fx-theme=bunko] .position-side.is-sell,:root[data-fx-theme=bunko] .margin-rate[data-band=red]{background:#e1c6a7;color:#6c3421}
+:root[data-fx-theme=bunko] button.danger{background:#e8cfad;color:#723921}
+:root[data-fx-theme=bunko] #splitStatus.is-over-budget{--split-alert-bg:#e5cbaa;--split-alert-text:#6e3420;--split-alert-edge:#a87850}
+:root[data-fx-theme=bunko]{
+ -webkit-tap-highlight-color:rgba(112,83,49,.25);
+ accent-color:#735838;
+ --fx-focus:#785735;
+ --fx-c-e9f2ff:#e2d0ae;
+ --fx-c-dcecff:#e1ceae;
+}
+:root[data-fx-theme=bunko] :is(a,button,summary,label,input,select,textarea,[role=button]){
+ -webkit-tap-highlight-color:rgba(112,83,49,.25);
+}
+:root[data-fx-theme=bunko] :is(a,button,summary,[role=button]):active{box-shadow:inset 0 0 0 2px #87674488}
+:root[data-fx-theme=bunko] #positionCount{background:#dfccaa;color:#5d452d}
+:root[data-fx-theme=bunko][data-fx-design=terminal] .fx-header-inner>div:has(#fxBrokerQuick:focus-visible) #fxBrokerBadge{outline-color:#e1c99b}
+:root[data-fx-theme=bunko] :is(input,textarea)::selection{background:#cdb189;color:#352519}
+/* Bunko editorial finish: ink text and restrained brass rules. */
+:root[data-fx-theme=bunko]{
+ --bunko-rule:#b8a17d;
+ --bunko-rule-soft:#b8a17d7a;
+}
+:root[data-fx-theme=bunko][data-fx-design=terminal] #fxHeader{
+ box-shadow:0 3px 9px #3e302422,inset 0 -1px #bc9b6a66;
+ border-bottom-color:#a88758;
+}
+:root[data-fx-theme=bunko][data-fx-design=terminal] main>.card{
+ border-radius:10px;border-color:var(--bunko-rule-soft);
+ box-shadow:0 2px 6px #5a453319;
+}
+:root[data-fx-theme=bunko][data-fx-design=terminal] main>.fold>summary::before{
+ width:2px;height:1.05em;background:#927749;border-radius:0;
+}
+:root[data-fx-theme=bunko][data-fx-design=terminal] main>.fold[open]>summary,
+:root[data-fx-theme=bunko][data-fx-design=terminal] .quick-heading{
+ border-bottom-color:var(--bunko-rule-soft);
+}
+:root[data-fx-theme=bunko][data-fx-design=terminal] .quick-heading::after{
+ content:"";position:absolute;bottom:-1px;inset-inline-start:0;width:2.15rem;height:1px;background:#927749;pointer-events:none;
+}
+:root[data-fx-theme=bunko] :is(.metric strong,.quick-result strong,.mt4-transfer-values dd,.stop-mark span){
+ font-variant-numeric:tabular-nums;
+}
+</style><script>(()=>{const root=document.documentElement,terminal=new URLSearchParams(location.search).get('design')!=='classic';if(terminal)root.dataset.fxDesign='terminal';try{const p=localStorage.getItem('fxRiskTheme');if(p==='dark'||p==='light'||p==='bunko')root.dataset.fxTheme=p;else if(terminal)root.dataset.fxTheme='dark';}catch{if(terminal)root.dataset.fxTheme='dark';}})();</script><script>(()=>{
  const key='fx-app-refresh-view-v1',isReload=performance.getEntriesByType('navigation')[0]?.type==='reload';
  let view=null;
  try{
@@ -459,7 +557,7 @@ html:has(#fxCalPopup[open]){overflow:hidden}
 <a href="#historySettings"><span class="fx-menu-icon" aria-hidden="true">◷</span>決済履歴</a>
 <p class="fx-menu-label">設定</p><a href="#accountSettings"><span class="fx-menu-icon" aria-hidden="true">⚙</span>口座資金・リスク設定</a>
 <a href="#backupSection"><span class="fx-menu-icon" aria-hidden="true">⇩</span>バックアップ</a>
-<button type="button" id="fxThemeToggle" aria-pressed="false"><span class="fx-menu-icon" aria-hidden="true">◐</span>ダークモード</button>
+<fieldset class="fx-theme-picker"><legend>表示テーマ</legend><div class="fx-theme-options"><button type="button" data-fx-theme-choice="light" aria-pressed="false">ライト</button><button type="button" data-fx-theme-choice="bunko" aria-pressed="false" aria-label="文庫モード">文庫</button><button type="button" data-fx-theme-choice="dark" aria-pressed="false">ダーク</button></div></fieldset>
 <button type="button" id="resetTradeInputs" aria-haspopup="dialog"><svg class="fx-menu-icon" aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4m-4 4v2"/></svg>初期化</button><p id="resetTradeStatus" class="note" role="status"></p>
 </nav><div id="fxMenuOverlay" aria-hidden="true"></div><div id="fxLayout"><header id="fxHeader"><div class="fx-header-inner"><button type="button" id="fxMenuToggle" aria-controls="fxSidebar" aria-expanded="false" aria-label="メニューを開く">☰</button><div><h1><span class="fx-brand-classic">FX ロット計算・リスク管理</span><span class="fx-brand-terminal"><b>FX</b> <span class="fx-brand-wordmark">RISK TERMINAL</span></span></h1><p class="fx-brand-sub">FXロット計算・リスク管理</p><small>28通貨ペア｜円建て｜1lot = 100,000通貨｜データはこの端末に保存</small><span id="fxBrokerBadge"></span><select id="fxBrokerQuick" aria-label="FX業者を切り替える"></select><button id="fxAppReload" type="button" aria-label="アプリを更新" title="アプリを更新"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10a8 8 0 1 0-1.8 7.2M20 4v6h-6"/></svg></button></div></div></header><main><p id="fxSaveNotice" class="note" role="status" style="position:fixed;z-index:90;inset-inline:12px;bottom:4px;padding:10px;border:1px solid #577794;border-radius:8px;background:#14263e;color:white" hidden></p><details class="fx-menu-target card fold" id="accountSettings"><summary>口座資金・リスク設定</summary><div class="fold-body"><div class="grid"><div class="field"><label>初期口座資金・現金（円）</label><input id="initial" type="number" min="0" step="1"></div><div class="field"><label>初期クレジットボーナス（円）</label><input id="credit" type="number" min="0" step="1" placeholder="例 50000"></div><div class="field"><label for="risk">損失許容率</label><select id="risk" aria-controls="riskCustomPanel"></select><div id="riskCustomPanel" hidden><label for="riskCustom">損失許容率を入力（％）</label><input id="riskCustom" type="text" inputmode="decimal" autocomplete="off" maxlength="6" aria-describedby="riskCustomHint riskCustomError"><p class="note" id="riskCustomHint">10〜50％、小数第1位まで</p><p class="err" id="riskCustomError" role="alert" hidden></p><div class="risk-custom-actions"><button type="button" class="secondary" id="riskCustomCancel">キャンセル</button><button type="button" id="riskCustomApply">適用</button></div></div></div><div class="field"><label for="marginLeverage">適用レバレッジ（倍）</label><select id="marginLeverage"><option value="100">100倍</option><option value="200">200倍</option><option value="300">300倍</option><option value="400">400倍</option><option value="500">500倍</option><option value="600">600倍</option><option value="700">700倍</option><option value="800">800倍</option><option value="900">900倍</option><option value="1000" selected>1,000倍（初期値）</option><option value="1100">1,100倍</option><option value="1200">1,200倍</option><option value="1300">1,300倍</option><option value="1400">1,400倍</option><option value="1500">1,500倍</option><option value="1600">1,600倍</option><option value="1700">1,700倍</option><option value="1800">1,800倍</option><option value="1900">1,900倍</option><option value="2000">2,000倍</option><option value="2100">2,100倍</option><option value="2200">2,200倍</option><option value="2300">2,300倍</option><option value="2400">2,400倍</option><option value="2500">2,500倍</option><option value="2600">2,600倍</option><option value="2700">2,700倍</option><option value="2800">2,800倍</option><option value="2900">2,900倍</option><option value="3000">3,000倍</option></select></div></div><div class="grid"><div class="metric"><small>トレード用資金合計（現金＋クレジット）</small><strong id="balanceOut">—</strong></div><div class="metric"><small>許容損失額</small><strong id="allowOut">—</strong></div><div class="metric"><small>現在の現金残高（出金可能額とは限りません）</small><strong id="cashOut">—</strong></div><div class="metric"><small>現在のクレジット残高</small><strong id="creditOut">—</strong></div></div><details class="item" id="creditEditor"><summary style="cursor:pointer;font-weight:700;color:var(--fx-c-16436d,#16436d)">クレジットを追加・減額する</summary><p class="note">現在のクレジット残高に加算・減算します。損益履歴には反映しません。初期クレジット欄は開始時の金額として残ります。</p><div class="grid"><div class="field"><label>変更日</label><input id="creditDate" type="date"></div><div class="field"><label>変更種別</label><select id="creditType"><option value="add">追加（＋）</option><option value="subtract">減額（−）</option></select></div><div class="field"><label>変更額（円・正の数）</label><input id="creditAmount" type="number" min="1" step="1" placeholder="例 10000"></div><div class="field"><label>理由・メモ（任意）</label><input id="creditMemo" placeholder="例 入金ボーナス付与"></div></div><button id="addCredit" type="button">クレジットの変更を記録</button><div class="metric"><small>クレジット増減履歴</small><div id="creditHistory" class="small"></div></div></details><details class="quick-fold" id="accountRules"><summary><span>資金の計算ルール</span><span aria-hidden="true"><span class="rules-plus">+</span><span class="rules-minus">&minus;</span></span></summary><p class="note">利益は現金に加算。損失は現金から優先的に差し引き、不足分のみクレジットから差し引きます。一度減ったクレジットは利益で復活しません。トレード用資金＝現在の現金＋現在のクレジット。クレジットは損益に加算せず、出金可能な現金としても扱いません。入出金は初期現金欄を調整し、クレジット増減は上の履歴に記録してください。含み損益は未反映です。</p></details></div></details><section class="card quick fx-menu-target" id="entrySection"><div class="quick-heading"><h2>新規エントリー</h2><div class="entry-quote" title="biquoteの売値と買値の中間。注文価格ではありません"><span>参考現在値</span><strong id="entryQuotePrice">—</strong><small id="entryQuoteStatus">取得中</small></div></div><div class="grid quick-inputs"><div class="field"><label for="pair">通貨ペア</label><select id="pair"></select></div><div class="field"><label for="side">売買方向</label><select id="side" required><option value="" disabled>選択してください</option><option value="buy">買い（ロング）</option><option value="sell">売り（ショート）</option></select></div><div class="field"><label for="entry">エントリー価格（建値）</label><input id="entry" type="number" step="any" placeholder="例 155.000"></div><div class="field"><label for="stop">損切り価格</label><input id="stop" type="number" step="any" placeholder="例 154.500"></div></div><div class="field"><label for="entryLot">使用ロット（必須）</label><input id="entryLot" name="trade_position_volume_lots" type="number" min="0.01" step="0.01" inputmode="decimal" autocomplete="off" placeholder="例 0.10" required aria-describedby="entryLotHelp"><p id="entryLotHelp" class="note">0.01 lot刻みで入力。</p></div><div id="fxBox" class="field"><label id="fxLabel">決済通貨/JPY 換算レート</label><div class="row"><input id="fx" type="number" step="any" placeholder="円換算レート"><button id="fetch" type="button">自動取得</button></div><p id="fxStatus" class="note">参考レート。更新日を確認してください。</p></div><section class="margin-panel" aria-labelledby="marginTitle"><div class="margin-heading"><h3 id="marginTitle">追加前・追加後の比較</h3><a id="marginSettingsJump" href="#marginLeverage">レバレッジ設定</a></div>
 <div class="grid"><div class="metric"><small>追加分の必要証拠金（概算）</small><strong id="newMargin">—</strong></div><div class="metric"><small>差し引く含み損（概算・含み益は除外）</small><strong id="marginLoss">—</strong></div></div>
@@ -2230,14 +2328,15 @@ $('export').onclick=()=>{save();const blob=new Blob([JSON.stringify({...state,_f
 (()=>{
  const sidebar=document.getElementById('fxSidebar'),toggle=document.getElementById('fxMenuToggle'),close=document.getElementById('fxMenuClose'),main=document.querySelector('#fxLayout main');
  const wide=matchMedia('(min-width:960px)'),body=document.body;
- const theme=document.getElementById('fxThemeToggle'),root=document.documentElement;
+ const root=document.documentElement,themeButtons=[...sidebar.querySelectorAll('[data-fx-theme-choice]')];
+ const themeColors={light:'#14263e',bunko:'#514030',dark:'#111827'};
  function syncTheme(){
-  const dark=root.dataset.fxTheme==='dark';
-  theme.setAttribute('aria-pressed',String(dark));theme.querySelector('span').textContent=dark?'☾':'☀';
-  document.querySelector('meta[name="theme-color"]').content=dark?'#111827':'#14263e';
+  const active=root.dataset.fxTheme||'light';
+  for(const button of themeButtons)button.setAttribute('aria-pressed',String(button.dataset.fxThemeChoice===active));
+  document.querySelector('meta[name="theme-color"]').content=themeColors[active];
  }
- theme.addEventListener('click',()=>{
-  root.dataset.fxTheme=root.dataset.fxTheme==='dark'?'light':'dark';
+ for(const button of themeButtons)button.addEventListener('click',()=>{
+  root.dataset.fxTheme=button.dataset.fxThemeChoice;
   try{localStorage.setItem('fxRiskTheme',root.dataset.fxTheme);}catch{}
   syncTheme();
  });
