@@ -675,10 +675,13 @@ test('320px: terminal logo and mixed-case name fit every theme', async () => wit
     assert.ok(mark && name && name.x >= mark.x + mark.width && name.x + name.width <= 320);
     assert.ok(await page.locator('#fxMenuToggle').isVisible());
     const menu = page.locator('#fxMenuToggle');
+    assert.equal(await menu.locator('svg').count(), 1);
+    assert.equal(await page.locator('.fx-brand-sub').textContent(), 'ロット計算・リスク管理');
+    assert.equal(await page.locator('.fx-brand-sub span').last().evaluate(el => getComputedStyle(el).whiteSpace), 'nowrap');
     assert.equal(await menu.evaluate(el => getComputedStyle(el).borderTopWidth), '0px');
     assert.ok((await menu.boundingBox()).height >= 44);
-    assert.ok(mark.width >= 59);
-    assert.ok(Math.abs((mark.y + mark.height) - (name.y + name.height) - 20) <= 1);
+    assert.ok(mark.width >= 55 && mark.width < 58);
+    assert.ok(Math.abs((mark.y + mark.height) - (name.y + name.height) - 16.4) <= 1);
     assert.equal(await page.locator('#fxHeader').evaluate(el => getComputedStyle(el).paddingBottom), '5px');
     const center = async loc => { const b = await loc.boundingBox(); return b.y + b.height / 2; };
     const menuCenter = await center(menu);
