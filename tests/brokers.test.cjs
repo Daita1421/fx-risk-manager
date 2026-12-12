@@ -830,7 +830,7 @@ test('320px: chart stop marks a loss above the account allowance and clears at o
   await open(page, 'stopPlanner');
   const knob=field(page,'stopHandle'), warning=page.locator('#lossMark.over-budget #stopLineLoss');
   const line=field(page,'lossMark');
-  const style=()=>line.evaluate(e=>({ color:getComputedStyle(e).borderTopColor, bold:e.classList.contains('over-budget') }));
+  const style=()=>line.evaluate(e=>{const s=getComputedStyle(e);return {color:s.borderTopColor,width:s.borderTopWidth,shadow:s.boxShadow,bold:e.classList.contains('over-budget')};});
   await waitText(page,'stopLineLoss','20,000');
   assert.equal(await warning.isVisible(),false);
   const normal=await style();
@@ -841,8 +841,11 @@ test('320px: chart stop marks a loss above the account allowance and clears at o
   assert.deepEqual(await warning.evaluate(e=>{const s=getComputedStyle(e.parentElement);return [s.backgroundColor,s.boxShadow,s.borderTopWidth];}),['rgba(255, 237, 240, 0.7)','none','0px']);
   assert.ok(await warning.getAttribute('aria-label'));
   assert.notEqual((await style()).color,normal.color);
+  assert.deepEqual([normal.width,normal.shadow],['2px','none']);
+  const excess=await style();
+  assert.deepEqual([excess.width,excess.shadow],[normal.width,normal.shadow]);
   assert.match(await shown(page,'stopLineLoss'),/20,050/);
-  await page.locator('.stop-plot').screenshot({path:'stop-over-budget-borderless-preview.png'});
+  await page.locator('.stop-plot').screenshot({path:'stop-over-budget-same-line-preview.png'});
   await knob.press('ArrowUp');
   assert.equal(await warning.isVisible(),false);
   await knob.press('ArrowUp');
