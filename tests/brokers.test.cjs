@@ -42,6 +42,7 @@ async function withApp(run, setup) {
       return route.abort();
     });
     await context.addInitScript(({ profileKey, brokers }) => {
+      if (window.top !== window) return;
       if (!localStorage.getItem(profileKey)) {
         localStorage.setItem(profileKey, JSON.stringify(brokers.filter(broker => broker.name)));
       }
@@ -457,7 +458,7 @@ test('entry reference quote is display-only, fits 320px and follows the pair', a
 test('320px: chart stop copy sits left of TradingView and copies the current valid stop', async () => {
   await withApp(async page => {
     await open(page,'stopPlanner');
-    const copy=field(page,'copyChartStop'), tv=field(page,'tvPreviewOpen');
+    const copy=field(page,'copyChartStop'), tv=field(page,'tvMenuToggle');
     assert.equal(await shown(page,'copyStop'),'損切りコピー');
     assert.equal(await copy.textContent(),'損切りコピー');
     assert.ok(await copy.isDisabled());
@@ -467,7 +468,7 @@ test('320px: chart stop copy sits left of TradingView and copies the current val
     await fill(page,'stop','149.375');
     assert.ok(await copy.isEnabled());
     const [a,b]=await Promise.all([copy.boundingBox(),tv.boundingBox()]);
-    assert.ok(a.x+a.width<=b.x && Math.abs(a.y-b.y)<2 && b.x+b.width<=320 && a.height>=44);
+    assert.ok(a.x+a.width<=b.x && Math.abs(a.y-b.y)<2 && b.x+b.width<=320 && a.height>=44 && Math.abs(a.width-b.width)<1);
     await copy.evaluate(el=>el.scrollIntoView({block:'center',behavior:'instant'}));
     await copy.tap();
     await waitText(page,'copyChartStopStatus','149.375');
@@ -528,7 +529,10 @@ test('320px: TradingView Android app link follows pair and timeframe without rep
     await select(page,'pair','USD/JPY');
     await page.locator('[data-tf="5"]').tap();
     const link=field(page,'tvAppLink');
-    assert.equal(await link.textContent(),'TradingViewアプリで開く ↗');
+    assert.equal(await link.textContent(),'アプリで開く ↗');
+    const menu=field(page,'tvMenuToggle');
+    assert.ok(await link.isHidden());
+    await menu.tap();
     assert.ok(await link.isVisible());
     const verify=async symbol=>{
       const href=await link.getAttribute('href');
@@ -538,11 +542,19 @@ test('320px: TradingView Android app link follows pair and timeframe without rep
       assert.equal(decodeURIComponent(spec.split('S.browser_fallback_url=')[1].split(';')[0]),'https://jp.tradingview.com/chart/?symbol=OANDA%3A'+symbol+'&interval=5');
     };
     await verify('USDJPY');
+    await menu.press('Escape');
+    assert.ok(await link.isHidden());
     await select(page,'pair','EUR/USD');
     await verify('EURUSD');
+    await menu.tap();
     const bounds=await link.boundingBox();
     assert.ok(bounds.x>=0&&bounds.x+bounds.width<=320&&bounds.height>=44);
     await field(page,'tvPreviewOpen').tap();
-    await page.locator('dialog.tv-preview[open]').waitFor();
+    const dialog=page.locator('dialog.tv-preview[open]');
+    await dialog.waitFor();
+    assert.ok(await link.isHidden());
+    await dialog.locator('button[type="submit"]').tap();
+    await dialog.waitFor({state:'hidden'});
+    await page.waitForFunction(()=>document.activeElement.id==='tvMenuToggle');
   });
 });
