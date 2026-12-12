@@ -485,3 +485,39 @@ test('320px: chart stop copy sits left of TradingView and copies the current val
     assert.ok(await copy.isEnabled());
   });
 });
+
+test('320px: risk presets remain and a custom rate saves without applying invalid edits', async () => {
+ await withApp(async page => {
+  await open(page,'accountSettings');
+  await fill(page,'initial','100000');
+  const options=await field(page,'risk').locator('option').evaluateAll(rows=>rows.map(o=>o.value));
+  assert.deepEqual(options,['10','15','20','25','30','35','40','45','50','custom']);
+  await select(page,'risk','15');
+  await waitText(page,'allowOut','15,000');
+  await select(page,'risk','custom');
+  assert.ok(await field(page,'riskCustomPanel').isVisible());
+  await fill(page,'riskCustom','17.5');
+  await waitText(page,'allowOut','15,000');
+  await field(page,'riskCustomApply').tap();
+  await waitText(page,'allowOut','17,500');
+  await waitText(page,'splitLossLimit','17,500');
+  assert.equal(await value(page,'risk'),'17.5');
+  await page.waitForFunction(key=>JSON.parse(localStorage.getItem(key))?.risk==='17.5',stateKey);
+  await page.reload();
+  await open(page,'accountSettings');
+  assert.equal(await value(page,'risk'),'17.5');
+  await select(page,'risk','custom');
+  for(const invalid of ['', '9.9','50.1','17.55']){
+   await fill(page,'riskCustom',invalid);
+   await field(page,'riskCustomApply').tap();
+   assert.ok(await field(page,'riskCustomError').isVisible());
+   await waitText(page,'allowOut','17,500');
+  }
+  await field(page,'riskCustomCancel').tap();
+  assert.ok(await field(page,'riskCustomPanel').isHidden());
+  assert.equal(await value(page,'risk'),'17.5');
+  await select(page,'risk','25');
+  await waitText(page,'allowOut','25,000');
+  assert.equal(await field(page,'risk').locator('option[value="17.5"]').count(),0);
+ });
+});
