@@ -23,7 +23,7 @@ before(async () => {
 });
 after(async () => browser?.close());
 
-async function withApp(run) {
+async function withApp(run, setup) {
   const context = await browser.newContext({
     ...devices['Pixel 7'],
     viewport: { width: 320, height: 800 },
@@ -46,6 +46,7 @@ async function withApp(run) {
         localStorage.setItem(profileKey, JSON.stringify(brokers.filter(broker => broker.name)));
       }
     }, { profileKey, brokers });
+    await setup?.(context);
     await page.goto(url);
     await run(page);
     assert.deepEqual(errors, []);
@@ -419,3 +420,36 @@ test('320px: an off-scale stop exposes a display shortcut without changing the p
   await shortcut.waitFor({ state: 'hidden' });
   assert.doesNotMatch(await line.getAttribute('class'), /outside/);
 }));
+
+test('entry reference quote is display-only, fits 320px and follows the pair', async () => {
+  await withApp(async page => {
+    await select(page, 'pair','USD/JPY');
+    await waitText(page,'entryQuotePrice','150.125');
+    assert.match(await shown(page,'entryQuoteStatus'), /JST$/);
+    await fill(page,'entry',150);
+    await fill(page,'stop',149.5);
+    await fill(page,'entryLot','0.42');
+    await page.evaluate(()=>document.dispatchEvent(new Event('visibilitychange')));
+    await waitText(page,'entryQuotePrice','150.125');
+    assert.deepEqual(await Promise.all(['entry','stop','entryLot'].map(id=>value(page,id))), ['150','149.5','0.42']);
+    const heading = page.locator('#entrySection .quick-heading');
+    const bounds = await heading.evaluate(el=>[el.scrollWidth,el.clientWidth,el.querySelector('h2').getBoundingClientRect().top,el.querySelector('.entry-quote').getBoundingClientRect().top]);
+    assert.ok(bounds[0]<=bounds[1] && Math.abs(bounds[2]-bounds[3])<10);
+    await select(page,'pair','EUR/USD');
+    await waitText(page,'entryQuotePrice','1.12347');
+    for(const [pair,status] of [['GBP/JPY','休場'],['AUD/JPY','最新値なし'],['CAD/JPY','取得不可']]){
+      await select(page,'pair',pair);
+      await waitText(page,'entryQuoteStatus',status);
+      assert.equal(await shown(page,'entryQuotePrice'),'—');
+    }
+  },async context => {
+    await context.route('https://biquote.io/api/*',route=>{
+      const symbol=route.request().url().slice(-6);
+      if(symbol==='CADJPY')return route.abort();
+      return route.fulfill({json:{
+        symbol, marketState:symbol==='GBPJPY'?'closed':'open', stale:symbol==='AUDJPY',
+        timestamp:new Date().toISOString(), bid:symbol==='EURUSD'?1.12346:150.124, ask:symbol==='EURUSD'?1.12348:150.126
+      },headers:{'Access-Control-Allow-Origin':'*'}});
+    });
+  });
+});
