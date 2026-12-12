@@ -1014,3 +1014,59 @@ test('320px: split allocation sliders sync with manual input and respect automat
   assert.equal(await value(page,'weight3'),'21');
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),320);
 }));
+
+test('320px: stop chart shows a loss for provisional and partially entered split positions', async () => withApp(async page => {
+  await seedTrade(page);
+  await select(page,'pair','USD/JPY');
+  await select(page,'side','buy');
+  await fill(page,'entry',150);
+  await fill(page,'stop','');
+  await open(page,'stopPlanner');
+  await waitText(page,'stopLineLoss','5,000円');
+  assert.equal(await value(page,'stop'),'');
+  assert.match(await field(page,'lossMark').getAttribute('class'),/preview/);
+  await field(page,'stopHandle').press('ArrowDown');
+  await waitText(page,'stopLineLoss','5,050円');
+  await open(page,'splitWorkbench');
+  await page.waitForFunction(()=>document.getElementById('split1').value==='150');
+  await field(page,'splitChartJump').tap();
+  await waitText(page,'stopLineLoss','2,525円（一部）');
+  assert.equal(await field(page,'addSplit').isDisabled(),true);
+  await fill(page,'split2',150.1);
+  await fill(page,'split3',150.2);
+  await waitText(page,'stopLineLoss','8,550円');
+  assert.equal(await shown(page,'stopLineLoss'),await shown(page,'splitLossTotal'));
+  assert.equal(await field(page,'stopLineLoss').isVisible(),true);
+  await fill(page,'splitStop','');
+  await waitText(page,'stopLineLoss','8,500円');
+  assert.equal(await value(page,'splitStop'),'');
+  assert.equal(await field(page,'addSplit').isDisabled(),true);
+}));
+
+test('320px: provisional cross-currency loss never substitutes a missing conversion rate', async () => withApp(async page => {
+  await seedTrade(page);
+  await select(page,'pair','EUR/USD');
+  await select(page,'side','sell');
+  await fill(page,'entry','1.10000');
+  await fill(page,'entryLot','0.50');
+  await fill(page,'stop','');
+  await open(page,'stopPlanner');
+  await waitText(page,'stopLinePips','10.0 pips');
+  await waitText(page,'stopLineLoss','—');
+  await fill(page,'fx',150);
+  await waitText(page,'stopLineLoss','7,500円');
+  assert.equal(await value(page,'stop'),'');
+  const inChart=()=>field(page,'stopLineLoss').evaluate(el=>{
+    const amount=el.parentElement.getBoundingClientRect();
+    const plot=document.getElementById('stopPlot').getBoundingClientRect();
+    const line=document.getElementById('lossMark').getBoundingClientRect();
+    return amount.top>=plot.top&&amount.bottom<=plot.bottom&&
+      (amount.bottom<=line.top||amount.top>=line.bottom);
+  });
+  for(const mode of ['light','bunko','dark']){
+    await page.evaluate(theme=>{document.documentElement.dataset.fxTheme=theme;},mode);
+    assert.equal(await inChart(),true);
+  }
+  await fill(page,'fx','');
+  await waitText(page,'stopLineLoss','—');
+}));

@@ -1289,7 +1289,8 @@ let fxCalBackdropStart=false;
 fxCalPopup.addEventListener('pointerdown',event=>{fxCalBackdropStart=event.target===fxCalPopup;});
 fxCalPopup.addEventListener('click',event=>{if(fxCalBackdropStart&&event.target===fxCalPopup)fxCalPopup.close();fxCalBackdropStart=false;});
 fxCalPopup.addEventListener('close',()=>{fxCalBackdropStart=false;$('fxCalGrid').querySelector('[data-cal-day="'+fxCalSelected+'"]')?.focus({preventScroll:true});});
-let calc=null;function refresh(persist=true){if(persist&&!save())return false;const [base,quote]=$('pair').value.split('/'),yen=quote==='JPY';$('fxBox').classList.toggle('hidden',yen);$('fxLabel').textContent=quote+'/JPY 換算レート（1 '+quote+' = 何円）';const account=ledger(),cash=account.cash,credit=account.credit,balance=account.total,allow=balance*n($('risk').value)/100,open=state.positions.reduce((a,p)=>a+n(p.risk),0),free=allow,entry=n($('entry').value),stop=n($('stop').value),fx=yen?1:n($('fx').value),side=$('side').value,sideSelected=side==='buy'||side==='sell',sideOK=sideSelected&&(side==='buy'?stop<entry:stop>entry),ready=valid($('entry').value)&&valid($('stop').value)&&entry>0&&stop>0&&sideOK&&(yen||(valid($('fx').value)&&fx>0))&&balance>0&&valid($('initial').value)&&n($('initial').value)>=0&&valid($('credit').value)&&n($('credit').value)>=0&&credit>=0;const pip=yen?.01:.0001;let lots=NaN,loss=NaN,pips=NaN,qty=NaN,diff=NaN,reverse=NaN;let message='';if(!valid($('initial').value)||n($('initial').value)<0||!valid($('credit').value)||n($('credit').value)<0||credit<0)message='初期現金とクレジットは0以上の数値を入力してください。';else if(!Number.isFinite(balance)||balance<=0)message='トレード用資金はプラスの数値にしてください。';else if(!valid($('entry').value)||!valid($('stop').value)||entry<=0||stop<=0)message='有効なエントリー価格と損切り価格を入力してください。';else if(!sideSelected)message='売買方向を選択してください。';else if(!sideOK)message=side==='buy'?'買いは損切り価格をエントリーより下にしてください。':'売りは損切り価格をエントリーより上にしてください。';else if(!yen&&(!valid($('fx').value)||fx<=0))message='円換算レートを入力または取得してください。';const lotField=$('entryLot'),manualLot=lotField.value!==''||lotField.validity.badInput;
+const singleStopLoss=(entry,stop,lots,fx)=>lots*100000*Math.abs(entry-stop)*fx;
+let calc=null;function refresh(persist=true){if(persist&&!save())return false;const [base,quote]=$('pair').value.split('/'),yen=quote==='JPY';$('fxBox').classList.toggle('hidden',yen);$('fxLabel').textContent=quote+'/JPY 換算レート（1 '+quote+' = 何円）';const account=ledger(),cash=account.cash,credit=account.credit,balance=account.total,allow=balance*n($('risk').value)/100,open=state.positions.reduce((a,p)=>a+n(p.risk),0),free=allow,entry=n($('entry').value),stop=n($('stop').value),fx=yen?1:n($('fx').value),side=$('side').value,sideSelected=side==='buy'||side==='sell',sideOK=sideSelected&&(side==='buy'?stop<entry:stop>entry),riskInputsReady=(yen||(valid($('fx').value)&&fx>0))&&balance>0&&valid($('initial').value)&&n($('initial').value)>=0&&valid($('credit').value)&&n($('credit').value)>=0&&credit>=0,ready=valid($('entry').value)&&valid($('stop').value)&&entry>0&&stop>0&&sideOK&&riskInputsReady;const pip=yen?.01:.0001;let lots=NaN,loss=NaN,pips=NaN,qty=NaN,diff=NaN,reverse=NaN;let message='';if(!valid($('initial').value)||n($('initial').value)<0||!valid($('credit').value)||n($('credit').value)<0||credit<0)message='初期現金とクレジットは0以上の数値を入力してください。';else if(!Number.isFinite(balance)||balance<=0)message='トレード用資金はプラスの数値にしてください。';else if(!valid($('entry').value)||!valid($('stop').value)||entry<=0||stop<=0)message='有効なエントリー価格と損切り価格を入力してください。';else if(!sideSelected)message='売買方向を選択してください。';else if(!sideOK)message=side==='buy'?'買いは損切り価格をエントリーより下にしてください。':'売りは損切り価格をエントリーより上にしてください。';else if(!yen&&(!valid($('fx').value)||fx<=0))message='円換算レートを入力または取得してください。';const lotField=$('entryLot'),manualLot=lotField.value!==''||lotField.validity.badInput;
  const manualValue=n(lotField.value),cents=Math.round(manualValue*100);
  const manualValid=manualLot&&lotField.validity.valid&&Number.isSafeInteger(cents)&&cents>0;
  lotField.setAttribute('aria-invalid',String(manualLot&&!manualValid));
@@ -1300,7 +1301,7 @@ let calc=null;function refresh(persist=true){if(persist&&!save())return false;co
  if(manualLot&&!manualValid)message='使用ロットは0.01以上、0.01 lot刻みで入力してください。';
  else if(!manualLot&&ready)message='使用ロットを入力してください。';
  if(ready&&Number.isFinite(lots)){
-  qty=lots*100000;loss=qty*Math.abs(entry-stop)*fx;diff=Math.max(0,allow-loss);
+  qty=lots*100000;loss=singleStopLoss(entry,stop,lots,fx);diff=Math.max(0,allow-loss);
  }
  const overBudget=manualValid&&Number.isFinite(loss)&&loss-allow>Math.max(1,Math.abs(allow))*1e-10;
  $('lossOut').dataset.overBudget=String(overBudget);
@@ -1321,7 +1322,7 @@ else{
  reverse=reversePrice(entry,lots,budget,fx,side==='buy',yen?3:5);
  reverseStatus=Number.isFinite(reverse)?(Number($('stop').value)===reverse?'新規エントリーの損切り価格に反映済み。':'現在の損切り価格は変更していません。設定額を適用するか、金額を入力してください。'):'この金額では有効な損切り価格を設定できません。';
 }
-$('adjustReverseStop').disabled=!(reverseArmed&&Number.isFinite(reverse)&&Number($('stop').value)===reverse);$('reverseStatus').textContent=reverseStatus;$('balanceOut').textContent=money(balance);$('cashOut').textContent=money(cash);$('creditOut').textContent=money(credit);renderCreditHistory();$('allowOut').textContent=money(allow);$('openRisk').textContent=money(open);$('freeRisk').textContent=balance>0?num(open/balance*100,2)+'%':'—';$('freeRisk').style.color=balance>0&&open/balance>=.5?'#a32626':'';$('usedLotOut').textContent=usableLot?num(lots)+' lot':'—';$('pipsOut').textContent=Number.isFinite(pips)?num(pips,1)+' pips':'—';$('qtyOut').textContent=Number.isFinite(qty)?num(qty,0)+'通貨':'—';$('lossOut').textContent=money(loss);$('lossPct').textContent=Number.isFinite(loss)?num(loss/balance*100)+'%':'—';$('remainOut').textContent=money(Math.max(0,allow-loss));$('diffOut').textContent=money(diff);$('reverseStop').textContent=num(reverse,yen?3:5);$('validation').textContent=message;$('validation').classList.toggle('hidden',!message);$('addSingle').disabled=!usableLot||!sideSelected;calc={balance,cash,credit,allow,open,free,base,quote,entry,stop,fx,side,ready,lots,loss,pips,qty,reverse,overBudget};renderMargin(entry,lots,fx,balance,valid($('initial').value)&&n($('initial').value)>=0&&valid($('credit').value)&&n($('credit').value)>=0,loss);renderPositions();renderHistory();renderTradeCalendar();renderSplit();renderMT4Transfer(side,entry,stop,lots);return true}
+$('adjustReverseStop').disabled=!(reverseArmed&&Number.isFinite(reverse)&&Number($('stop').value)===reverse);$('reverseStatus').textContent=reverseStatus;$('balanceOut').textContent=money(balance);$('cashOut').textContent=money(cash);$('creditOut').textContent=money(credit);renderCreditHistory();$('allowOut').textContent=money(allow);$('openRisk').textContent=money(open);$('freeRisk').textContent=balance>0?num(open/balance*100,2)+'%':'—';$('freeRisk').style.color=balance>0&&open/balance>=.5?'#a32626':'';$('usedLotOut').textContent=usableLot?num(lots)+' lot':'—';$('pipsOut').textContent=Number.isFinite(pips)?num(pips,1)+' pips':'—';$('qtyOut').textContent=Number.isFinite(qty)?num(qty,0)+'通貨':'—';$('lossOut').textContent=money(loss);$('lossPct').textContent=Number.isFinite(loss)?num(loss/balance*100)+'%':'—';$('remainOut').textContent=money(Math.max(0,allow-loss));$('diffOut').textContent=money(diff);$('reverseStop').textContent=num(reverse,yen?3:5);$('validation').textContent=message;$('validation').classList.toggle('hidden',!message);$('addSingle').disabled=!usableLot||!sideSelected;calc={balance,cash,credit,allow,open,free,base,quote,entry,stop,fx,side,ready,riskInputsReady,lots,loss,pips,qty,reverse,overBudget};renderMargin(entry,lots,fx,balance,valid($('initial').value)&&n($('initial').value)>=0&&valid($('credit').value)&&n($('credit').value)>=0,loss);renderPositions();renderHistory();renderTradeCalendar();renderSplit();renderMT4Transfer(side,entry,stop,lots);return true}
 function renderCreditHistory(){const rows=state.creditHistory||[];$('creditHistory').innerHTML=rows.length?rows.slice().reverse().map(h=>`<div class="item"><b>${esc(h.date)}</b>　${n(h.amount)>0?'+':''}${money(n(h.amount))}<div class="small">${esc(h.memo||'メモなし')}</div><button class="danger" type="button" data-credit-delete="${esc(h.id)}">この変更を取り消す</button></div>`).join(''):'<p class="note">追加・減額の履歴はまだありません。</p>'}
 function splitEntrySource(){
  const field=$('entry');
@@ -1444,6 +1445,23 @@ for(let i=1;i<=3;i++)$('weightSlider'+i).addEventListener('input',event=>{
  field.value=next;
  field.dispatchEvent(new Event('input',{bubbles:true}));
 });
+// Chart-only estimates do not commit a provisional stop or enable recording.
+$('stopPlot').estimateStopLoss=(m,displayed,actual,chartStopValid)=>{
+ let lossAmount=NaN,partial=false,over=false;
+ if(chartStopValid&&m.split&&calc?.chartSplit){
+   const {byLot,inputs,result}=calc.chartSplit;
+   const split=actual?result:calculateSplit({...calc,stop:displayed},byLot,{...inputs,stopOK:true});
+   if(split.rows.length&&Number.isFinite(split.total)){
+     lossAmount=split.total;
+     partial=!split.full;
+     over=split.over;
+   }
+ }else if(chartStopValid&&!m.split&&calc?.riskInputsReady&&Number.isFinite(calc.lots)&&calc.lots>0){
+   lossAmount=actual?calc.loss:singleStopLoss(m.entry,displayed,calc.lots,calc.fx);
+   over=actual?calc.overBudget:Number.isFinite(lossAmount)&&lossAmount-calc.allow>Math.max(1,Math.abs(calc.allow))*1e-10;
+ }
+ return {chartLoss:money(lossAmount)+(partial?'（一部）':''),over};
+};
 function renderSplit(){
  const source=splitEntrySource(),useEntry=$('splitUseEntry');
  useEntry.disabled=!source;
@@ -1487,7 +1505,9 @@ function renderSplit(){
  // Use the selected mode's effective shares for both calculations.
  const inputs={legs,shares,allocationWarning,sideOK,stopOK,fxOK,budgetOK,desired,lotOK};
  const fixed=calculateSplit(c,true,inputs),reverse=calculateSplit(c,false,inputs);
- const {details,rows,total,totalLot,planOK,full,over,complete}=byLot?fixed:reverse;
+ const result=byLot?fixed:reverse;
+ c.chartSplit={byLot,inputs,result};
+ const {details,rows,total,totalLot,planOK,full,over,complete}=result;
  renderSplitComparison(c,inputs,'Lot',fixed);
  renderSplitComparison(c,inputs,'Risk',reverse);
  if($('splitStop').value!==$('stop').value)$('splitStop').value=$('stop').value;
@@ -2110,7 +2130,8 @@ $('export').onclick=()=>{save();const blob=new Blob([JSON.stringify({...state,_f
     $('entryMark').hidden=!hasEntry;
     $('lossMark').hidden=!hasLine;
     $('showStopLine').hidden=true;
-    const over=actual&&$(m.split?'splitLossTotal':'lossOut').dataset.overBudget==='true';
+    const chartStopValid=ready&&validStop({...m,stop:displayed});
+    const {chartLoss,over}=$('stopPlot').estimateStopLoss(m,displayed,actual,chartStopValid);
     $('lossMark').classList.toggle('over-budget',over);
     $('stopPlannerHint').textContent=storedSplitStop&&!ready?
       (!sideSelected?'共通の損切り価格を表示中。調整するには売買方向を選んでください。':'共通の損切り価格を表示中。調整するには分割1回目の建値を入力してください。'):
@@ -2156,7 +2177,6 @@ $('export').onclick=()=>{save();const blob=new Blob([JSON.stringify({...state,_f
     const pipsLabel=$('stopLinePips'), stopReadout=pipsLabel.parentElement;
     stopReadout.hidden=storedSplitStop&&!actual;
     pipsLabel.textContent=hasEntry?(Math.abs(m.entry-displayed)/m.pip).toFixed(1)+' pips':'';
-    const chartLoss=actual?(m.split?($('splitLossTotal').dataset.full!=='true'?'—':$('splitLossTotal').textContent):$('lossOut').textContent):'—';
     const amount=$('stopLineLoss');
     amount.textContent=chartLoss;
     if(over)amount.setAttribute('aria-label',chartLoss+'、許容額超過');
