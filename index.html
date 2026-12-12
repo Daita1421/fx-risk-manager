@@ -413,9 +413,9 @@ html:has(#fxCalPopup[open]){overflow:hidden}
 .fx-cal-total{background:var(--fx-c-f1f5fa,#f1f5fa);padding:9px;border-radius:8px}
 :root[data-fx-theme=bunko]{
  color-scheme:light;--fx-focus:#355c48;
- --term-bg:#eee3cd;--term-card:#fcf0d8;--term-panel:#f6e8ce;--term-text:#443524;--term-muted:#594936;
- --term-border:#b4a082;--term-accent:#345744;--term-accent-bg:#dacfb1;--term-dock:#f6e8ce;
- --fx-surface:#fcf0d8;--fx-c-eef2f6:#eee3cd;--fx-c-18263a:#443524;--fx-c-53647b:#594936;--fx-c-617187:#645746;
+ --term-bg:#f3e8d2;--term-card:#fff5e1;--term-panel:#faedd5;--term-text:#443524;--term-muted:#594936;
+ --term-border:#b4a082;--term-accent:#345744;--term-accent-bg:#dacfb1;--term-dock:#faedd5;
+ --fx-surface:#fff5e1;--fx-c-eef2f6:#f3e8d2;--fx-c-18263a:#443524;--fx-c-53647b:#594936;--fx-c-617187:#645746;
  --fx-c-125397:#355747;--fx-c-223950:#3d3429;--fx-c-526980:#605646;--fx-c-16436d:#385545;--fx-c-172e4b:#3b352c;
  --fx-c-506a81:#5f5546;--fx-c-65768b:#5d5143;--fx-c-455b73:#5b5145;--fx-c-48627a:#5d5143;--fx-c-455f72:#5e5142;
  --fx-c-14528e:#335647;--fx-c-104c93:#325645;--fx-c-17548a:#33584a;--fx-c-174e79:#345545;--fx-c-143d5e:#3b4335;
@@ -446,7 +446,7 @@ html:has(#fxCalPopup[open]){overflow:hidden}
 :root[data-fx-theme=bunko] .fx-brand-terminal :is(b,.fx-brand-wordmark){--brand-metal:linear-gradient(180deg,#f9edce,#ead6b0 46%,#bb9d75 51%,#e3c9a1 100%);-webkit-text-stroke:.25px #e2c99e80;filter:drop-shadow(0 1px 0 #7b5c3a) drop-shadow(0 2px 1px #261b12)}
 :root[data-fx-theme=bunko] :is(.fx-brand-sub,#fxAppReload,#fxBrokerBadge){color:#e2d0b0}
 :root[data-fx-theme=bunko] #fxMenuToggle{background:#504131;color:#eddfc5;border-color:#927d63}
-:root[data-fx-theme=bunko] .stop-axis span{background:#fcf0d8ed}
+:root[data-fx-theme=bunko] .stop-axis span{background:#fff5e1ed}
 :root[data-fx-theme=bunko] .stop-handle{border-color:#ede1c9}
 :root[data-fx-theme=bunko] button:not(.secondary):not(.danger){--fx-c-1762b0:#3a6049}
 :root[data-fx-theme=bunko] #splitStatus.is-over-budget{--split-alert-bg:#ead2be;--split-alert-text:#773529;--split-alert-edge:#b47c5f}
@@ -509,6 +509,25 @@ html:has(#fxCalPopup[open]){overflow:hidden}
 :root[data-fx-theme=bunko] :is(.metric strong,.quick-result strong,.mt4-transfer-values dd,.stop-mark span){
  font-variant-numeric:tabular-nums;
 }
+/* Soft light: paper-gray surfaces without changing Dark or Bunko. */
+:root[data-fx-theme=light]{
+ --term-bg:#dfe5e8;--term-card:#edf0f1;--term-panel:#e5eaed;--term-dock:#e6ebee;
+ --term-text:#202d37;--term-muted:#45545f;--term-border:#b8c4cb;--term-accent:#31546b;--term-accent-bg:#d4e1e8;
+ --fx-surface:#edf0f1;--fx-focus:#31546b;--fx-c-eef2f6:#dfe5e8;--fx-c-18263a:#202d37;
+ --fx-c-53647b:#45545f;--fx-c-617187:#4a5964;--fx-c-65768b:#4c5a65;--fx-c-cad4e0:#b8c4cb;--fx-c-dbe4ef:#c2ccd2;
+ --fx-c-f1f5fa:#e5eaed;--fx-c-e8eff7:#e2e9ed;--fx-c-f3f8fd:#e8edef;--fx-c-f7fbff:#edf0f1;--fx-c-f7f9fc:#e9eef0;
+ --fx-c-f4f9fd:#e8edef;--fx-c-f8fbff:#e8edef;--fx-c-eff5fa:#e5eaed;--fx-c-e5f0ff:#dce7ed;--fx-c-e9f2ff:#dce7ed;
+ --fx-c-e8f2ff:#dae5eb;--fx-c-dceafa:#dce6ed;--fx-c-e0eef8:#dfe8ec;--fx-c-dcecff:#d4e1e8;--fx-c-e7eef6:#e2e9ed;
+ --fx-c-125397:#31546b;--fx-c-104c93:#304f64;--fx-c-1762b0:#3b6178;--fx-c-164c81:#34596e;
+ --fx-c-fff9:#edf0f1ed;--fx-c-ffebea:#eaded9;--fx-c-a32626:#79382f;--fx-c-fff0ee:#ebe0dc;--fx-c-a72e2e:#79382f;
+ --fx-c-fde3e5:#ebdcda;--fx-c-8e2132:#763936;--fx-c-fff4dd:#ede6d4;
+ -webkit-tap-highlight-color:rgba(54,86,107,.20);accent-color:#3b6178;
+}
+:root[data-fx-theme=light][data-fx-design=terminal] #fxHeader{background:linear-gradient(118deg,#405765,#293e4b);border-bottom-color:#607783}
+:root[data-fx-theme=light][data-fx-design=terminal] #addSingle:not(:disabled){background:#3b6178;color:#fff}
+:root[data-fx-theme=light][data-fx-design=terminal] .fx-app-dock a[aria-current=location]{background:#cbdbe3;color:#264457!important}
+:root[data-fx-theme=light] :is(input,textarea)::placeholder{color:#576570;opacity:1}
+:root[data-fx-theme=light] #splitStatus.is-over-budget{--split-alert-bg:#ecdcd7;--split-alert-text:#74392e;--split-alert-edge:#b77d71}
 </style><script>(()=>{const root=document.documentElement,terminal=new URLSearchParams(location.search).get('design')!=='classic';if(terminal)root.dataset.fxDesign='terminal';try{const p=localStorage.getItem('fxRiskTheme');if(p==='dark'||p==='light'||p==='bunko')root.dataset.fxTheme=p;else if(terminal)root.dataset.fxTheme='dark';}catch{if(terminal)root.dataset.fxTheme='dark';}})();</script><script>(()=>{
  const key='fx-app-refresh-view-v1',isReload=performance.getEntriesByType('navigation')[0]?.type==='reload';
  let view=null;
@@ -2329,7 +2348,7 @@ $('export').onclick=()=>{save();const blob=new Blob([JSON.stringify({...state,_f
  const sidebar=document.getElementById('fxSidebar'),toggle=document.getElementById('fxMenuToggle'),close=document.getElementById('fxMenuClose'),main=document.querySelector('#fxLayout main');
  const wide=matchMedia('(min-width:960px)'),body=document.body;
  const root=document.documentElement,themeButtons=[...sidebar.querySelectorAll('[data-fx-theme-choice]')];
- const themeColors={light:'#14263e',bunko:'#514030',dark:'#111827'};
+ const themeColors={light:'#354d5c',bunko:'#514030',dark:'#111827'};
  function syncTheme(){
   const active=root.dataset.fxTheme||'light';
   for(const button of themeButtons)button.setAttribute('aria-pressed',String(button.dataset.fxThemeChoice===active));
