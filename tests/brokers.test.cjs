@@ -652,11 +652,11 @@ test('320px: Bunko theme can be selected and remembered without affecting trade 
   await choice('light').tap();
   assert.deepEqual(await getTheme(), { theme:'light', body:'rgb(223, 229, 232)' });
   await choice('bunko').tap();
-  assert.deepEqual(await getTheme(), { theme:'bunko', body:'rgb(251, 243, 227)' });
+  assert.deepEqual(await getTheme(), { theme:'bunko', body:'rgb(253, 248, 237)' });
   assert.equal(await choice('bunko').getAttribute('aria-pressed'), 'true');
   const saved = await page.evaluate(k => localStorage.getItem(k), stateKey);
   await page.reload();
-  assert.deepEqual(await getTheme(), { theme:'bunko', body:'rgb(251, 243, 227)' });
+  assert.deepEqual(await getTheme(), { theme:'bunko', body:'rgb(253, 248, 237)' });
   assert.equal(await page.evaluate(k => localStorage.getItem(k), stateKey), saved);
   await field(page, 'fxMenuToggle').tap();
   await choice('dark').tap();
