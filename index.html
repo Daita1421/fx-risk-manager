@@ -1495,8 +1495,7 @@ function renderReasonTags(){
   button.setAttribute('aria-pressed',String(reasonTagSelected(group,label)));
   button.onclick=()=>{
    selectReasonTag(group,label);
-   if(group==='cp'){closeReasonTagPanel();renderReasonTags();$('reasonTagCp').focus({preventScroll:true});}
-   else{button.setAttribute('aria-pressed',String(reasonTagSelected(group,label)));renderReasonTagSummary();}
+   finishReasonTagSelection(group);
   };
   return button;
  }));
@@ -1514,8 +1513,10 @@ function addReasonTag(){
  const label=existing??typed;
  if(!existing){reasonTagCatalog[group].push(label);reasonTagCatalogDirty=true;}
  if(!reasonTagSelected(group,label))selectReasonTag(group,label);
- if(group==='cp')closeReasonTagPanel();else showReasonTagInput(false);
- renderReasonTags();$(group==='cp'?'reasonTagCp':'reasonTagAdd').focus({preventScroll:true});
+ finishReasonTagSelection(group);
+}
+function finishReasonTagSelection(group){
+ closeReasonTagPanel();renderReasonTags();$(group==='cp'?'reasonTagCp':'reasonTagMove').focus({preventScroll:true});
 }
 $('reasonTagApply').onclick=addReasonTag;
 $('reasonTagName').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();addReasonTag();}});

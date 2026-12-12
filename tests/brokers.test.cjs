@@ -641,11 +641,13 @@ test('320px: entry classifications carry to history and review does not change t
   assert.equal(await value(page,'entryReasonText'),'当時のメモ');
   await field(page,'reasonTagCp').tap();await selectTag('ダブルトップ');
   await field(page,'reasonTagCp').tap();await selectTag('ダブルボトム');
-  await field(page,'reasonTagMove').tap();await selectTag('200SMA反発');await selectTag('水平線反発');
+  const closed=async()=>{assert.equal(await field(page,'reasonTagPanel').isVisible(),false);assert.equal(await field(page,'reasonTagMove').getAttribute('aria-expanded'),'false');};
+  await field(page,'reasonTagMove').tap();await selectTag('200SMA反発');await closed();
+  await field(page,'reasonTagMove').tap();await selectTag('水平線反発');await closed();
   assert.deepEqual(await picked('reasonPickedCp'),['ダブルボトム']);
   assert.deepEqual(await picked('reasonPickedMove'),['200SMA反発','水平線反発']);
   assert.ok(await field(page,'entryReasonDialog').evaluate(el=>el.scrollWidth===el.clientWidth));
-  await field(page,'reasonTagAdd').tap();await fill(page,'reasonTagName','独自の反発');await field(page,'reasonTagApply').tap();
+  await field(page,'reasonTagMove').tap();await field(page,'reasonTagAdd').tap();await fill(page,'reasonTagName','独自の反発');await field(page,'reasonTagApply').tap();await closed();
   await submit();
   const entryTags={cp:'ダブルボトム',move:['200SMA反発','水平線反発','独自の反発']};
   assert.deepEqual((await saved()).positions[0],{...trade,entryReasonTags:entryTags});
@@ -663,7 +665,8 @@ test('320px: entry classifications carry to history and review does not change t
   await review.evaluate(el=>{el.closest('details').open=true;});await clickCentered(review);
   assert.equal(await shown(page,'reasonTagLegend'),'振り返りの分類');
   assert.equal(await value(page,'entryReasonText'),'当時のメモ');
-  await field(page,'reasonTagMove').tap();await selectTag('水平線反発');
+  await field(page,'reasonTagMove').tap();await selectTag('水平線反発');await closed();
+  assert.deepEqual(await picked('reasonPickedMove'),['200SMA反発','独自の反発']);
   await fill(page,'afterCloseNote','決済後の気づき');await submit();
   const record=(await saved()).history[0];
   assert.deepEqual(record,{...original,afterCloseNote:'決済後の気づき',reviewReasonTags:{cp:'ダブルボトム',move:['200SMA反発','独自の反発']}});
