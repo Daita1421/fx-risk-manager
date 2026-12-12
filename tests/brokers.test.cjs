@@ -486,6 +486,12 @@ test('320px: chart stop copy sits left of TradingView and copies the current val
     assert.equal(await cardCopy.evaluate(el => getComputedStyle(el).borderTopWidth), '0px');
     assert.equal(await cardCopy.evaluate(el => getComputedStyle(el).backgroundColor), 'rgba(0, 0, 0, 0)');
     assert.ok((await cardCopy.boundingBox()).height >= 44);
+    const y = await page.evaluate(() => ['mt4TransferLot','mt4TransferStop'].map(id => {
+      const range = document.createRange();
+      range.selectNodeContents(document.getElementById(id));
+      return range.getBoundingClientRect().top;
+    }));
+    assert.ok(Math.abs(y[0] - y[1]) <= 1, 'lot and stop-price text should share a baseline: ' + y.join(', '));
     await cardCopy.locator('#mt4TransferStop').tap();
     await waitText(page,'copyStopStatus','149.375');
     assert.equal(await page.evaluate(()=>navigator.clipboard.readText()),'149.375');
