@@ -6,6 +6,10 @@
 #reverseSection #reverseLot{display:flex;align-items:center;padding:0 10px;border:1px solid var(--fx-c-cfdbea,#cfdbea);border-radius:9px;background:var(--fx-surface,white);font-size:16px;font-weight:700}
 #reverseSection .reverse-allowance-actions{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:7px 0 10px}
 #reverseSection #reverseUseAllowance{font-size:12px;padding:6px 10px;min-height:36px}
+
+.stop-planner #lossMark.over-budget{--line:#c51632;box-shadow:0 -1px 0 var(--line),0 1px 0 var(--line)}
+[data-fx-theme=dark] .stop-planner #lossMark.over-budget{--line:#ff556d}
+#lossMark.over-budget .stop-distance{background:rgba(249,224,228,.80);color:#641126;box-shadow:inset 0 0 0 1px rgba(237,171,182,.60);border-radius:6px;padding:3px 7px}
 </style><style>
 .stop-method{margin:14px 0}
 .stop-method h3{margin:0 0 8px;font-size:1rem}
@@ -970,6 +974,16 @@ function updateReverseAmount(event){
  refresh();applyReverseStop();
 }
 for(const event of ['input','change','compositionend'])$('reverseYen').addEventListener(event,updateReverseAmount);
+const reverseAmountField=$('reverseYen');
+let selectReverseOnClick=false;
+reverseAmountField.addEventListener('focus',()=>reverseAmountField.select());
+reverseAmountField.addEventListener('pointerdown',()=>{selectReverseOnClick=document.activeElement!==reverseAmountField;});
+reverseAmountField.addEventListener('pointercancel',()=>{selectReverseOnClick=false;});
+reverseAmountField.addEventListener('click',()=>{
+ if(selectReverseOnClick){selectReverseOnClick=false;reverseAmountField.select();}
+});
+reverseAmountField.addEventListener('blur',()=>{selectReverseOnClick=false;});
+
 $('reverseUseAllowance').addEventListener('click',()=>{
  if(!Number.isFinite(reverseAllowance))return;
  reverseManual=false;reverseArmed=true;
@@ -1282,6 +1296,7 @@ let calc=null;function refresh(persist=true){if(persist&&!save())return false;co
   qty=lots*100000;loss=qty*Math.abs(entry-stop)*fx;diff=Math.max(0,allow-loss);
  }
  const overBudget=manualValid&&Number.isFinite(loss)&&loss-allow>Math.max(1,Math.abs(allow))*1e-10;
+ $('lossOut').dataset.overBudget=String(overBudget);
  if(overBudget)message='入力したロットの想定損失（'+money(loss)+'）は、設定した許容額（'+money(allow)+'）を超えています。';
 syncReverseAllowance(allow);
  const budgetField=$('reverseYen'), budget=readReverseYen();
@@ -1445,6 +1460,7 @@ function renderSplit(){
    $('splitLoss'+i).textContent=result?money(result.risk):'—';
  }
  c.splits=complete?rows:[];
+ $('splitLossTotal').dataset.overBudget=String(full&&over);
  $('addSplit').disabled=!complete;
  $('splitLotTotal').textContent=byLot?(planOK?num(desired/100)+' lot':'—'):(rows.length?num(totalLot/100)+' lot':'—');
  $('splitLossTotal').dataset.full=String(full);
@@ -2040,6 +2056,8 @@ $('export').onclick=()=>{save();const blob=new Blob([JSON.stringify({...state,_f
     handle.hidden=handle.disabled=!hasLine;
     $('entryMark').hidden=$('lossMark').hidden=!hasLine;
     $('showStopLine').hidden=true;
+    const over=actual&&$(m.split?'splitLossTotal':'lossOut').dataset.overBudget==='true';
+    $('lossMark').classList.toggle('over-budget',over);
     $('stopPlannerHint').textContent=!hasLine?(!sideSelected?'損切りラインを動かすには売買方向を選択してください。':(m.split?'損切りラインを動かすには分割1回目の建値を入力してください。':'損切りラインを動かすにはエントリー価格を入力してください。')):actual?
       '':
       '点線は仮の位置。つまみを動かすと価格に反映されます。';
@@ -2081,7 +2099,10 @@ $('export').onclick=()=>{save();const blob=new Blob([JSON.stringify({...state,_f
     const pipsLabel=$('stopLinePips'), stopReadout=pipsLabel.parentElement;
     pipsLabel.textContent=(Math.abs(m.entry-displayed)/m.pip).toFixed(1)+' pips';
     const chartLoss=actual?(m.split?($('splitLossTotal').dataset.full!=='true'?'—':$('splitLossTotal').textContent):$('lossOut').textContent):'—';
-    $('stopLineLoss').textContent=chartLoss;
+    const amount=$('stopLineLoss');
+    amount.textContent=chartLoss;
+    if(over)amount.setAttribute('aria-label',chartLoss+'、許容額超過');
+    else amount.removeAttribute('aria-label');
     const near=Math.abs(ay-by)<18;
     $('entryMark').firstElementChild.style.top=near?(by>ay?'-9px':'9px'):'0';
     $('lossMark').firstElementChild.style.top=near?(by>ay?'9px':'-9px'):'0';
