@@ -217,6 +217,11 @@ button.stop-tv-link{width:auto;background:var(--fx-surface,white);color:inherit}
 .entry-reason-dialog h2{margin:0 0 6px;color:var(--fx-c-143d5e,#143d5e)}.entry-reason-dialog textarea{width:100%;min-height:10rem;resize:vertical;font:inherit;font-size:16px;padding:10px;border:1px solid var(--fx-c-98b4cb,#98b4cb);border-radius:8px;box-sizing:border-box;color:var(--fx-c-17374d,#17374d);background:var(--fx-surface,#fff)}
 .entry-reason-dialog .row{justify-content:flex-end}.entry-reason-dialog .row button{flex:0 1 auto;width:auto;min-height:42px}
 .entry-reason-dialog [hidden]{display:none!important}
+.reason-tags{margin:.85rem 0;min-width:0}.reason-tag-buttons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.reason-tags button{margin:0;min-height:42px;font-size:.86rem;padding:7px;overflow-wrap:anywhere}
+.reason-tags button[aria-expanded=true],.reason-tags button[aria-pressed=true]{background:#23527f;color:#fff;border-color:#74a7d6}
+.reason-tag-summary{display:grid;gap:5px;margin:8px 0;font-size:.85rem}.reason-tag-summary>div{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:start;gap:9px}
+.reason-tag-summary ul{list-style:none;margin:0;padding:0;display:grid;gap:4px;font-weight:700;text-align:right;overflow-wrap:anywhere}.reason-tag-panel{padding:10px;border:1px solid var(--fx-c-bfd6e6,#bfd6e6);border-radius:8px}.reason-tag-choices{display:grid;gap:6px;margin:8px 0}
+.reason-tag-choices button{text-align:left}.reason-tag-choices button[aria-pressed=true]::after{content:"✓";float:right}
 #entryReasonText:read-only{min-height:0;height:5rem;resize:vertical}
 #afterCloseNoteField{margin:.85rem 0}
 #afterCloseNote{min-height:7rem}
@@ -582,6 +587,12 @@ html:has(#fxCalPopup[open]){overflow:hidden}
 </div></details>
 <details class="fx-menu-target card fold" id="historySettings"><summary>決済履歴・口座資金の自動更新</summary><div class="fold-body"><p class="note">保有ポジションを決済した場合は、上の「保有ポジション」にある「決済して履歴に登録」を使ってください。エントリー詳細も一緒に記録されます。</p><details class="item" id="manualHistory"><summary style="cursor:pointer;font-weight:700;color:#16436d">過去の未登録取引を追加</summary><p class="warn">⚠ 保有ポジションから決済登録した取引は、ここで再登録しないでください。二重登録すると口座資金が誤って増減します。</p><div class="grid"><div class="field"><label>決済日</label><input id="closeDate" type="date"></div><div class="field"><label for="pnl">売買損益（円・スワップを除く）</label><input id="pnl" type="number" step="any" placeholder="例 -2500"></div><div class="field"><label for="historySwap">スワップ（円・任意）</label><input id="historySwap" type="number" step="any" placeholder="例 -150"></div></div><p class="note">受取はプラス、支払いはマイナス。スワップなしは空欄でOK。合計を残高に反映します。</p><div class="field"><label>メモ</label><input id="memo" placeholder="任意"></div><button id="addHistory">未登録取引の損益を追加</button></details><div class="grid"><div class="metric"><small>更新後の現金残高</small><strong id="historyBalance">—</strong></div><div class="metric"><small>累計確定損益</small><strong id="historyTotal">—</strong></div></div><div class="metric" style="margin-top:10px"><small>更新後のトレード用資金（現金＋クレジット）</small><strong id="historyTradingBalance">—</strong></div><p class="note">履歴をタップすると取引の詳細を確認できます。履歴の「決済後」は現金・クレジット・合計資金をそれぞれ表示します。過去の取引・クレジット変更は日付順に再計算します。</p><div id="history"></div><div class="row fx-menu-target" id="backupSection"><button id="export" class="secondary">選択中の業者をJSONでバックアップ</button><button id="importBtn" class="secondary">バックアップを復元</button></div><input id="importFile" class="hidden" type="file" accept="application/json,.json"><p class="note">バックアップと復元は選択中の業者だけが対象です。履歴と設定はブラウザのローカル保存です。端末間で自動同期されません。ブラウザデータ削除や端末変更に備えてバックアップしてください。</p></div></details><nav id="fxAppDock" class="fx-app-dock" aria-label="取引画面に移動"><a href="#entrySection"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-8-8v16"/></svg><span>エントリー</span></a><a href="#stopMethodSection"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6zM9 12h6"/></svg><span>損切り</span></a><button id="fxDockTradingView" type="button" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19h18M5 14l4-4 4 2 5-6m-3 0h3v3"/></svg><span>チャート</span></button><a href="#positionSettings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16v12H4zM8 8V5h8v3M4 13h16"/></svg><span>保有</span></a><a href="#historySettings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5a7 7 0 1 1-7 7m0 0V8m0 4h4m3-3v4l3 2"/></svg><span>履歴</span></a></nav></main></div><dialog id="entryReasonDialog" class="entry-reason-dialog" aria-labelledby="entryReasonTitle">
 <form id="entryReasonForm"><h2 id="entryReasonTitle">エントリー根拠</h2><p id="entryReasonContext" class="note"></p>
+<fieldset id="reasonTags" class="reason-tags"><legend id="reasonTagLegend">エントリー根拠の分類</legend>
+<div class="reason-tag-buttons"><button type="button" class="secondary" id="reasonTagCp" aria-expanded="false" aria-controls="reasonTagPanel">チャートパターン</button><button type="button" class="secondary" id="reasonTagMove" aria-expanded="false" aria-controls="reasonTagPanel">反発・値動き</button></div>
+<div class="reason-tag-summary" aria-live="polite"><div><span>チャートパターン</span><ul id="reasonPickedCp" aria-label="選択済みのチャートパターン"></ul></div><div><span>反発・値動き</span><ul id="reasonPickedMove" aria-label="選択済みの反発・値動き"></ul></div></div>
+<div id="reasonTagPanel" class="reason-tag-panel" hidden><p id="reasonTagHint" class="note"></p><div id="reasonTagChoices" class="reason-tag-choices" role="group" aria-label="分類候補"></div><button type="button" class="secondary" id="reasonTagAdd" aria-expanded="false" aria-controls="reasonTagNewRow">＋ 候補を追加</button>
+<div id="reasonTagNewRow" hidden><label for="reasonTagName">候補の名前</label><input type="text" id="reasonTagName" maxlength="36" autocomplete="off"><button type="button" id="reasonTagApply">追加して選択</button><p class="err" role="alert" id="reasonTagError"></p></div></div>
+</fieldset>
 <label for="entryReasonText">エントリーした理由</label><textarea id="entryReasonText" rows="7" placeholder="エントリー根拠は記録されていません。" autofocus></textarea>
 <p class="note" id="entryReasonHint">保存した根拠は決済後も履歴から確認できます。</p>
 <div class="field" id="afterCloseNoteField" hidden><label for="afterCloseNote">決済後の気づき</label><textarea id="afterCloseNote" rows="5" placeholder="あとから気づいたことをここに"></textarea></div>
@@ -1300,6 +1311,89 @@ function entryReason(p){const value=typeof p?.entryReason==='string'?p.entryReas
 let reasoningPositionId=null,reasonHistoryId=null;
 const reasonDialog=$('entryReasonDialog'),reasonField=$('entryReasonText'),reasonExample=reasonField.placeholder;
 const afterCloseNoteField=$('afterCloseNote'),reasonSave=$('entryReasonSave');
+const reasonTagDefaults={cp:['ダブルボトム','ダブルトップ'],move:['200SMA反発','水平線反発','直近高値の上抜け']};
+const reasonTagKey=x=>x.normalize('NFKC').replace(/\s+/g,' ').trim().toLowerCase();
+function reasonTagList(list){
+ const unique=new Map();
+ for(const raw of Array.isArray(list)?list:[]){
+  if(typeof raw!=='string')continue;
+  const val=raw.trim().replace(/\s+/g,' '),key=reasonTagKey(val);
+  if(key&&val.length<=36&&!unique.has(key))unique.set(key,val);
+ }
+ return [...unique.values()];
+}
+function reasonTagSelection(raw){return {cp:reasonTagList([raw?.cp])[0]??null,move:reasonTagList(raw?.move)};}
+function hasReasonTags(raw){const {cp,move}=reasonTagSelection(raw);return !!cp||move.length>0;}
+let reasonTagDraft,reasonTagCatalog,reasonTagOriginal,reasonTagGroup=null,reasonTagCatalogDirty=false;
+function openReasonTags(review,original,reviewTags){
+ reasonTagOriginal=reasonTagSelection(original);
+ reasonTagDraft=reasonTagSelection(reviewTags??original);
+ reasonTagCatalog={cp:reasonTagList(state.reasonTagCatalog?.cp),move:reasonTagList(state.reasonTagCatalog?.move)};
+ reasonTagCatalogDirty=false;
+ $('reasonTagLegend').textContent=review?'振り返りの分類':'エントリー根拠の分類';
+ closeReasonTagPanel();renderReasonTags();
+}
+function closeReasonTagPanel(){
+ reasonTagGroup=null;showReasonTagInput(false);
+}
+function showReasonTagInput(open){
+ $('reasonTagNewRow').hidden=!open;
+ $('reasonTagAdd').setAttribute('aria-expanded',String(open));
+ $('reasonTagName').value='';$('reasonTagError').textContent='';
+ if(open)$('reasonTagName').focus();
+}
+function renderReasonTagSummary(){
+ for(const [id,values] of [['reasonPickedCp',reasonTagDraft.cp?[reasonTagDraft.cp]:[]],['reasonPickedMove',reasonTagDraft.move]]){
+  $(id).replaceChildren(...(values.length?values:['未選択']).map(value=>{const row=document.createElement('li');row.textContent=value;return row;}));
+ }
+}
+function reasonTagSelected(group,label){
+ const labels=group==='cp'?[reasonTagDraft.cp]:reasonTagDraft.move;
+ return labels.some(value=>value&&reasonTagKey(value)===reasonTagKey(label));
+}
+function selectReasonTag(group,label){
+ if(group==='cp'){reasonTagDraft.cp=label;return;}
+ if(reasonTagSelected(group,label))reasonTagDraft.move=reasonTagDraft.move.filter(value=>reasonTagKey(value)!==reasonTagKey(label));
+ else reasonTagDraft.move.push(label);
+}
+function renderReasonTags(){
+ renderReasonTagSummary();
+ for(const [id,group] of [['reasonTagCp','cp'],['reasonTagMove','move']])$(id).setAttribute('aria-expanded',String(group===reasonTagGroup));
+ $('reasonTagPanel').hidden=!reasonTagGroup;
+ if(!reasonTagGroup){$('reasonTagChoices').replaceChildren();return;}
+ const group=reasonTagGroup;
+ $('reasonTagHint').textContent=group==='cp'?'1つ選べます。':'複数選択可。選んだ項目をもう一度押すと外せます。';
+ const list=reasonTagList([...reasonTagDefaults[group],...reasonTagCatalog[group],...([reasonTagOriginal[group],reasonTagDraft[group]].flat())]);
+ $('reasonTagChoices').replaceChildren(...list.map(label=>{
+  const button=document.createElement('button');
+  button.type='button';button.className='secondary';button.textContent=label;button.setAttribute('aria-label',label);
+  button.setAttribute('aria-pressed',String(reasonTagSelected(group,label)));
+  button.onclick=()=>{
+   selectReasonTag(group,label);
+   if(group==='cp'){closeReasonTagPanel();renderReasonTags();$('reasonTagCp').focus({preventScroll:true});}
+   else{button.setAttribute('aria-pressed',String(reasonTagSelected(group,label)));renderReasonTagSummary();}
+  };
+  return button;
+ }));
+}
+for(const [id,group] of [['reasonTagCp','cp'],['reasonTagMove','move']])$(id).onclick=()=>{
+ const next=reasonTagGroup===group?null:group;closeReasonTagPanel();reasonTagGroup=next;renderReasonTags();
+};
+$('reasonTagAdd').onclick=()=>showReasonTagInput($('reasonTagNewRow').hidden);
+function addReasonTag(){
+ if(!reasonTagGroup)return;
+ const typed=$('reasonTagName').value.trim().replace(/\s+/g,' ');
+ if(!typed||typed.length>36){$('reasonTagError').textContent='名前を1〜36文字で入力してください。';return;}
+ const group=reasonTagGroup;
+ const existing=reasonTagList([...reasonTagDefaults[group],...reasonTagCatalog[group],...([reasonTagOriginal[group],reasonTagDraft[group]].flat())]).find(value=>reasonTagKey(value)===reasonTagKey(typed));
+ const label=existing??typed;
+ if(!existing){reasonTagCatalog[group].push(label);reasonTagCatalogDirty=true;}
+ if(!reasonTagSelected(group,label))selectReasonTag(group,label);
+ if(group==='cp')closeReasonTagPanel();else showReasonTagInput(false);
+ renderReasonTags();$(group==='cp'?'reasonTagCp':'reasonTagAdd').focus({preventScroll:true});
+}
+$('reasonTagApply').onclick=addReasonTag;
+$('reasonTagName').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();addReasonTag();}});
 function afterCloseNote(h){return typeof h?.afterCloseNote==='string'?h.afterCloseNote.trim():'';}
 function setEntryReasonMode(review){
  reasonField.readOnly=review;
@@ -1318,6 +1412,7 @@ function viewHistoryReason(id){
  $('entryReasonContext').textContent=(h.date||'日付不明')+' 決済'+(p?' ／ '+p.pair+' ／ '+(p.side==='buy'?'買い':p.side==='sell'?'売り':'方向未設定')+' ／ '+num(n(p.lot))+' lot':'');
  reasonField.value=entryReason(p);
  afterCloseNoteField.value=afterCloseNote(h);
+ openReasonTags(true,p?.entryReasonTags,h.reviewReasonTags);
  reasonDialog.showModal();
  $('entryReasonCancel').focus();
 }
@@ -1329,6 +1424,7 @@ function openEntryReason(id){
  $('entryReasonContext').textContent=p.pair+' ／ '+(p.side==='buy'?'買い':p.side==='sell'?'売り':'方向未設定')+' ／ '+num(n(p.lot))+' lot ／ 建値 '+p.entry;
  $('entryReasonError').textContent='';
  reasonField.value=entryReason(p);
+ openReasonTags(false,p.entryReasonTags);
  reasonDialog.showModal();
  reasonField.focus();
 }
@@ -1343,39 +1439,40 @@ reasonDialog.addEventListener('close',()=>{
 $('entryReasonForm').onsubmit=async e=>{
  e.preventDefault();
  if(reasonSave.disabled)return;
- if(reasonHistoryId!==null){
-  const id=reasonHistoryId,h=state.history.find(item=>item.id===id);
-  const error=$('entryReasonError');
-  if(!h){error.textContent='この決済履歴は見つかりません。';return;}
-  const before=h.afterCloseNote,value=afterCloseNoteField.value.trim(),epoch=saveEpoch;
-  const wasReadOnly=afterCloseNoteField.readOnly;
-  error.textContent='';
-  reasonSave.disabled=true;afterCloseNoteField.readOnly=true;
-  let saved=false;
-  try{
-   if(value)h.afterCloseNote=value;else delete h.afterCloseNote;
-   saved=save()&&await saveConfirmed()&&epoch===saveEpoch;
-  }catch{/* Keep the typed note visible on failure. */}
-  finally{reasonSave.disabled=false;afterCloseNoteField.readOnly=wasReadOnly;}
-  if(!saved){
-   if(before===undefined)delete h.afterCloseNote;else h.afterCloseNote=before;
-   error.textContent='保存できませんでした。入力を確認して再度お試しください。';
-   return;
-  }
-  const button=[...$('history').querySelectorAll('[data-history-reason]')].find(b=>b.dataset.historyReason===id);
-  if(button){
-   button.dataset.hasNote=String(!!(entryReason(h.trade)||value));
-   button.textContent='エントリー根拠・振り返り'+(value?' ✓':'');
-  }
-  reasonDialog.close();
-  return;
+ if(!$('reasonTagNewRow').hidden&&$('reasonTagName').value.trim()){
+  $('reasonTagError').textContent='先に「追加して選択」を押してください。';return;
  }
- const p=state.positions.find(item=>item.id===reasoningPositionId);
- if(!p){$('entryReasonError').textContent='このポジションは見つかりません。';return;}
- const before=p.entryReason,value=entryReason({entryReason:reasonField.value});
- if(value)p.entryReason=value;else delete p.entryReason;
- try{save();}catch{if(before===undefined)delete p.entryReason;else p.entryReason=before;$('entryReasonError').textContent='保存できませんでした。入力は残しています。';return;}
- renderPositions();reasonDialog.close();
+ const review=reasonHistoryId!==null,id=review?reasonHistoryId:reasoningPositionId;
+ const record=(review?state.history:state.positions).find(item=>item.id===id),error=$('entryReasonError');
+ if(!record){error.textContent=review?'この決済履歴は見つかりません。':'このポジションは見つかりません。';return;}
+ const tagField=review?'reviewReasonTags':'entryReasonTags',noteField=review?'afterCloseNote':'entryReason';
+ const noteInput=review?afterCloseNoteField:reasonField;
+ const value=review?noteInput.value.trim():entryReason({entryReason:noteInput.value});
+ const priorState=state,epoch=saveEpoch,wasReadOnly=noteInput.readOnly;
+ const beforeTags=record[tagField],beforeNote=record[noteField],beforeCatalog=state.reasonTagCatalog;
+ const priorSelection=reasonTagSelection(beforeTags??(review?record.trade?.entryReasonTags:null));
+ const changed=JSON.stringify(priorSelection)!==JSON.stringify(reasonTagDraft);
+ const put=(target,field,data)=>{if(data===undefined)delete target[field];else target[field]=data;};
+ const summaryWasOpen=review?[...$('history').querySelectorAll('[data-history-reason]')].find(button=>button.dataset.historyReason===id):null;
+ error.textContent='';reasonSave.disabled=true;noteInput.readOnly=true;$('reasonTags').disabled=true;
+ let saved=false;
+ try{
+  put(record,noteField,value||undefined);
+  if(changed)record[tagField]=reasonTagDraft;
+  if(reasonTagCatalogDirty)state.reasonTagCatalog=reasonTagCatalog;
+  saved=save()&&await saveConfirmed()&&epoch===saveEpoch;
+ }catch{/* Keep the draft visible. */}
+ finally{reasonSave.disabled=false;noteInput.readOnly=wasReadOnly;$('reasonTags').disabled=false;}
+ if(!saved){
+  if(state===priorState){put(record,tagField,beforeTags);put(record,noteField,beforeNote);put(state,'reasonTagCatalog',beforeCatalog);}
+  error.textContent='保存できませんでした。入力を確認して再度お試しください。';return;
+ }
+ if(review&&summaryWasOpen){
+  const hasReview=!!value||hasReasonTags(record.reviewReasonTags);
+  summaryWasOpen.dataset.hasNote=String(!!entryReason(record.trade)||hasReasonTags(record.trade?.entryReasonTags)||hasReview);
+  summaryWasOpen.textContent='エントリー根拠・振り返り'+(hasReview?' ✓':'');
+ }else if(!review)renderPositions();
+ reasonDialog.close();
 };
 function renderPositions(){
  const items=state.positions;
@@ -1389,7 +1486,7 @@ function renderPositions(){
   <header class="position-head"><h3>${esc(p.pair)}</h3><span class="position-side ${dirClass}">${dir}</span><strong class="position-lot">${num(n(p.lot))} lot</strong></header>
   <dl class="position-metrics"><div><dt>建値</dt><dd>${esc(p.entry)}</dd></div><div><dt>損切り価格</dt><dd>${esc(p.stop)}</dd></div><div class="position-loss"><dt>想定損失</dt><dd>${money(n(p.risk))}</dd></div></dl>
   <p class="note position-risk-rate">登録時の損失許容率：${rate}</p>
-  <div class="position-reason"><button type="button" data-entry-reason="${esc(p.id)}" data-has-note="${!!entryReason(p)}">エントリー根拠${entryReason(p)?' ✓':' ＋'}</button></div>
+  <div class="position-reason"><button type="button" data-entry-reason="${esc(p.id)}" data-has-note="${!!entryReason(p)||hasReasonTags(p.entryReasonTags)}">エントリー根拠${entryReason(p)||hasReasonTags(p.entryReasonTags)?' ✓':' ＋'}</button></div>
   <div class="position-actions"><button type="button" class="secondary" data-close="${esc(p.id)}">決済して履歴に登録</button><button type="button" class="position-remove" data-remove="${esc(p.id)}">登録削除</button></div>
   </article>`;
  }).join(''):'<p class="note">保有ポジションはまだありません。</p>';
@@ -1424,7 +1521,7 @@ $('closeTradeForm').onsubmit=async e=>{
  state.history.push({id:crypto.randomUUID(),ledgerOrder:nextLedgerOrder(),date,...amounts,memo:note||p.pair+' '+num(n(p.lot))+' lot 決済',trade:{...p}});
  state.positions=state.positions.filter(x=>x.id!==p.id);if(refresh()&&await saveConfirmed())closeTradeDialog.close();
 };
-function renderHistory(){const total=state.history.reduce((a,h)=>a+n(h.pnl),0),account=ledger();$('historyBalance').textContent=money(account.cash);$('historyTradingBalance').textContent=money(account.total);$('historyTotal').textContent=money(total);const sorted=state.history.map((h,i)=>({...h,_index:i})).sort((a,b)=>String(a.date||'').localeCompare(String(b.date||''))||a._index-b._index);const balances=account.snapshots;$('history').innerHTML=state.history.length?sorted.reverse().map(h=>{const p=h.trade;return `<details class="item"><summary><b>${esc(h.date||'日付不明')}</b>　${money(n(h.pnl))}　<small>決済後 現金 ${money(balances[h.id]?.cash)} ／ クレジット ${money(balances[h.id]?.credit)} ／ 合計 ${money(balances[h.id]?.total)}</small>${p?'　'+esc(p.pair):''}</summary><div style="padding-top:10px">${Number.isFinite(h.tradePnl)&&Number.isFinite(h.swap)?`<p class="small">売買損益：${money(h.tradePnl)} ／ スワップ：${money(h.swap)}<br><b>合計確定損益：${money(n(h.pnl))}</b></p>`:'' }<p class="small">メモ：${esc(h.memo||'なし')}</p>${p?`<p class="small">通貨ペア：${esc(p.pair)} ／ ${p.side==='buy'?'買い':'売り'}<br>エントリー価格：${esc(p.entry)} ／ 損切り価格：${esc(p.stop)}<br>ロット数：${num(n(p.lot))} lot ／ 通貨数量：${num(n(p.lot)*100000,0)}<br>登録時の許容損失率：${p.riskPct==null?'不明':esc(p.riskPct)+'%'}<br>登録時の想定損失：${money(n(p.risk))}<br>登録時の円換算レート：${String(p.pair||'').split('/')[1]==='JPY'?'-':num(n(p.fx),5)}</p>`:'<p class="small">手動登録のため、エントリー詳細は記録されていません。</p>'}<div class="position-reason"><button type="button" data-history-reason="${esc(h.id)}" data-has-note="${!!(entryReason(p)||afterCloseNote(h))}">エントリー根拠・振り返り${afterCloseNote(h)?' ✓':''}</button></div><button class="danger" data-history="${esc(h.id)}">履歴を削除</button></div></details>`}).join(''):'<p class="note">決済履歴はまだありません。</p>'}
+function renderHistory(){const total=state.history.reduce((a,h)=>a+n(h.pnl),0),account=ledger();$('historyBalance').textContent=money(account.cash);$('historyTradingBalance').textContent=money(account.total);$('historyTotal').textContent=money(total);const sorted=state.history.map((h,i)=>({...h,_index:i})).sort((a,b)=>String(a.date||'').localeCompare(String(b.date||''))||a._index-b._index);const balances=account.snapshots;$('history').innerHTML=state.history.length?sorted.reverse().map(h=>{const p=h.trade;return `<details class="item"><summary><b>${esc(h.date||'日付不明')}</b>　${money(n(h.pnl))}　<small>決済後 現金 ${money(balances[h.id]?.cash)} ／ クレジット ${money(balances[h.id]?.credit)} ／ 合計 ${money(balances[h.id]?.total)}</small>${p?'　'+esc(p.pair):''}</summary><div style="padding-top:10px">${Number.isFinite(h.tradePnl)&&Number.isFinite(h.swap)?`<p class="small">売買損益：${money(h.tradePnl)} ／ スワップ：${money(h.swap)}<br><b>合計確定損益：${money(n(h.pnl))}</b></p>`:'' }<p class="small">メモ：${esc(h.memo||'なし')}</p>${p?`<p class="small">通貨ペア：${esc(p.pair)} ／ ${p.side==='buy'?'買い':'売り'}<br>エントリー価格：${esc(p.entry)} ／ 損切り価格：${esc(p.stop)}<br>ロット数：${num(n(p.lot))} lot ／ 通貨数量：${num(n(p.lot)*100000,0)}<br>登録時の許容損失率：${p.riskPct==null?'不明':esc(p.riskPct)+'%'}<br>登録時の想定損失：${money(n(p.risk))}<br>登録時の円換算レート：${String(p.pair||'').split('/')[1]==='JPY'?'-':num(n(p.fx),5)}</p>`:'<p class="small">手動登録のため、エントリー詳細は記録されていません。</p>'}<div class="position-reason"><button type="button" data-history-reason="${esc(h.id)}" data-has-note="${!!(entryReason(p)||afterCloseNote(h)||hasReasonTags(p?.entryReasonTags)||hasReasonTags(h.reviewReasonTags))}">エントリー根拠・振り返り${afterCloseNote(h)||hasReasonTags(h.reviewReasonTags)?' ✓':''}</button></div><button class="danger" data-history="${esc(h.id)}">履歴を削除</button></div></details>`}).join(''):'<p class="note">決済履歴はまだありません。</p>'}
 function clearNewEntry(){resetReverseAmount();['entry','stop','fx','entryLot','marginEquity','marginUsed','split1','split2','split3'].forEach(id=>$(id).value='');$('fxStatus').textContent='新規エントリー用に入力欄をクリアしました。';}
 async function addPosition(entry,lot){const c=calc;if(!c.ready||!Number.isFinite(lot)||lot<.01)return;state.positions.push({id:crypto.randomUUID(),entryDay:fxJapanDay(),pair:$('pair').value,side:c.side,entry,stop:c.stop,fx:c.fx,lot,riskPct:n($('risk').value),risk:lot*100000*Math.abs(entry-c.stop)*c.fx});clearNewEntry();return refresh()&&await saveConfirmed()}
 $('addCredit').onclick=()=>{const value=n($('creditAmount').value),date=$('creditDate').value,type=$('creditType').value;if(!valid($('creditAmount').value)||!Number.isInteger(value)||value<=0||!date)return alert('日付と1円以上の整数額を入力してください。');const delta=type==='subtract'?-value:value;const current=ledger().credit;if(current+delta<0)return alert('クレジット残高がマイナスになる減額はできません。');state.creditHistory.push({id:crypto.randomUUID(),ledgerOrder:nextLedgerOrder(),date,amount:delta,memo:$('creditMemo').value});$('creditAmount').value='';$('creditMemo').value='';$('creditEditor').open=false;refresh()};$('creditHistory').onclick=e=>{const el=e.target.closest('[data-credit-delete]');if(!el)return;const row=state.creditHistory.find(h=>h.id===el.dataset.creditDelete);if(!row)return;const current=ledger().credit;if(current-n(row.amount)<0)return alert('この追加を取り消すとクレジットがマイナスになります。先に後続の減額を取り消してください。');if(confirm('このクレジット変更履歴を取り消しますか？')){state.creditHistory=state.creditHistory.filter(h=>h.id!==row.id);refresh()}};$('addSingle').onclick=async()=>{if(!calc.ready||!Number.isFinite(calc.lots)||calc.lots<.01||!Number.isFinite(calc.loss))return alert('計算条件と使用ロットを確認してください。');if(calc.overBudget&&!confirm('想定損失が設定した許容額を超えています。ツールに記録しますか？（実際の発注は行いません）'))return;if(!await addPosition(calc.entry,calc.lots))return;$('entrySaved').textContent='保有ポジションに記録しました。続けて次のエントリーを入力できます。'};$('addSplit').onclick=async()=>{
