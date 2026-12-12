@@ -586,7 +586,7 @@ html:has(#fxCalPopup[open]){overflow:hidden}
 <div class="field"><label for="closeTradeMemo">振り返りメモ（任意）</label><input id="closeTradeMemo"></div>
 <p class="err" id="closeTradeError" role="alert"></p>
 <div class="row"><button type="button" class="secondary" id="closeTradeCancel">キャンセル</button><button type="submit">決済を記録</button></div></form></dialog><script>
-(()=>{'use strict';const $=id=>document.getElementById(id),cur=['EUR','GBP','AUD','NZD','USD','CAD','CHF','JPY'],pairs=[];for(let i=0;i<cur.length;i++)for(let j=i+1;j<cur.length;j++)pairs.push(cur[i]+'/'+cur[j]);$('pair').innerHTML=pairs.map(p=>`<option>${p}</option>`).join('');$('risk').innerHTML=Array.from({length:9},(_,i)=>`<option value="${10+i*5}">${10+i*5}%</option>`).join('')+'<option value="custom">細かく設定…</option>';
+(()=>{'use strict';const $=id=>document.getElementById(id),cur=['EUR','GBP','AUD','NZD','USD','CAD','CHF','JPY'],pairs=[];for(let i=0;i<cur.length;i++)for(let j=i+1;j<cur.length;j++)pairs.push(cur[i]+'/'+cur[j]);$('pair').innerHTML=pairs.map(p=>`<option>${p}</option>`).join('');$('risk').innerHTML=Array.from({length:9},(_,i)=>`<option value="${10+i*5}">${10+i*5}%</option>`).join('')+'<option value="custom">詳細設定</option>';
 const legacyKey='fx_risk_manager_official_v1', brokerListKey='fxrisk_broker_profiles_v1', brokerLastKey='fxrisk_broker_last_v1';
 const legacyProfile={id:'original',name:'これまでのデータ'};
 function readPreferences(k){try{return localStorage.getItem(k);}catch{return null;}}
