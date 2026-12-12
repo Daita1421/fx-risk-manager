@@ -1417,7 +1417,7 @@ function splitWeightSliderMax(i,autoThird){
  if(!autoThird)return 100;
  const other=$('weight'+(i===1?2:1));
  const total=other.validity.valid&&valid(other.value)?Math.max(0,n(other.value)):0;
- return Math.max(1,Math.min(99,Math.floor(99.9999999-total)));
+ return Math.max(0,Math.min(99,Math.floor(99.9999999-total)));
 }
 function syncSplitWeightSliders(count,autoThird){
  for(let i=1;i<=3;i++){
@@ -1425,7 +1425,7 @@ function syncSplitWeightSliders(count,autoThird){
   const hidden=i>count||(i===3&&autoThird);
   row.hidden=hidden;range.disabled=hidden;
   if(hidden)continue;
-  const max=splitWeightSliderMax(i,autoThird);
+  const max=autoThird?99:100;
   if(n(range.max)!==max)range.max=String(max);
   const value=valid(field.value)?Math.min(max,Math.max(1,Math.round(n(field.value)))):1;
   if(n(range.value)!==value)range.value=String(value);
@@ -1434,8 +1434,14 @@ function syncSplitWeightSliders(count,autoThird){
 }
 for(let i=1;i<=3;i++)$('weightSlider'+i).addEventListener('input',event=>{
  const range=event.currentTarget, field=$('weight'+i);
- if(range.disabled||field.value===range.value)return;
- field.value=range.value;
+ if(range.disabled)return;
+ const count=$('splitCount').value==='2'?2:3,autoThird=$('splitMode').value!=='risk'&&count===3;
+ const max=splitWeightSliderMax(i,autoThird);
+ if(max<1){syncSplitWeightSliders(count,autoThird);return;}
+ const next=String(Math.min(max,n(range.value)));
+ if(range.value!==next)range.value=next;
+ if(field.value===next)return;
+ field.value=next;
  field.dispatchEvent(new Event('input',{bubbles:true}));
 });
 function renderSplit(){
