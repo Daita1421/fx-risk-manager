@@ -453,3 +453,35 @@ test('entry reference quote is display-only, fits 320px and follows the pair', a
     });
   });
 });
+
+test('320px: chart stop copy sits left of TradingView and copies the current valid stop', async () => {
+  await withApp(async page => {
+    await open(page,'stopPlanner');
+    const copy=field(page,'copyChartStop'), tv=field(page,'tvPreviewOpen');
+    assert.equal(await shown(page,'copyStop'),'損切りコピー');
+    assert.equal(await copy.textContent(),'損切りコピー');
+    assert.ok(await copy.isDisabled());
+    await select(page,'pair','USD/JPY');
+    await select(page,'side','buy');
+    await fill(page,'entry','150.000');
+    await fill(page,'stop','149.375');
+    assert.ok(await copy.isEnabled());
+    const [a,b]=await Promise.all([copy.boundingBox(),tv.boundingBox()]);
+    assert.ok(a.x+a.width<=b.x && Math.abs(a.y-b.y)<2 && b.x+b.width<=320 && a.height>=44);
+    await copy.evaluate(el=>el.scrollIntoView({block:'center',behavior:'instant'}));
+    await copy.tap();
+    await waitText(page,'copyChartStopStatus','149.375');
+    assert.equal(await page.evaluate(()=>navigator.clipboard.readText()),'149.375');
+    await fill(page,'stop','149.500');
+    assert.equal(await shown(page,'copyChartStopStatus'),'');
+    await copy.evaluate(el=>el.scrollIntoView({block:'center',behavior:'instant'}));
+    await copy.tap();
+    await waitText(page,'copyChartStopStatus','149.500');
+    assert.equal(await page.evaluate(()=>navigator.clipboard.readText()),'149.500');
+    await open(page,'splitWorkbench');
+    await fill(page,'split1','149.400');
+    assert.ok(await copy.isDisabled());
+    await fill(page,'split1','149.700');
+    assert.ok(await copy.isEnabled());
+  });
+});

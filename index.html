@@ -19,7 +19,7 @@
 .mt4-transfer-values dd{margin:2px 0 0;font-size:1rem;font-weight:650;font-variant-numeric:tabular-nums}
 .mt4-transfer .stop-tools{margin-bottom:0}
 #mt4TransferBroker{min-width:0;overflow-wrap:anywhere;font-weight:700}
-#copyStopStatus:empty{display:none}
+#copyStopStatus:empty,#copyChartStopStatus:empty{display:none}
 .stop-plot{position:relative;height:288px;background:var(--fx-surface,#fff);border:1px solid var(--fx-c-d1ddef,#d1ddef);border-radius:9px;margin:12px 0 8px;overflow:hidden;isolation:isolate}
 .stop-plot[hidden]{display:none!important}
 .stop-plot svg{position:absolute;width:100%;height:100%;inset:0}
@@ -39,6 +39,10 @@
 .stop-times[hidden],.stop-chart-tools[hidden]{display:none}
 .stop-chart-pair{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:6px 0;color:var(--fx-c-16436d,#16436d)}.stop-chart-pair small{font-size:.78rem;color:var(--fx-c-526980,#526980)}.stop-chart-pair strong{font-size:1rem}
 .stop-tv-link{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:6px 10px;border:1px solid var(--fx-c-d1ddef,#d1ddef);border-radius:9px;color:inherit;text-decoration:none;font-weight:650;font-size:.84rem;margin-inline-start:auto}
+.stop-chart-actions{display:inline-flex;align-items:center;gap:6px;margin-inline-start:auto}
+.stop-chart-actions .stop-tv-link{margin-inline-start:0;white-space:nowrap}
+#copyChartStop:disabled{opacity:.5;cursor:not-allowed}
+#copyChartStopStatus{margin:4px 0 6px;text-align:end}
 .stop-tv-link[hidden]{display:none}
 .stop-tv-link:focus-visible{outline:2px solid currentColor;outline-offset:2px}
 button.stop-tv-link{width:auto;background:var(--fx-surface,white);color:inherit}
@@ -457,7 +461,7 @@ html:has(#fxCalPopup[open]){overflow:hidden}
 <button type="button" class="secondary" id="stopMethodChart" aria-controls="stopPlanner" aria-pressed="true">チャートで決める</button>
 <button type="button" class="secondary" id="stopMethodReverse" aria-controls="reverseSection" aria-pressed="false">金額から逆算</button>
 </div>
-<details id="stopPlanner" class="fx-menu-target stop-planner" name="stop-method" open><summary>チャートで損切りを調整</summary><div class="stop-chart-pair"><small>通貨ペア</small><strong id="stopChartPair"></strong><a id="stopTradingView" class="stop-tv-link" target="_blank" rel="noopener noreferrer" hidden>TradingViewで開く ↗</a><button id="tvPreviewOpen" type="button" class="stop-tv-link" aria-haspopup="dialog" hidden>TradingView</button></div><div class="stop-chart-tools" role="group" aria-label="ローソク足の時間足">
+<details id="stopPlanner" class="fx-menu-target stop-planner" name="stop-method" open><summary>チャートで損切りを調整</summary><div class="stop-chart-pair"><small>通貨ペア</small><strong id="stopChartPair"></strong><div class="stop-chart-actions"><button id="copyChartStop" class="stop-tv-link secondary" type="button" disabled>損切りコピー</button><a id="stopTradingView" class="stop-tv-link" target="_blank" rel="noopener noreferrer" hidden>TradingViewで開く ↗</a><button id="tvPreviewOpen" type="button" class="stop-tv-link" aria-haspopup="dialog" hidden>TradingView</button></div></div><div id="copyChartStopStatus" class="note" role="status"></div><div class="stop-chart-tools" role="group" aria-label="ローソク足の時間足">
 <button type="button" class="secondary" data-tf="1" aria-pressed="false">1分</button>
 <button type="button" class="secondary" data-tf="5" aria-pressed="false">5分</button>
 <button type="button" class="secondary" data-tf="30" aria-pressed="false">30分</button>
@@ -516,7 +520,7 @@ html:has(#fxCalPopup[open]){overflow:hidden}
 <div><dt>使用ロット</dt><dd id="mt4TransferLot">—</dd></div>
 <div><dt>損切り価格</dt><dd id="mt4TransferStop">—</dd></div>
 </dl>
-<div class="stop-tools"><span id="mt4TransferBroker"></span><button id="copyStop" class="secondary" type="button" aria-describedby="mt4TransferBroker" disabled>損切り価格をコピー</button></div>
+<div class="stop-tools"><span id="mt4TransferBroker"></span><button id="copyStop" class="secondary" type="button" aria-describedby="mt4TransferBroker" disabled>損切りコピー</button></div>
 <div id="copyStopStatus" class="note" role="status"></div>
 </section>
 <div class="quick-result" aria-label="ロット計算結果">
@@ -749,6 +753,18 @@ function draftTransferStop(side, entry, stop, raw){
 function currentTransferStop(){
  return draftTransferStop($('side').value,n($('entry').value),n($('stop').value),$('stop').value);
 }
+function chartTransferStop(){
+ const entryId=$('splitWorkbench').open?'split1':'entry';
+ return draftTransferStop($('side').value,n($(entryId).value),n($('stop').value),$('stop').value);
+}
+function syncChartCopy(){
+ const price=chartTransferStop();
+ const button=$('copyChartStop');
+ if(button.dataset.price!==price||button.dataset.pair!==$('pair').value)$('copyChartStopStatus').textContent='';
+ button.dataset.price=price;
+ button.dataset.pair=$('pair').value;
+ button.disabled=!price;
+}
 function renderMT4Transfer(side, entry, stop, lots){
  const price=draftTransferStop(side,entry,stop,$('stop').value);
  const values={
@@ -764,18 +780,22 @@ function renderMT4Transfer(side, entry, stop, lots){
  }
  if(changed)$('copyStopStatus').textContent='';
  $('copyStop').disabled=!price;
+ syncChartCopy();
 }
-$('copyStop').onclick=async()=>{
- const price=currentTransferStop(), pair=$('pair').value, side=$('side').value, brokerName=broker.name;
+async function copyTransferStop(readPrice,statusId){
+ const price=readPrice(), pair=$('pair').value, side=$('side').value, brokerName=broker.name;
  if(!price)return;
- const isCurrent=()=>price===currentTransferStop()&&pair===$('pair').value&&side===$('side').value&&brokerName===broker.name;
+ const isCurrent=()=>price===readPrice()&&pair===$('pair').value&&side===$('side').value&&brokerName===broker.name;
  try{
   await navigator.clipboard.writeText(price);
-  if(isCurrent())$('copyStopStatus').textContent=price+' をコピーしました。';
+  if(isCurrent())$(statusId).textContent=price+' をコピーしました。';
  }catch{
-  if(isCurrent())$('copyStopStatus').textContent='コピーできません。表示された損切り価格を手動で入力してください。';
+  if(isCurrent())$(statusId).textContent='コピーできません。表示された損切り価格を手動で入力してください。';
  }
-};
+}
+$('copyStop').onclick=()=>copyTransferStop(currentTransferStop,'copyStopStatus');
+$('copyChartStop').onclick=()=>copyTransferStop(chartTransferStop,'copyChartStopStatus');
+$('splitWorkbench').addEventListener('toggle',syncChartCopy);
 
 for(const id of ['marginEquity','marginUsed'])$(id).addEventListener('input',()=>refresh());
 const marginQuoteMaxAge=120000;
