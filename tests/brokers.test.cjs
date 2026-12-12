@@ -882,6 +882,8 @@ test('320px: split chart shortcut shows the shared stop before leg one and keeps
   await page.waitForFunction(()=>document.querySelector('#stopCandles rect'));
   await open(page,'splitWorkbench');
   assert.equal(await page.locator('#splitWorkbench > summary').textContent(),'分割エントリー');
+  await page.waitForFunction(()=>document.getElementById('split1').value==='150');
+  await fill(page,'split1','');
   await fill(page,'splitStop','148.500');
   const line=field(page,'lossMark'),handle=field(page,'stopHandle');
   await field(page,'splitChartJump').tap();
@@ -922,6 +924,8 @@ test('320px: a blank stop shows an on-scale provisional line in new and split en
   await waitText(page,'lossMark','149.900');
   assert.doesNotMatch(await line.getAttribute('class'),/outside/);
   await open(page,'splitWorkbench');
+  await page.waitForFunction(()=>document.getElementById('split1').value==='150');
+  await fill(page,'split1','');
   await handle.waitFor({state:'visible'});
   await waitText(page,'lossMark','149.900');
   assert.equal(await value(page,'stop'),'');
@@ -936,4 +940,28 @@ test('320px: a blank stop shows an on-scale provisional line in new and split en
   await handle.press('ArrowDown');
   assert.equal(Number(await value(page,'splitStop')),150.199);
   assert.doesNotMatch(await line.getAttribute('class'),/preview/);
+}));
+
+test('320px: opening split entry copies a valid new entry only into an empty first leg', async () => withApp(async page => {
+  const board=field(page,'splitWorkbench'), summary=board.locator('summary').first();
+  await select(page,'pair','USD/JPY');
+  await select(page,'side','buy');
+  await fill(page,'entry','150.125');
+  await fill(page,'stop','149.500');
+  await fill(page,'entryLot','0.42');
+  assert.equal(await value(page,'split1'),'');
+  await summary.tap();
+  await page.waitForFunction(()=>document.getElementById('split1').value==='150.125');
+  assert.deepEqual(await Promise.all(['entry','stop','entryLot','split2','split3'].map(id=>value(page,id))),['150.125','149.500','0.42','','']);
+  await fill(page,'split1','150.200');
+  await summary.tap();
+  await fill(page,'entry','150.300');
+  await summary.tap();
+  await page.waitForFunction(()=>document.getElementById('splitWorkbench').open);
+  assert.equal(await value(page,'split1'),'150.200');
+  await page.reload();
+  await open(page,'splitWorkbench');
+  assert.equal(await value(page,'split1'),'150.200');
+  await select(page,'pair','EUR/JPY');
+  assert.equal(await value(page,'split1'),'');
 }));

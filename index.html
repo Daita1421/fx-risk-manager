@@ -1320,6 +1320,12 @@ function splitEntrySource(){
  const field=$('entry');
  return field.validity.valid&&valid(field.value)&&n(field.value)>0?field.value:'';
 }
+$('splitWorkbench').addEventListener('toggle',()=>{
+ const panel=$('splitWorkbench'),first=$('split1'),price=splitEntrySource();
+ if(!panel.open||first.value!==''||first.validity.badInput||!price)return;
+ first.value=price;
+ first.dispatchEvent(new Event('input',{bubbles:true}));
+});
 $('splitUseEntry').addEventListener('click',()=>{
  const price=splitEntrySource(), first=$('split1');
  if(!price||price===first.value)return;
