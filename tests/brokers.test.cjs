@@ -728,3 +728,22 @@ test('320px: terminal logo and mixed-case name fit every theme', async () => wit
     }
   }
 }));
+
+test('320px: manual is last in the menu and opens the Drive PDF separately', async () => withApp(async page => {
+  await field(page,'fxMenuToggle').tap();
+  const link=field(page,'fxManualLink');
+  assert.equal(await link.evaluate(el => el.parentElement.lastElementChild === el), true);
+  assert.equal(await link.textContent(),'マニュアル');
+  assert.equal(await link.getAttribute('href'), 'https://drive.google.com/file/d/1_3DQuApw766M-l9lkAZq5u0AL5z5rRgq/view?usp=drivesdk');
+  assert.equal(await link.getAttribute('target'),'_blank');
+  assert.equal(await link.getAttribute('rel'),'noopener noreferrer');
+  assert.ok((await link.boundingBox()).height >= 44);
+  const before=page.url();
+  const dest=await link.getAttribute('href');
+  await page.context().route(dest, route => route.fulfill({contentType:'text/html',body:'PDF destination fixture'}));
+  const [popup]=await Promise.all([page.waitForEvent('popup'),link.tap()]);
+  await popup.waitForLoadState();
+  assert.equal(popup.url(),dest);
+  assert.equal(page.url(),before);
+  await popup.close();
+}));
