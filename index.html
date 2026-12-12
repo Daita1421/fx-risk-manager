@@ -43,7 +43,9 @@
 .stop-chart-actions .stop-tv-link{margin-inline-start:0;white-space:nowrap}
 #copyChartStop:disabled{opacity:.5;cursor:not-allowed}
 #copyChartStopStatus{margin:4px 0 6px;text-align:end}
-.stop-tv-link[hidden]{display:none}
+.stop-tv-link[hidden],.stop-app-link-row[hidden]{display:none}
+.stop-app-link-row{display:flex;justify-content:flex-end;margin:4px 0 8px}
+.stop-app-link-row .stop-tv-link{font-size:.8rem}
 .stop-tv-link:focus-visible{outline:2px solid currentColor;outline-offset:2px}
 button.stop-tv-link{width:auto;background:var(--fx-surface,white);color:inherit}
 .tv-preview{border:0;border-radius:14px;padding:12px;width:min(96vw,960px);height:min(90dvh,760px);max-width:none;max-height:none;background:var(--fx-surface,white);color:inherit;overflow:hidden}
@@ -465,7 +467,7 @@ html:has(#fxCalPopup[open]){overflow:hidden}
 <button type="button" class="secondary" id="stopMethodChart" aria-controls="stopPlanner" aria-pressed="true">チャートで決める</button>
 <button type="button" class="secondary" id="stopMethodReverse" aria-controls="reverseSection" aria-pressed="false">金額から逆算</button>
 </div>
-<details id="stopPlanner" class="fx-menu-target stop-planner" name="stop-method" open><summary>チャートで損切りを調整</summary><div class="stop-chart-pair"><small>通貨ペア</small><strong id="stopChartPair"></strong><div class="stop-chart-actions"><button id="copyChartStop" class="stop-tv-link secondary" type="button" disabled>損切りコピー</button><a id="stopTradingView" class="stop-tv-link" target="_blank" rel="noopener noreferrer" hidden>TradingViewで開く ↗</a><button id="tvPreviewOpen" type="button" class="stop-tv-link" aria-haspopup="dialog" hidden>TradingView</button></div></div><div id="copyChartStopStatus" class="note" role="status"></div><div class="stop-chart-tools" role="group" aria-label="ローソク足の時間足">
+<details id="stopPlanner" class="fx-menu-target stop-planner" name="stop-method" open><summary>チャートで損切りを調整</summary><div class="stop-chart-pair"><small>通貨ペア</small><strong id="stopChartPair"></strong><div class="stop-chart-actions"><button id="copyChartStop" class="stop-tv-link secondary" type="button" disabled>損切りコピー</button><a id="stopTradingView" class="stop-tv-link" target="_blank" rel="noopener noreferrer" hidden>TradingViewで開く ↗</a><button id="tvPreviewOpen" type="button" class="stop-tv-link" aria-haspopup="dialog" hidden>TradingView</button></div></div><div id="copyChartStopStatus" class="note" role="status"></div><div id="tvAppLinkRow" class="stop-app-link-row" hidden><a id="tvAppLink" class="stop-tv-link" rel="noopener noreferrer">TradingViewアプリで開く ↗</a></div><div class="stop-chart-tools" role="group" aria-label="ローソク足の時間足">
 <button type="button" class="secondary" data-tf="1" aria-pressed="false">1分</button>
 <button type="button" class="secondary" data-tf="5" aria-pressed="false">5分</button>
 <button type="button" class="secondary" data-tf="30" aria-pressed="false">30分</button>
@@ -1581,6 +1583,17 @@ $('export').onclick=()=>{save();const blob=new Blob([JSON.stringify({...state,_f
   }
   function syncTradingViewLink(){
     const link=$('stopTradingView'),href=tradingViewChartUrl(pairField.value,tf);
+    const appLink=$('tvAppLink'),android=/Android/i.test(navigator.userAgent);
+    $('tvAppLinkRow').hidden=!href;
+    if(href&&android){
+      const url=new URL(href);
+      appLink.href='intent://'+url.host+url.pathname+url.search+'#Intent;scheme=https;package=com.tradingview.tradingviewapp;S.browser_fallback_url='+encodeURIComponent(href)+';end';
+      appLink.removeAttribute('target');
+      appLink.textContent='TradingViewアプリで開く ↗';
+    }else if(href){
+      appLink.href=href;appLink.target='_blank';
+      appLink.textContent='TradingViewのWeb版で開く ↗';
+    }else appLink.removeAttribute('href');
     link.hidden=!href||tvPreviewEnabled;
     tvPreviewButton.hidden=!href||!tvPreviewEnabled;
     if(tvDockButton)tvDockButton.disabled=!href;

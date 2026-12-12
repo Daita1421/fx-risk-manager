@@ -521,3 +521,28 @@ test('320px: risk presets remain and a custom rate saves without applying invali
   assert.equal(await field(page,'risk').locator('option[value="17.5"]').count(),0);
  });
 });
+
+test('320px: TradingView Android app link follows pair and timeframe without replacing the preview', async () => {
+  await withApp(async page => {
+    await open(page,'stopPlanner');
+    await select(page,'pair','USD/JPY');
+    await page.locator('[data-tf="5"]').tap();
+    const link=field(page,'tvAppLink');
+    assert.equal(await link.textContent(),'TradingViewアプリで開く ↗');
+    assert.ok(await link.isVisible());
+    const verify=async symbol=>{
+      const href=await link.getAttribute('href');
+      const [path,spec]=href.split('#Intent;');
+      assert.equal(path,'intent://jp.tradingview.com/chart/?symbol=OANDA%3A'+symbol+'&interval=5');
+      assert.match(spec,/^scheme=https;package=com\.tradingview\.tradingviewapp;/);
+      assert.equal(decodeURIComponent(spec.split('S.browser_fallback_url=')[1].split(';')[0]),'https://jp.tradingview.com/chart/?symbol=OANDA%3A'+symbol+'&interval=5');
+    };
+    await verify('USDJPY');
+    await select(page,'pair','EUR/USD');
+    await verify('EURUSD');
+    const bounds=await link.boundingBox();
+    assert.ok(bounds.x>=0&&bounds.x+bounds.width<=320&&bounds.height>=44);
+    await field(page,'tvPreviewOpen').tap();
+    await page.locator('dialog.tv-preview[open]').waitFor();
+  });
+});
