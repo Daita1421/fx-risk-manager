@@ -1447,20 +1447,22 @@ for(let i=1;i<=3;i++)$('weightSlider'+i).addEventListener('input',event=>{
 });
 // Chart-only estimates do not commit a provisional stop or enable recording.
 $('stopPlot').estimateStopLoss=(m,displayed,actual,chartStopValid)=>{
- let lossAmount=NaN,partial=false,over=false;
+ let lossAmount=NaN,splitLabel='',over=false;
  if(chartStopValid&&m.split&&calc?.chartSplit){
    const {byLot,inputs,result}=calc.chartSplit;
    const split=actual?result:calculateSplit({...calc,stop:displayed},byLot,{...inputs,stopOK:true});
    if(split.rows.length&&Number.isFinite(split.total)){
      lossAmount=split.total;
-     partial=!split.full;
+     const legs=split.rows.map(row=>row.i);
+     const label=legs.every((leg,index)=>leg===index+1)?legs.length:legs.join('・');
+     splitLabel='（分割：'+label+'）';
      over=split.over;
    }
  }else if(chartStopValid&&!m.split&&calc?.riskInputsReady&&Number.isFinite(calc.lots)&&calc.lots>0){
    lossAmount=actual?calc.loss:singleStopLoss(m.entry,displayed,calc.lots,calc.fx);
    over=actual?calc.overBudget:Number.isFinite(lossAmount)&&lossAmount-calc.allow>Math.max(1,Math.abs(calc.allow))*1e-10;
  }
- return {chartLoss:money(lossAmount)+(partial?'（一部）':''),over};
+ return {chartLoss:money(lossAmount)+splitLabel,over};
 };
 function renderSplit(){
  const source=splitEntrySource(),useEntry=$('splitUseEntry');
