@@ -459,6 +459,15 @@ test('320px: chart stop copy sits left of TradingView and copies the current val
   await withApp(async page => {
     await open(page,'stopPlanner');
     const copy=field(page,'copyChartStop'), tv=field(page,'tvMenuToggle');
+    assert.equal(await page.locator('#mt4TransferTitle #mt4TransferBroker').count(), 1);
+    for (const broker of brokers) {
+      await switchTo(page, broker.id);
+      const heading = await page.locator('.mt4-transfer-heading').boundingBox();
+      const brokerBadge = await page.locator('#mt4TransferTitle #mt4TransferBroker').boundingBox();
+      assert.equal(await shown(page, 'mt4TransferBroker'), broker.name || 'これまでのデータ');
+      assert.ok(brokerBadge.x >= heading.x + heading.width + 11 && brokerBadge.x + brokerBadge.width <= 320);
+    }
+    await switchTo(page, 'original');
     const cardCopy=field(page,'copyStop');
     assert.ok(await cardCopy.isDisabled());
     assert.equal(await cardCopy.locator('#mt4TransferStop').textContent(),'—');
@@ -472,8 +481,10 @@ test('320px: chart stop copy sits left of TradingView and copies the current val
     assert.ok(await copy.isEnabled());
     assert.ok(await cardCopy.isEnabled());
     assert.equal(await cardCopy.locator('#mt4TransferStop').textContent(),'149.375');
-    assert.equal(await cardCopy.locator('#copyStopHint').textContent(),'タップでコピー');
-    assert.ok(await cardCopy.locator('#copyStopHint').isVisible());
+    assert.ok(!(await cardCopy.locator('#copyStopHint').isVisible()));
+    assert.ok(await cardCopy.locator('svg').isVisible());
+    assert.equal(await cardCopy.evaluate(el => getComputedStyle(el).borderTopWidth), '0px');
+    assert.equal(await cardCopy.evaluate(el => getComputedStyle(el).backgroundColor), 'rgba(0, 0, 0, 0)');
     assert.ok((await cardCopy.boundingBox()).height >= 44);
     await cardCopy.locator('#mt4TransferStop').tap();
     await waitText(page,'copyStopStatus','149.375');
