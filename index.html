@@ -1591,15 +1591,11 @@ $('export').onclick=()=>{save();const blob=new Blob([JSON.stringify({...state,_f
   function syncTradingViewLink(){
     const href=tradingViewChartUrl(pairField.value,tf),android=/Android/i.test(navigator.userAgent);
     tvMenuToggle.disabled=!href;
-    $('tvMenuContext').textContent=href?pairField.value:'';
-    tvPreviewButton.textContent=href?'プレビュー（'+tvTimeLabels[tf]+'）':'プレビュー';
+    $('tvMenuContext').textContent=href?pairField.value+' ・ '+tvTimeLabels[tf]:'';
     if(!href)setTvMenu(false);
     if(href&&android){
-      // Use the official symbol App Link; the Android app does not reliably consume web chart query parameters.
-      const symbol=pairField.value.replace('/','');
-      const url=new URL('https://www.tradingview.com/symbols/'+symbol+'/');
-      url.searchParams.set('exchange','OANDA');
-      appLink.href=url.href;
+      const url=new URL(href);
+      appLink.href='intent://'+url.host+url.pathname+url.search+'#Intent;scheme=https;package=com.tradingview.tradingviewapp;S.browser_fallback_url='+encodeURIComponent(href)+';end';
       appLink.removeAttribute('target');
       appLink.textContent='アプリで開く ↗';
     }else if(href){
