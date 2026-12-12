@@ -867,3 +867,41 @@ test('320px: chart stop marks a loss above the account allowance and clears at o
   await page.evaluate(()=>document.getElementById('stop').dispatchEvent(new Event('input',{bubbles:true})));
   assert.equal(Number(await value(page,'stop')),150.501);
 }));
+
+test('320px: split chart shortcut shows the shared stop before leg one and keeps it on scale', async () => withApp(async page => {
+  await select(page,'pair','USD/JPY');
+  await select(page,'side','buy');
+  await fill(page,'entry',150);
+  await open(page,'stopPlanner');
+  await open(page,'chartSettings');
+  await page.locator('[data-tf="5"]').tap();
+  const csv = ['2026.12.10,10:00,150.001,150.010,149.998,150.006',
+    '2026.12.10,10:05,150.006,150.012,150.001,150.007',
+    '2026.12.10,10:10,150.007,150.015,150.003,150.013'].join('\n');
+  await field(page,'stopCsv').setInputFiles({name:'test.csv',mimeType:'text/csv',buffer:Buffer.from(csv)});
+  await page.waitForFunction(()=>document.querySelector('#stopCandles rect'));
+  await open(page,'splitWorkbench');
+  assert.equal(await page.locator('#splitWorkbench > summary').textContent(),'分割エントリー');
+  await fill(page,'splitStop','148.500');
+  const line=field(page,'lossMark'),handle=field(page,'stopHandle');
+  await field(page,'splitChartJump').tap();
+  await line.waitFor({state:'visible'});
+  await waitText(page,'lossMark','148.500');
+  assert.equal(await value(page,'splitStop'),'148.500');
+  assert.equal(await value(page,'split1'),'');
+  assert.equal(await handle.isVisible(),false);
+  assert.equal(await field(page,'entryMark').isVisible(),false);
+  assert.equal(await field(page,'stopLinePips').isVisible(),false);
+  assert.doesNotMatch(await line.getAttribute('class'),/outside|preview/);
+  await field(page,'stopPlannerHint').scrollIntoViewIfNeeded();
+  await page.locator('#stopPlanner').screenshot({path:'split-stop-chart-preview.png'});
+  await fill(page,'split1','150');
+  await field(page,'splitChartJump').tap();
+  await handle.waitFor({state:'visible'});
+  assert.doesNotMatch(await line.getAttribute('class'),/outside|preview/);
+  await handle.press('ArrowUp');
+  assert.equal(Number(await value(page,'splitStop')),148.501);
+  assert.equal(Number(await value(page,'stop')),148.501);
+  assert.equal(await value(page,'split1'),'150');
+  assert.equal(await value(page,'stopScale'),'auto');
+}));
