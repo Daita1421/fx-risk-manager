@@ -1,4 +1,11 @@
 <!doctype html><html lang="ja"><head><link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" href="fx-risk-icon-preview.png"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#14263e"><title>FXロット計算・リスク管理ツール 正式版 Ver.1.0</title><style>:root{font-family:system-ui,-apple-system,sans-serif;color:var(--fx-c-18263a,#18263a);background:var(--fx-c-eef2f6,#eef2f6)}*{box-sizing:border-box}body{margin:0}header{background:var(--fx-c-14263e,#14263e);color:white;padding:20px 16px}header h1{margin:0;font-size:22px}header small{color:#cbd8e7}main{max-width:850px;margin:auto;padding:12px 12px 50px}.card{background:var(--fx-surface,white);border-radius:15px;padding:17px;margin:12px 0;box-shadow:0 2px 12px var(--fx-c-172b4210,#172b4210)}h2{font-size:18px;margin:0 0 14px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}label{display:block;font-size:12px;font-weight:650;color:var(--fx-c-53647b,#53647b);margin-bottom:5px}input,select,button{font:inherit}input,select{width:100%;border:1px solid var(--fx-c-cad4e0,#cad4e0);border-radius:9px;padding:11px;background:var(--fx-surface,white);color:var(--fx-c-18263a,#18263a);min-width:0}button{border:0;background:var(--fx-c-1762b0,#1762b0);color:white;border-radius:10px;padding:11px 14px;font-weight:700;cursor:pointer}button.secondary{background:var(--fx-c-e8eff7,#e8eff7);color:var(--fx-c-16436d,#16436d)}button.danger{background:var(--fx-c-fff0ee,#fff0ee);color:var(--fx-c-a72e2e,#a72e2e)}button:disabled{opacity:.5}.field{margin-bottom:12px}.metric{background:var(--fx-c-f1f5fa,#f1f5fa);border-radius:10px;padding:12px}.metric small{display:block;color:var(--fx-c-65768b,#65768b);font-size:12px}.metric strong{font-size:20px;overflow-wrap:anywhere}.hero{background:var(--fx-c-e5f0ff,#e5f0ff);padding:16px;border-radius:12px;text-align:center}.hero strong{font-size:33px;color:var(--fx-c-104c93,#104c93)}.note{font-size:12px;color:var(--fx-c-617187,#617187);line-height:1.6}.warn{background:var(--fx-c-fff4dd,#fff4dd);color:var(--fx-c-805200,#805200);padding:11px;border-radius:9px;font-size:13px;margin:10px 0}.err{background:var(--fx-c-ffebea,#ffebea);color:var(--fx-c-a32626,#a32626);padding:11px;border-radius:9px;font-size:13px;margin:10px 0}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.row>*{flex:1}.item{border:1px solid var(--fx-c-dce4ee,#dce4ee);border-radius:10px;padding:12px;margin:8px 0}.item p{margin:6px 0}.small{font-size:13px}hr{border:0;border-top:1px solid var(--fx-c-e0e6ed,#e0e6ed);margin:16px 0}.tag{font-size:12px;background:var(--fx-c-e9f2ff,#e9f2ff);padding:4px 8px;border-radius:30px;color:var(--fx-c-125397,#125397)}.hidden{display:none!important}@media(max-width:440px){.grid3{grid-template-columns:1fr 1fr}.metric strong{font-size:17px}header h1{font-size:20px}} #creditEditor .credit-history-panel{margin-top:6px}
+
+#reverseSection .reverse-input-row{align-items:end}
+#reverseSection .reverse-input-row .field{margin-bottom:0}
+#reverseSection #reverseLot,#reverseSection #reverseYen{box-sizing:border-box;height:44px;min-height:44px;max-height:44px;width:100%;margin:0}
+#reverseSection #reverseLot{display:flex;align-items:center;padding:0 10px;border:1px solid var(--fx-c-cfdbea,#cfdbea);border-radius:9px;background:var(--fx-surface,white);font-size:16px;font-weight:700}
+#reverseSection .reverse-allowance-actions{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:7px 0 10px}
+#reverseSection #reverseUseAllowance{font-size:12px;padding:6px 10px;min-height:36px}
 </style><style>
 .stop-method{margin:14px 0}
 .stop-method h3{margin:0 0 8px;font-size:1rem}
@@ -648,12 +655,13 @@ html:has(#fxCalPopup[open]){overflow:hidden}
 </details>
 </details>
 <details class="quick-fold fx-menu-target" id="reverseSection" name="stop-method"><summary>損切りライン逆算</summary>
-<div class="grid">
-<div class="metric"><small>新規エントリーの使用ロット</small><strong id="reverseLot">—</strong></div>
-<div class="field"><label for="reverseYen">許容損失額（円）</label><input id="reverseYen" type="text" inputmode="numeric" autocomplete="off" placeholder="例 3000" aria-describedby="reverseStatus"></div>
+<div class="grid reverse-input-row">
+<div class="field"><label for="reverseLot">新規エントリーの使用ロット</label><output id="reverseLot">—</output></div>
+<div class="field"><label for="reverseYen">許容損失額（円）</label><input id="reverseYen" type="text" inputmode="numeric" autocomplete="off" placeholder="例 3000" aria-describedby="reverseYenSource reverseStatus"></div>
 </div>
+<div class="reverse-allowance-actions"><small id="reverseYenSource" class="note"></small><button type="button" class="secondary" id="reverseUseAllowance">設定額を適用</button></div>
 <div class="metric"><small>逆算した損切り価格</small><strong id="reverseStop">—</strong><div class="note" id="reverseStatus" role="status"></div><button type="button" class="secondary" id="adjustReverseStop" aria-controls="stopPlanner" disabled>チャートで微調整</button></div>
-<details class="stop-chart-setup"><summary>逆算の説明</summary><p class="note">有効な金額を入力すると新規エントリーの損切り価格に反映します。使用ロットは変更しません。損切り価格を手動で変更すると、自動反映は止まります。手数料・スプレッド・スリッページは含みません。</p></details>
+<details class="stop-chart-setup"><summary>逆算の説明</summary><p class="note">口座資金・リスク設定の許容損失額を自動入力します。既に損切り価格がある場合は「設定額を適用」で反映します。今回だけ変えたいときは金額を上書きできます。使用ロットは変更しません。手数料・スプレッド・スリッページは含みません。</p></details>
 </details>
 </section>
 <section class="mt4-transfer" aria-labelledby="mt4TransferTitle">
@@ -932,8 +940,19 @@ function readReverseYen(){
  const amount=Number(raw.replace(/,/g,''));
  return Number.isSafeInteger(amount)&&amount>0?amount:NaN;
 }
-let reverseArmed=false, applyingReverse=false;
-function resetReverseAmount(){reverseArmed=false;$('reverseYen').value='';}
+let reverseArmed=false, applyingReverse=false, reverseManual=false, reverseAllowance=NaN;
+function resetReverseAmount(){reverseArmed=false;reverseManual=false;reverseAllowance=NaN;$('reverseYen').value='';}
+function syncReverseAllowance(allow){
+ const whole=Math.floor(allow+Math.min(1e-7,Math.abs(allow)*Number.EPSILON*4));
+ reverseAllowance=valid($('initial').value)&&n($('initial').value)>=0&&valid($('credit').value)&&n($('credit').value)>=0&&Number.isSafeInteger(whole)&&whole>0?whole:NaN;
+ const available=Number.isFinite(reverseAllowance);
+ if(!reverseManual){
+  const amount=available?reverseAllowance.toLocaleString('ja-JP'):'';
+  if($('reverseYen').value!==amount) $('reverseYen').value=amount;
+ }
+ $('reverseUseAllowance').disabled=!available;
+ $('reverseYenSource').textContent=reverseManual?'今回だけ手入力':available?'口座資金・リスク設定から自動入力':'設定額なし。手入力もできます。';
+}
 function applyReverseStop(){
  if(!reverseArmed||!Number.isFinite(calc?.reverse))return;
  const field=$('stop'),value=calc.reverse.toFixed(calc.quote==='JPY'?3:5);
@@ -946,10 +965,21 @@ function applyReverseStop(){
 }
 function updateReverseAmount(event){
  if(event.isComposing)return;
+ reverseManual=true;
  reverseArmed=Number.isFinite(readReverseYen());
  refresh();applyReverseStop();
 }
 for(const event of ['input','change','compositionend'])$('reverseYen').addEventListener(event,updateReverseAmount);
+$('reverseUseAllowance').addEventListener('click',()=>{
+ if(!Number.isFinite(reverseAllowance))return;
+ reverseManual=false;reverseArmed=true;
+ if(refresh())applyReverseStop();
+});
+$('reverseSection').addEventListener('toggle',()=>{
+ if(!$('reverseSection').open||reverseManual||$('stop').value||!Number.isFinite(reverseAllowance))return;
+ reverseArmed=true;
+ if(refresh())applyReverseStop();
+});
 function draftTransferStop(side, entry, stop, raw){
  return entry>0&&stop>0&&Number.isFinite(entry)&&Number.isFinite(stop)&&
   ((side==='buy'&&stop<entry)||(side==='sell'&&stop>entry))?raw:'';
@@ -1253,7 +1283,8 @@ let calc=null;function refresh(persist=true){if(persist&&!save())return false;co
  }
  const overBudget=manualValid&&Number.isFinite(loss)&&loss-allow>Math.max(1,Math.abs(allow))*1e-10;
  if(overBudget)message='入力したロットの想定損失（'+money(loss)+'）は、設定した許容額（'+money(allow)+'）を超えています。';
-const budgetField=$('reverseYen'), budget=readReverseYen();
+syncReverseAllowance(allow);
+ const budgetField=$('reverseYen'), budget=readReverseYen();
 const usableLot=Number.isFinite(lots)&&lots>=.01;
  const canReverse=sideSelected&&usableLot&&valid($('entry').value)&&entry>0&&(yen||(valid($('fx').value)&&fx>0));
 $('reverseLot').textContent=usableLot?num(lots)+' lot':'—';
@@ -1266,7 +1297,7 @@ else if(budgetField.value.trim()==='')reverseStatus='許容損失額を円で入
 else if(!Number.isSafeInteger(budget)||budget<1)reverseStatus='1円以上の整数を入力してください。';
 else{
  reverse=reversePrice(entry,lots,budget,fx,side==='buy',yen?3:5);
- reverseStatus=Number.isFinite(reverse)?(reverseArmed?'新規エントリーの損切り価格に反映します。':'手入力の損切り価格を使用中です。金額を変更すると逆算価格を反映します。'):'この金額では有効な損切り価格を設定できません。';
+ reverseStatus=Number.isFinite(reverse)?(Number($('stop').value)===reverse?'新規エントリーの損切り価格に反映済み。':'現在の損切り価格は変更していません。設定額を適用するか、金額を入力してください。'):'この金額では有効な損切り価格を設定できません。';
 }
 $('adjustReverseStop').disabled=!(reverseArmed&&Number.isFinite(reverse)&&Number($('stop').value)===reverse);$('reverseStatus').textContent=reverseStatus;$('balanceOut').textContent=money(balance);$('cashOut').textContent=money(cash);$('creditOut').textContent=money(credit);renderCreditHistory();$('allowOut').textContent=money(allow);$('openRisk').textContent=money(open);$('freeRisk').textContent=balance>0?num(open/balance*100,2)+'%':'—';$('freeRisk').style.color=balance>0&&open/balance>=.5?'#a32626':'';$('usedLotOut').textContent=usableLot?num(lots)+' lot':'—';$('pipsOut').textContent=Number.isFinite(pips)?num(pips,1)+' pips':'—';$('qtyOut').textContent=Number.isFinite(qty)?num(qty,0)+'通貨':'—';$('lossOut').textContent=money(loss);$('lossPct').textContent=Number.isFinite(loss)?num(loss/balance*100)+'%':'—';$('remainOut').textContent=money(Math.max(0,allow-loss));$('diffOut').textContent=money(diff);$('reverseStop').textContent=num(reverse,yen?3:5);$('validation').textContent=message;$('validation').classList.toggle('hidden',!message);$('addSingle').disabled=!usableLot||!sideSelected;calc={balance,cash,credit,allow,open,free,base,quote,entry,stop,fx,side,ready,lots,loss,pips,qty,reverse,overBudget};renderMargin(entry,lots,fx,balance,valid($('initial').value)&&n($('initial').value)>=0&&valid($('credit').value)&&n($('credit').value)>=0,loss);renderPositions();renderHistory();renderTradeCalendar();renderSplit();renderMT4Transfer(side,entry,stop,lots);return true}
 function renderCreditHistory(){const rows=state.creditHistory||[];$('creditHistory').innerHTML=rows.length?rows.slice().reverse().map(h=>`<div class="item"><b>${esc(h.date)}</b>　${n(h.amount)>0?'+':''}${money(n(h.amount))}<div class="small">${esc(h.memo||'メモなし')}</div><button class="danger" type="button" data-credit-delete="${esc(h.id)}">この変更を取り消す</button></div>`).join(''):'<p class="note">追加・減額の履歴はまだありません。</p>'}

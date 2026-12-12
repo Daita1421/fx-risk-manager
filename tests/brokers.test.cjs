@@ -754,3 +754,59 @@ test('320px: manual is last in the menu and opens the Drive PDF separately', asy
   assert.equal(page.url(),before);
   await popup.close();
 }));
+
+test('320px: reverse stop prefills account allowance without overwriting a stop, accepts a manual amount, and aligns both fields', async () => withApp(async page => {
+  await open(page, 'accountSettings');
+  await fill(page, 'initial', 90000);
+  await fill(page, 'credit', 10000);
+  await select(page, 'risk', '20');
+  await select(page, 'pair', 'USD/JPY');
+  await select(page, 'side', 'buy');
+  await fill(page, 'entry', 150);
+  await fill(page, 'entryLot', '0.50');
+  await fill(page, 'stop', '149.500');
+  await open(page, 'reverseSection');
+  assert.equal(await value(page, 'reverseYen'), '20,000');
+  assert.equal(await shown(page, 'reverseStop'), '149.600');
+  assert.equal(Number(await value(page, 'stop')), 149.5);
+  const rects = await page.evaluate(() =>
+    ['reverseLot','reverseYen'].map(id => {
+      const { y, height } = document.getElementById(id).getBoundingClientRect();
+      return [y, height];
+    })
+  );
+  assert.deepEqual(rects[0], rects[1]);
+  assert.equal(rects[0][1], 44);
+  await page.locator('#reverseSection').screenshot({path:'reverse-allowance-preview.png'});
+  await field(page, 'reverseUseAllowance').click();
+  assert.equal(Number(await value(page, 'stop')), 149.6);
+  assert.equal(await value(page, 'entryLot'), '0.50');
+  await fill(page, 'reverseYen', '７，５００');
+  assert.equal(Number(await value(page, 'stop')), 149.85);
+  assert.equal(Number(await value(page, 'splitStop')), 149.85);
+  await select(page, 'risk', '25');
+  assert.equal(await value(page, 'reverseYen'), '７，５００');
+  assert.equal(Number(await value(page, 'stop')), 149.85);
+  await field(page, 'reverseUseAllowance').click();
+  assert.equal(await value(page, 'reverseYen'), '25,000');
+  assert.equal(Number(await value(page, 'stop')), 149.5);
+  await fill(page, 'reverseYen', '');
+  assert.equal(await value(page, 'reverseYen'), '');
+  assert.equal(await field(page, 'adjustReverseStop').isDisabled(), true);
+  assert.equal(Number(await value(page, 'stop')), 149.5);
+  await select(page, 'pair', 'EUR/JPY');
+  assert.equal(await value(page, 'reverseYen'), '25,000');
+  assert.equal(await value(page, 'stop'), '');
+  await switchTo(page, 'b-test-broker-1');
+  await open(page, 'accountSettings');
+  await fill(page, 'initial', 50000);
+  await fill(page, 'credit', 0);
+  await select(page, 'risk', '10');
+  await select(page, 'pair', 'USD/JPY');
+  await select(page, 'side', 'sell');
+  await fill(page, 'entry', 150);
+  await fill(page, 'entryLot', '0.50');
+  await open(page, 'reverseSection');
+  assert.equal(await value(page, 'reverseYen'), '5,000');
+  await page.waitForFunction(() => Number(document.getElementById('stop').value) === 150.1);
+}));
