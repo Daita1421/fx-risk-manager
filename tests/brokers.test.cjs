@@ -523,7 +523,7 @@ test('320px: risk presets remain and a custom rate saves without applying invali
  });
 });
 
-test('320px: TradingView Android app link follows pair and timeframe without replacing the preview', async () => {
+test('320px: official Android symbol link follows the pair without replacing the preview', async () => {
   await withApp(async page => {
     await open(page,'stopPlanner');
     await select(page,'pair','USD/JPY');
@@ -536,17 +536,18 @@ test('320px: TradingView Android app link follows pair and timeframe without rep
     assert.ok(await link.isVisible());
     const verify=async symbol=>{
       const href=await link.getAttribute('href');
-      const [path,spec]=href.split('#Intent;');
-      assert.equal(path,'intent://jp.tradingview.com/chart/?symbol=OANDA%3A'+symbol+'&interval=5');
-      assert.match(spec,/^scheme=https;package=com\.tradingview\.tradingviewapp;/);
-      assert.equal(decodeURIComponent(spec.split('S.browser_fallback_url=')[1].split(';')[0]),'https://jp.tradingview.com/chart/?symbol=OANDA%3A'+symbol+'&interval=5');
+      assert.equal(href,'https://www.tradingview.com/symbols/'+symbol+'/?exchange=OANDA');
     };
     await verify('USDJPY');
     await menu.press('Escape');
     assert.ok(await link.isHidden());
     await select(page,'pair','EUR/USD');
     await verify('EURUSD');
+    await select(page,'pair','NZD/JPY');
+    await verify('NZDJPY');
     await menu.tap();
+    assert.equal(await shown(page,'tvMenuContext'),'NZD/JPY');
+    assert.equal(await shown(page,'tvPreviewOpen'),'プレビュー（5分）');
     const bounds=await link.boundingBox();
     assert.ok(bounds.x>=0&&bounds.x+bounds.width<=320&&bounds.height>=44);
     await field(page,'tvPreviewOpen').tap();
@@ -559,14 +560,15 @@ test('320px: TradingView Android app link follows pair and timeframe without rep
   });
 });
 
-test('320px: TradingView handoff derives each timeframe from the current chart', async()=>{
+test('320px: tool preview derives each timeframe while the app link retains the symbol', async()=>{
  await withApp(async page=>{
   await select(page,'pair','USD/JPY');
-  for(const [tf,interval] of [[1,'1'],[5,'5'],[30,'30'],[60,'60'],[240,'240'],[1440,'D']]){
+  for(const [tf,label] of [[1,'1分'],[5,'5分'],[30,'30分'],[60,'1時間'],[240,'4時間'],[1440,'日足']]){
    await page.locator('[data-tf="'+tf+'"]').tap();
    await field(page,'tvMenuToggle').tap();
-   assert.ok((await shown(page,'tvMenuContext')).startsWith('USD/JPY'));
-   assert.match(await field(page,'tvAppLink').getAttribute('href'), new RegExp('interval='+interval+'#Intent;'));
+   assert.equal(await shown(page,'tvMenuContext'),'USD/JPY');
+   assert.equal(await shown(page,'tvPreviewOpen'),'プレビュー（'+label+'）');
+   assert.equal(await field(page,'tvAppLink').getAttribute('href'),'https://www.tradingview.com/symbols/USDJPY/?exchange=OANDA');
    await field(page,'tvMenuToggle').press('Escape');
   }
  });
@@ -584,9 +586,10 @@ test('320px: same-account tab sync replaces the prior reference quote and app li
   assert.notEqual(await shown(page,'entryQuotePrice'),'150.125');
   await page.bringToFront();
   await waitText(page,'entryQuotePrice','1.12347');
-  assert.match(await field(page,'tvAppLink').getAttribute('href'),/OANDA%3AEURUSD&interval=5#Intent;/);
+  assert.equal(await field(page,'tvAppLink').getAttribute('href'),'https://www.tradingview.com/symbols/EURUSD/?exchange=OANDA');
   await field(page,'tvMenuToggle').tap();
-  assert.equal(await shown(page,'tvMenuContext'),'EUR/USD ・ 5分');
+  assert.equal(await shown(page,'tvMenuContext'),'EUR/USD');
+  assert.equal(await shown(page,'tvPreviewOpen'),'プレビュー（5分）');
   await other.close();
  },async context=>{
   await context.route('https://biquote.io/api/*',route=>{
@@ -594,5 +597,17 @@ test('320px: same-account tab sync replaces the prior reference quote and app li
    if(symbol==='EURUSD')return route.fulfill({json:{symbol,marketState:'open',timestamp:new Date().toISOString(),bid:1.12346,ask:1.12348},headers:{'Access-Control-Allow-Origin':'*'}});
    return route.fulfill({json:{symbol,marketState:'open',timestamp:new Date().toISOString(),bid:150.124,ask:150.126},headers:{'Access-Control-Allow-Origin':'*'}});
   });
+ });
+});
+
+test('320px: tapping the app link requests the official NZD/JPY destination',async()=>{
+ await withApp(async page=>{
+  await select(page,'pair','NZD/JPY');
+  await field(page,'tvMenuToggle').tap();
+  const url=await field(page,'tvAppLink').getAttribute('href');
+  assert.equal(url,'https://www.tradingview.com/symbols/NZDJPY/?exchange=OANDA');
+  await Promise.all([page.waitForURL(url),field(page,'tvAppLink').tap()]);
+ },async context=>{
+  await context.route('https://www.tradingview.com/symbols/NZDJPY/?exchange=OANDA',route=>route.fulfill({body:'Official symbol link test'}));
  });
 });
