@@ -1174,3 +1174,32 @@ test('320px: legacy risk ratios migrate to percentages; final leg is automatic a
     if(!localStorage.getItem(k))localStorage.setItem(k,JSON.stringify({initial:'100000',credit:'0',risk:'28',pair:'USD/JPY',side:'buy',entry:'150',stop:'149.5',entryLot:'0.5',split1:'150',split2:'150.5',split3:'151',splitMode:'risk',splitCount:'3',weight1:'71',weight2:'6',weight3:'9'}));
   },{k:stateKey});
 }));
+
+test('320px: split bottom dock link opens the section and keeps all six labels visible', async()=>withApp(async page=>{
+  await seedTrade(page);
+  const dock=field(page,'fxAppDock'), link=field(page,'fxDockSplit'), workbench=field(page,'splitWorkbench');
+  assert.deepEqual(await dock.locator('span').allTextContents(),['エントリー','分割','損切り','チャート','保有','履歴']);
+  assert.equal(await workbench.evaluate(e=>e.open),false);
+  await page.evaluate(()=>document.activeElement.blur());
+  await link.tap();
+  await page.waitForFunction(()=>{
+    const section=document.querySelector('#splitWorkbench > summary').getBoundingClientRect();
+    const header=document.getElementById('fxHeader').getBoundingClientRect();
+    return document.getElementById('splitWorkbench').open&&section.top>=header.bottom&&section.bottom<innerHeight-52;
+  });
+  assert.equal(await link.getAttribute('aria-current'),'location');
+  assert.equal(new URL(page.url()).hash,'#splitWorkbench');
+  assert.equal(await value(page,'split1'),'150');
+  assert.equal(await value(page,'entry'),'150');
+  assert.equal(await value(page,'stop'),'149.5');
+  for(const width of [320,412]){
+    await page.setViewportSize({width,height:800});
+    assert.equal(await dock.evaluate(e=>{
+      const controls=[...e.children];
+      const boxes=controls.map(item=>item.getBoundingClientRect());
+      return document.documentElement.scrollWidth===innerWidth&&boxes.every((b,i)=>b.width>=44&&b.height>=44&&
+        b.top===boxes[0].top&&(!i||b.left>=boxes[i-1].right-.1)&&
+        controls[i].querySelector('span').getBoundingClientRect().width<=b.width);
+    }),true);
+  }
+}));
