@@ -1178,7 +1178,7 @@ test('320px: legacy risk ratios migrate to percentages; final leg is automatic a
 test('320px: split bottom dock link opens the section and keeps all six labels visible', async()=>withApp(async page=>{
   await seedTrade(page);
   const dock=field(page,'fxAppDock'), link=field(page,'fxDockSplit'), workbench=field(page,'splitWorkbench');
-  assert.deepEqual(await dock.locator('span').allTextContents(),['エントリー','分割','損切り','チャート','保有','履歴']);
+  assert.deepEqual(await dock.locator('span').allTextContents(),['エントリー','損切り','チャート','分割','保有','履歴']);
   assert.equal(await workbench.evaluate(e=>e.open),false);
   await page.evaluate(()=>document.activeElement.blur());
   await link.tap();
