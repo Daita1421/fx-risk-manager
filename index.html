@@ -1,4 +1,4 @@
-<!doctype html><html lang="ja"><head><link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" href="fx-risk-icon-preview.png"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#14263e"><title>FXロット計算・リスク管理ツール 正式版 Ver.1.0</title><style>:root{font-family:system-ui,-apple-system,sans-serif;color:var(--fx-c-18263a,#18263a);background:var(--fx-c-eef2f6,#eef2f6)}*{box-sizing:border-box}body{margin:0}header{background:var(--fx-c-14263e,#14263e);color:white;padding:20px 16px}header h1{margin:0;font-size:22px}header small{color:#cbd8e7}main{max-width:850px;margin:auto;padding:12px 12px 50px}.card{background:var(--fx-surface,white);border-radius:15px;padding:17px;margin:12px 0;box-shadow:0 2px 12px var(--fx-c-172b4210,#172b4210)}h2{font-size:18px;margin:0 0 14px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}label{display:block;font-size:12px;font-weight:650;color:var(--fx-c-53647b,#53647b);margin-bottom:5px}input,select,button{font:inherit}input,select{width:100%;border:1px solid var(--fx-c-cad4e0,#cad4e0);border-radius:9px;padding:11px;background:var(--fx-surface,white);color:var(--fx-c-18263a,#18263a);min-width:0}button{border:0;background:var(--fx-c-1762b0,#1762b0);color:white;border-radius:10px;padding:11px 14px;font-weight:700;cursor:pointer}button.secondary{background:var(--fx-c-e8eff7,#e8eff7);color:var(--fx-c-16436d,#16436d)}button.danger{background:var(--fx-c-fff0ee,#fff0ee);color:var(--fx-c-a72e2e,#a72e2e)}button:disabled{opacity:.5}.field{margin-bottom:12px}.metric{background:var(--fx-c-f1f5fa,#f1f5fa);border-radius:10px;padding:12px}.metric small{display:block;color:var(--fx-c-65768b,#65768b);font-size:12px}.metric strong{font-size:20px;overflow-wrap:anywhere}.hero{background:var(--fx-c-e5f0ff,#e5f0ff);padding:16px;border-radius:12px;text-align:center}.hero strong{font-size:33px;color:var(--fx-c-104c93,#104c93)}.note{font-size:12px;color:var(--fx-c-617187,#617187);line-height:1.6}.warn{background:var(--fx-c-fff4dd,#fff4dd);color:var(--fx-c-805200,#805200);padding:11px;border-radius:9px;font-size:13px;margin:10px 0}.err{background:var(--fx-c-ffebea,#ffebea);color:var(--fx-c-a32626,#a32626);padding:11px;border-radius:9px;font-size:13px;margin:10px 0}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.row>*{flex:1}.item{border:1px solid var(--fx-c-dce4ee,#dce4ee);border-radius:10px;padding:12px;margin:8px 0}.item p{margin:6px 0}.small{font-size:13px}hr{border:0;border-top:1px solid var(--fx-c-e0e6ed,#e0e6ed);margin:16px 0}.tag{font-size:12px;background:var(--fx-c-e9f2ff,#e9f2ff);padding:4px 8px;border-radius:30px;color:var(--fx-c-125397,#125397)}.hidden{display:none!important}@media(max-width:440px){.grid3{grid-template-columns:1fr 1fr}.metric strong{font-size:17px}header h1{font-size:20px}} #creditEditor .credit-history-panel{margin-top:6px}
+<!doctype html><html lang="ja"><head><link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" href="fx-risk-icon-preview.png"><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-YlCfEtj3REy1bFAMnicNjSn2Xa30H/qP0tk7apJ7Ru4=' 'sha256-01SvYBbaJptnQfZQnQzLGyMUDau1MGS7MmvKjEqrCks=' 'sha256-2LOv84XFLGGq5fwyOoZECOUy7KzL8nVrom3OdgTH4T8=' 'sha256-1gjeAeklyHAruMvUCygTzyHOq0cTPhCAWFNksIiqI34=' 'sha256-8hT5lJY4ltaROpnQQfOUPc0jcWmWXxz3CVcrxRXHV/g=' 'sha256-N/5WKAG7TpsdidWiZYaY1OolWa7jgtFOpEjn5zo4Q9c='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://biquote.io https://api.frankfurter.dev https://api.twelvedata.com; manifest-src 'self'; frame-src https://www.tradingview-widget.com https://www.tradingview.com; worker-src 'self'; form-action 'self'; base-uri 'none'; object-src 'none'"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#14263e"><title>FXロット計算・リスク管理ツール 正式版 Ver.1.0</title><style>:root{font-family:system-ui,-apple-system,sans-serif;color:var(--fx-c-18263a,#18263a);background:var(--fx-c-eef2f6,#eef2f6)}*{box-sizing:border-box}body{margin:0}header{background:var(--fx-c-14263e,#14263e);color:white;padding:20px 16px}header h1{margin:0;font-size:22px}header small{color:#cbd8e7}main{max-width:850px;margin:auto;padding:12px 12px 50px}.card{background:var(--fx-surface,white);border-radius:15px;padding:17px;margin:12px 0;box-shadow:0 2px 12px var(--fx-c-172b4210,#172b4210)}h2{font-size:18px;margin:0 0 14px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}label{display:block;font-size:12px;font-weight:650;color:var(--fx-c-53647b,#53647b);margin-bottom:5px}input,select,button{font:inherit}input,select{width:100%;border:1px solid var(--fx-c-cad4e0,#cad4e0);border-radius:9px;padding:11px;background:var(--fx-surface,white);color:var(--fx-c-18263a,#18263a);min-width:0}button{border:0;background:var(--fx-c-1762b0,#1762b0);color:white;border-radius:10px;padding:11px 14px;font-weight:700;cursor:pointer}button.secondary{background:var(--fx-c-e8eff7,#e8eff7);color:var(--fx-c-16436d,#16436d)}button.danger{background:var(--fx-c-fff0ee,#fff0ee);color:var(--fx-c-a72e2e,#a72e2e)}button:disabled{opacity:.5}.field{margin-bottom:12px}.metric{background:var(--fx-c-f1f5fa,#f1f5fa);border-radius:10px;padding:12px}.metric small{display:block;color:var(--fx-c-65768b,#65768b);font-size:12px}.metric strong{font-size:20px;overflow-wrap:anywhere}.hero{background:var(--fx-c-e5f0ff,#e5f0ff);padding:16px;border-radius:12px;text-align:center}.hero strong{font-size:33px;color:var(--fx-c-104c93,#104c93)}.note{font-size:12px;color:var(--fx-c-617187,#617187);line-height:1.6}.warn{background:var(--fx-c-fff4dd,#fff4dd);color:var(--fx-c-805200,#805200);padding:11px;border-radius:9px;font-size:13px;margin:10px 0}.err{background:var(--fx-c-ffebea,#ffebea);color:var(--fx-c-a32626,#a32626);padding:11px;border-radius:9px;font-size:13px;margin:10px 0}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.row>*{flex:1}.item{border:1px solid var(--fx-c-dce4ee,#dce4ee);border-radius:10px;padding:12px;margin:8px 0}.item p{margin:6px 0}.small{font-size:13px}hr{border:0;border-top:1px solid var(--fx-c-e0e6ed,#e0e6ed);margin:16px 0}.tag{font-size:12px;background:var(--fx-c-e9f2ff,#e9f2ff);padding:4px 8px;border-radius:30px;color:var(--fx-c-125397,#125397)}.hidden{display:none!important}@media(max-width:440px){.grid3{grid-template-columns:1fr 1fr}.metric strong{font-size:17px}header h1{font-size:20px}} #creditEditor .credit-history-panel{margin-top:6px}
 
 #reverseSection .reverse-input-row{align-items:end}
 #reverseSection .reverse-input-row .field{margin-bottom:0}
@@ -587,13 +587,77 @@ html:has(#fxCalPopup[open]){overflow:hidden}
   restore();
   requestAnimationFrame(()=>{root.style.overflowAnchor='';delete root.dataset.fxRestoringView;});
  }),{once:true});
-})();</script></head><body><nav id="fxSidebar" aria-label="FXツールのメニュー">
+})();</script><style id="mt4-scope">
+/* Scoped additions only. Existing theme, typography, dock and icon rules are untouched. */
+#mt4Settings [hidden],#mtRisk[hidden],#mtRisk [hidden],.mt-only[hidden]{display:none!important}
+#mt4Settings,#mtRisk,#mtStrip,.mt-only{overflow-wrap:anywhere;min-width:0;font-variant-numeric:tabular-nums}
+#mtStrip,.mt-top,.mt-inline{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+#fxHeader .mt-connect{grid-column:3/-1;grid-row:1;z-index:1;justify-self:end;align-self:center;font:inherit;width:auto;max-width:100%;min-height:44px;margin:0;padding:0;background:transparent;color:inherit;box-shadow:none;border:0;border-radius:8px}
+#fxHeader .mt-connect:focus-visible{outline:2px solid currentColor;outline-offset:-2px}
+#mtStrip{min-width:76px;min-height:44px;justify-content:flex-end;flex-wrap:nowrap;gap:5px;font-family:inherit;font-size:clamp(11px,3.3vw,13px);font-weight:650;line-height:1.25;color:#ecf6fb;padding:0 3px}
+#mtBadge{overflow-wrap:anywhere}
+#mtBrief,.mt-top span{margin-inline-start:auto;font-size:12px}
+#mtBrief{display:block;text-align:end}
+#mtDot{display:block;flex:none;width:10px;height:10px;border-radius:50%;background:#8491a0}
+#mtStrip[data-state="ok"] #mtDot{background:#128256}
+#mtStrip[data-state="late"] #mtDot{background:#e2aa19}
+#mtStrip[data-state="error"] #mtDot{background:#c73535}
+#mtRisk{padding:2px 0 6px}
+#mtRisk .mt-inline{justify-content:space-between;font-size:13px;line-height:1.7}
+#mt4Settings{scroll-margin-block-start:142px}
+/* Only the two MT4 navigation links use this inline mark. */
+#fxSidebar a.mt-menu{min-height:44px}
+#fxSidebar svg.mt-link-mark{height:19px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+/* Preserve the seventh label on the same baseline as the six existing labels. */
+@media(max-width:959px){
+  [data-fx-design=terminal] #fxAppDock{grid-template-columns:minmax(max-content,1fr) minmax(0,1fr) minmax(max-content,1fr) repeat(4,minmax(0,1fr))}
+  [data-fx-design=terminal] #fxAppDock .mt-dock-link{container-type:inline-size;grid-template-rows:20px auto}
+  #fxAppDock .mt-dock-link>span{grid-row:2}
+  @container (max-width:4.2em){#fxAppDock .mt-dock-full{display:none}}
+}
+@media(max-width:328px){
+  /* At 320px, seven 44px targets leave six pixels on each side. Respect safe areas. */
+  [data-fx-design=terminal] #fxAppDock{
+    padding-left:max(6px,calc(50vw - 154px),env(safe-area-inset-left,0px));
+    padding-right:max(6px,calc(50vw - 154px),env(safe-area-inset-right,0px))
+  }
+}
+@media(max-width:959px) and (prefers-reduced-motion:no-preference){
+  @keyframes fxSidebarSlideIn{from{transform:translateX(-100%)}to{transform:translateX(0)}}
+  @keyframes fxOverlayFadeIn{from{opacity:0}to{opacity:1}}
+  body.fx-menu-open #fxSidebar{animation:fxSidebarSlideIn 280ms cubic-bezier(.22,.66,.28,1)}
+  body.fx-menu-open #fxMenuOverlay{animation:fxOverlayFadeIn 220ms ease-out}
+}
+#mt4Settings .mt-top{margin:4px 0}
+#mt4Settings .mt-check{display:flex;gap:8px;align-items:center;min-height:44px;margin:4px 0}
+#mtRemember{width:20px;height:20px;accent-color:var(--term-accent,#0f5caa)}
+#mt4Settings .mt-buttons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0}
+#mt4Settings :is(input,select,button):not([type="checkbox"]),#mtSymbol{min-width:0;max-width:100%;min-height:44px}
+#mt4Settings :is(input,select):not([type="checkbox"]),#mtSymbol{font-size:16px}
+#mt4Settings .item{margin-top:12px}
+#mt4Settings .note,#mtRisk .note,.mt-only .note{margin-block:6px;line-height:1.55}
+#mt4Settings .grid{margin-top:10px}
+#mt4Settings ol{padding-inline-start:1.4em}
+#mt4Settings li{margin-bottom:8px}
+#mt4Settings .metric strong{font-size:clamp(14px,3.6vw,18px)}
+#mt4Settings .item summary{cursor:pointer;min-height:42px;padding-block:8px}
+#mtWarn,#mtError,.mt-alert{color:var(--fx-c-a32626,#a32626);font-weight:700}
+[data-fx-theme=dark] :is(#mtWarn,#mtError,.mt-alert){color:#ffaaaa}
+.mt-only{font-size:14px}
+.mt-only h3,.mt-only p{overflow-wrap:anywhere}
+.mt-only .mt-row{line-height:1.65;margin:4px 0}
+.mt-only summary{cursor:pointer;min-height:44px;overflow-wrap:anywhere}
+#mtOlder{margin-top:8px;min-height:44px}
+body[data-mt-readonly] :is(#manualHistory,#creditEditor,#accountRules,#marginExisting,#addSingle,#addSplit,#marginSettingsJump,#marginQuoteRow,#positions+p.note,#historySettings>.fold-body>p.note:first-child,#historySettings>.fold-body>div.metric+p.note,#splitSaved+p.note){display:none!important}
+body[data-mt-readonly] #accountSettings input:is(#initial,#credit),body[data-mt-readonly] #marginLeverage{opacity:.55}
+body[data-mt-readonly] #mt4TransferLot{overflow-wrap:anywhere}
+</style></head><body><nav id="fxSidebar" aria-label="FXツールのメニュー">
 <button type="button" id="fxMenuClose" aria-label="メニューを閉じる">×</button><h2>Menu</h2>
 <div class="fx-broker"><label for="fxBrokerSelect">FX業者</label><select id="fxBrokerSelect"></select>
 <details id="fxBrokerManage"><summary>業者を追加・名前変更</summary>
 <label for="fxBrokerName">業者名</label><input id="fxBrokerName" type="text" maxlength="40" placeholder="例：BigBoss" autocomplete="off">
 <div class="fx-broker-actions"><button type="button" id="fxBrokerAdd">追加</button><button type="button" class="secondary" id="fxBrokerRename">名前変更</button></div>
-<small class="note">端末内で分けて管理します。業者の口座とは接続しません。</small><p id="fxBrokerNotice" class="small" role="status"></p></details></div>
+<small class="note">業者ごとに分けて管理します。MT4連携はbitcastleの円建て口座に対応します。</small><p id="fxBrokerNotice" class="small" role="status"></p></details></div>
 
 <p class="fx-menu-label">取引</p><a href="#entrySection"><span class="fx-menu-icon" aria-hidden="true">＋</span>新規エントリー</a>
 <a href="#stopPlanner"><span class="fx-menu-icon" aria-hidden="true">▤</span>損切りチャート</a>
@@ -604,10 +668,21 @@ html:has(#fxCalPopup[open]){overflow:hidden}
 <a href="#historySettings"><span class="fx-menu-icon" aria-hidden="true">◷</span>決済履歴</a>
 <p class="fx-menu-label">設定</p><a href="#accountSettings"><span class="fx-menu-icon" aria-hidden="true">⚙</span>口座資金・リスク設定</a>
 <a href="#backupSection"><span class="fx-menu-icon" aria-hidden="true">⇩</span>バックアップ</a>
+<a class="mt-menu" href="#mt4Settings"><svg class="fx-menu-icon mt-link-mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8.6 15.4l6.8-6.8M7 10.4l-2.4 2.4a4.67 4.67 0 0 0 6.6 6.6l2.4-2.4M10.4 7l2.4-2.4a4.67 4.67 0 0 1 6.6 6.6L17 13.6"/></svg>MT4連携</a>
 <div class="fx-theme-picker"><label for="fxThemeSelect">表示テーマ</label><div class="fx-theme-select-wrap"><select id="fxThemeSelect"><option value="light">ライト</option><option value="bunko">アンバー</option><option value="dark">ダーク</option></select></div></div>
 <button type="button" id="resetTradeInputs" aria-haspopup="dialog"><svg class="fx-menu-icon" aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4m-4 4v2"/></svg>初期化</button><p id="resetTradeStatus" class="note" role="status"></p>
-<a id="fxManualLink" href="https://drive.google.com/file/d/1_3DQuApw766M-l9lkAZq5u0AL5z5rRgq/view?usp=drivesdk" target="_blank" rel="noopener noreferrer"><svg class="fx-menu-icon" aria-hidden="true" focusable="false" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5h5a3 3 0 0 1 3 3V20a4 4 0 0 0-3-1.5H4ZM20 5.5h-5a3 3 0 0 0-3 3V20a4 4 0 0 1 3-1.5h5Z"/></svg>マニュアル</a>
-</nav><div id="fxMenuOverlay" aria-hidden="true"></div><div id="fxLayout"><header id="fxHeader"><div class="fx-header-inner"><button type="button" id="fxMenuToggle" aria-controls="fxSidebar" aria-expanded="false" aria-label="メニューを開く"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><div><h1><span class="fx-brand-classic">FX ロット計算・リスク管理</span><span class="fx-brand-terminal"><svg class="fx-brand-mark" viewBox="0 0 48 48" aria-hidden="true" focusable="false" data-emblem="01-b-clean"><defs><linearGradient id="fxEmblemGold01B" x1="0%" y1="0%" x2="100%" y2="100%"><stop stop-color="#fff2c8"/><stop offset=".31" stop-color="#eecd84"/><stop offset=".60" stop-color="#b7803d"/><stop offset=".87" stop-color="#f4d69c"/><stop offset="1" stop-color="#ab7744"/></linearGradient><linearGradient id="fxEmblemNavy01B" x1="0%" y1="0%" x2="0%" y2="100%"><stop stop-color="#23344a"/><stop offset=".46" stop-color="#142235"/><stop offset="1" stop-color="#0a1320"/></linearGradient></defs><g transform="translate(-.384 .014) scale(.762)"><path d="M32 5 54 13v14.5C54 41 46 51 32 58 18 51 10 41 10 27.5V13Z" fill="url(#fxEmblemNavy01B)" stroke="url(#fxEmblemGold01B)" stroke-width="3.8" stroke-linejoin="round" stroke-linecap="round"/><g stroke="#b98547" stroke-width="2.4" stroke-linecap="round"><path d="M21 24v17"/><path d="M32 18v21"/><path d="M43 13.5V36"/></g><g fill="url(#fxEmblemGold01B)"><rect x="17.9" y="28" width="6.2" height="8" rx="1.2"/><rect x="28.9" y="23" width="6.2" height="9" rx="1.2"/><rect x="39.9" y="18" width="6.2" height="10" rx="1.2"/></g><path d="M18.5 44h27" stroke="#a78958" stroke-width="1.5" stroke-linecap="round"/><path d="M19.5 29.2v4m11-9.4v4.8m11.1-9.7v5.3" fill="none" stroke="#fff0bc" stroke-width=".65" stroke-linecap="round"/></g></svg><span class="fx-brand-wordmark">FX Risk Terminal</span></span></h1><p class="fx-brand-sub"><span>ロット計算・</span><wbr><span>リスク管理</span></p><small>28通貨ペア｜円建て｜1lot = 100,000通貨｜データはこの端末に保存</small><span id="fxBrokerBadge"></span><select id="fxBrokerQuick" aria-label="FX業者を切り替える"></select><button id="fxAppReload" type="button" aria-label="アプリを更新" title="アプリを更新"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10a8 8 0 1 0-1.8 7.2M20 4v6h-6"/></svg></button></div></div></header><main><p id="fxSaveNotice" class="note" role="status" style="position:fixed;z-index:90;inset-inline:12px;bottom:4px;padding:10px;border:1px solid #577794;border-radius:8px;background:#14263e;color:white" hidden></p><details class="fx-menu-target card fold" id="accountSettings"><summary>口座資金・リスク設定</summary><div class="fold-body"><div class="grid"><div class="field"><label>初期口座資金・現金（円）</label><input id="initial" type="number" min="0" step="1"></div><div class="field"><label>初期クレジットボーナス（円）</label><input id="credit" type="number" min="0" step="1" placeholder="例 50000"></div><div class="field"><label for="risk">損失許容率</label><select id="risk" aria-controls="riskCustomPanel"></select><div id="riskCustomPanel" hidden><label for="riskCustom">損失許容率を入力（％）</label><input id="riskCustom" type="text" inputmode="decimal" autocomplete="off" maxlength="6" aria-describedby="riskCustomHint riskCustomError"><p class="note" id="riskCustomHint">10〜50％、小数第1位まで</p><p class="err" id="riskCustomError" role="alert" hidden></p><div class="risk-custom-actions"><button type="button" class="secondary" id="riskCustomCancel">キャンセル</button><button type="button" id="riskCustomApply">適用</button></div></div></div><div class="field"><label for="marginLeverage">適用レバレッジ（倍）</label><select id="marginLeverage"><option value="100">100倍</option><option value="200">200倍</option><option value="300">300倍</option><option value="400">400倍</option><option value="500">500倍</option><option value="600">600倍</option><option value="700">700倍</option><option value="800">800倍</option><option value="900">900倍</option><option value="1000" selected>1,000倍（初期値）</option><option value="1100">1,100倍</option><option value="1200">1,200倍</option><option value="1300">1,300倍</option><option value="1400">1,400倍</option><option value="1500">1,500倍</option><option value="1600">1,600倍</option><option value="1700">1,700倍</option><option value="1800">1,800倍</option><option value="1900">1,900倍</option><option value="2000">2,000倍</option><option value="2100">2,100倍</option><option value="2200">2,200倍</option><option value="2300">2,300倍</option><option value="2400">2,400倍</option><option value="2500">2,500倍</option><option value="2600">2,600倍</option><option value="2700">2,700倍</option><option value="2800">2,800倍</option><option value="2900">2,900倍</option><option value="3000">3,000倍</option></select></div></div><div class="grid"><div class="metric"><small>トレード用資金合計（現金＋クレジット）</small><strong id="balanceOut">—</strong></div><div class="metric"><small>許容損失額</small><strong id="allowOut">—</strong></div><div class="metric"><small>現在の現金残高（出金可能額とは限りません）</small><strong id="cashOut">—</strong></div><div class="metric"><small>現在のクレジット残高</small><strong id="creditOut">—</strong></div></div><details class="item" id="creditEditor"><summary style="cursor:pointer;font-weight:700;color:var(--fx-c-16436d,#16436d)">クレジットを追加・減額する</summary><p class="note">現在のクレジット残高に加算・減算します。損益履歴には反映しません。初期クレジット欄は開始時の金額として残ります。</p><div class="grid"><div class="field"><label>変更日</label><input id="creditDate" type="date"></div><div class="field"><label>変更種別</label><select id="creditType"><option value="add">追加（＋）</option><option value="subtract">減額（−）</option></select></div><div class="field"><label>変更額（円・正の数）</label><input id="creditAmount" type="number" min="1" step="1" placeholder="例 10000"></div><div class="field"><label>理由・メモ（任意）</label><input id="creditMemo" placeholder="例 入金ボーナス付与"></div></div><button id="addCredit" type="button">クレジットの変更を記録</button><div class="metric credit-history-panel"><small>クレジット増減履歴</small><div id="creditHistory" class="small"></div></div></details><details class="quick-fold" id="accountRules"><summary><span>資金の計算ルール</span><span aria-hidden="true"><span class="rules-plus">+</span><span class="rules-minus">&minus;</span></span></summary><p class="note">利益は現金に加算。損失は現金から優先的に差し引き、不足分のみクレジットから差し引きます。一度減ったクレジットは利益で復活しません。トレード用資金＝現在の現金＋現在のクレジット。クレジットは損益に加算せず、出金可能な現金としても扱いません。入出金は初期現金欄を調整し、クレジット増減は上の履歴に記録してください。含み損益は未反映です。</p></details></div></details><section class="card quick fx-menu-target" id="entrySection"><div class="quick-heading"><h2>新規エントリー</h2><div class="entry-quote" title="biquoteの売値と買値の中間。注文価格ではありません"><span>参考現在値</span><strong id="entryQuotePrice">—</strong><small id="entryQuoteStatus">取得中</small></div></div><div class="grid quick-inputs"><div class="field"><label for="pair">通貨ペア</label><select id="pair"></select></div><div class="field"><label for="side">売買方向</label><select id="side" required><option value="" disabled>選択してください</option><option value="buy">買い（ロング）</option><option value="sell">売り（ショート）</option></select></div><div class="field"><label for="entry">エントリー価格（建値）</label><input id="entry" type="number" step="any" placeholder="例 155.000"></div><div class="field"><label for="stop">損切り価格</label><input id="stop" type="number" step="any" placeholder="例 154.500"></div></div><div class="field"><label for="entryLot">使用ロット（必須）</label><input id="entryLot" name="trade_position_volume_lots" type="number" min="0.01" step="0.01" inputmode="decimal" autocomplete="off" placeholder="例 0.10" required aria-describedby="entryLotHelp"><p id="entryLotHelp" class="note">0.01 lot刻みで入力。</p></div><div id="fxBox" class="field"><label id="fxLabel">決済通貨/JPY 換算レート</label><div class="row"><input id="fx" type="number" step="any" placeholder="円換算レート"><button id="fetch" type="button">自動取得</button></div><p id="fxStatus" class="note">参考レート。更新日を確認してください。</p></div><section class="margin-panel" aria-labelledby="marginTitle"><div class="margin-heading"><h3 id="marginTitle">追加前・追加後の比較</h3><a id="marginSettingsJump" href="#marginLeverage">レバレッジ設定</a></div>
+<a id="fxManualLink" href="./manual/" target="_blank" rel="noopener noreferrer"><svg class="fx-menu-icon" aria-hidden="true" focusable="false" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5h5a3 3 0 0 1 3 3V20a4 4 0 0 0-3-1.5H4ZM20 5.5h-5a3 3 0 0 0-3 3V20a4 4 0 0 1 3-1.5h5Z"/></svg>マニュアル</a>
+</nav><div id="fxMenuOverlay" aria-hidden="true"></div><div id="fxLayout"><header id="fxHeader"><div class="fx-header-inner"><button type="button" id="fxMenuToggle" aria-controls="fxSidebar" aria-expanded="false" aria-label="メニューを開く"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><div><h1><span class="fx-brand-classic">FX ロット計算・リスク管理</span><span class="fx-brand-terminal"><svg class="fx-brand-mark" viewBox="0 0 48 48" aria-hidden="true" focusable="false" data-emblem="01-b-clean"><defs><linearGradient id="fxEmblemGold01B" x1="0%" y1="0%" x2="100%" y2="100%"><stop stop-color="#fff2c8"/><stop offset=".31" stop-color="#eecd84"/><stop offset=".60" stop-color="#b7803d"/><stop offset=".87" stop-color="#f4d69c"/><stop offset="1" stop-color="#ab7744"/></linearGradient><linearGradient id="fxEmblemNavy01B" x1="0%" y1="0%" x2="0%" y2="100%"><stop stop-color="#23344a"/><stop offset=".46" stop-color="#142235"/><stop offset="1" stop-color="#0a1320"/></linearGradient></defs><g transform="translate(-.384 .014) scale(.762)"><path d="M32 5 54 13v14.5C54 41 46 51 32 58 18 51 10 41 10 27.5V13Z" fill="url(#fxEmblemNavy01B)" stroke="url(#fxEmblemGold01B)" stroke-width="3.8" stroke-linejoin="round" stroke-linecap="round"/><g stroke="#b98547" stroke-width="2.4" stroke-linecap="round"><path d="M21 24v17"/><path d="M32 18v21"/><path d="M43 13.5V36"/></g><g fill="url(#fxEmblemGold01B)"><rect x="17.9" y="28" width="6.2" height="8" rx="1.2"/><rect x="28.9" y="23" width="6.2" height="9" rx="1.2"/><rect x="39.9" y="18" width="6.2" height="10" rx="1.2"/></g><path d="M18.5 44h27" stroke="#a78958" stroke-width="1.5" stroke-linecap="round"/><path d="M19.5 29.2v4m11-9.4v4.8m11.1-9.7v5.3" fill="none" stroke="#fff0bc" stroke-width=".65" stroke-linecap="round"/></g></svg><span class="fx-brand-wordmark">FX Risk Terminal</span></span></h1><p class="fx-brand-sub"><span>ロット計算・</span><wbr><span>リスク管理</span></p><small>28通貨ペア｜円建て｜手入力は1lot = 100,000通貨｜連携は銘柄仕様を使用</small><span id="fxBrokerBadge"></span><select id="fxBrokerQuick" aria-label="FX業者を切り替える"></select><button id="fxAppReload" type="button" aria-label="アプリを更新" title="アプリを更新"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10a8 8 0 1 0-1.8 7.2M20 4v6h-6"/></svg></button></div><button class="mt-connect" type="button" aria-controls="mt4Settings" title="MT4連携の設定を開く"><span id="mtStrip" role="status" data-state="off"><span id="mtDot" aria-hidden="true"></span><span id="mtBadge">MT4 OFF</span></span></button>
+</div></header><main><p id="fxSaveNotice" class="note" role="status" style="position:fixed;z-index:90;inset-inline:12px;bottom:4px;padding:10px;border:1px solid #577794;border-radius:8px;background:#14263e;color:white" hidden></p><details class="fx-menu-target card fold" id="accountSettings"><summary>口座資金・リスク設定</summary><p class="note mt-only" id="mtLedgerNote" hidden></p><div class="fold-body"><div class="grid"><div class="field"><label>初期口座資金・現金（円）</label><input id="initial" type="number" min="0" step="1"></div><div class="field"><label>初期クレジットボーナス（円）</label><input id="credit" type="number" min="0" step="1" placeholder="例 50000"></div><div class="field"><label for="risk">損失許容率</label><select id="risk" aria-controls="riskCustomPanel"></select><div id="riskCustomPanel" hidden><label for="riskCustom">損失許容率を入力（％）</label><input id="riskCustom" type="text" inputmode="decimal" autocomplete="off" maxlength="6" aria-describedby="riskCustomHint riskCustomError"><p class="note" id="riskCustomHint">0.1〜50％、小数第1位まで</p><p class="err" id="riskCustomError" role="alert" hidden></p><div class="risk-custom-actions"><button type="button" class="secondary" id="riskCustomCancel">キャンセル</button><button type="button" id="riskCustomApply">適用</button></div></div></div><div class="field"><label for="marginLeverage">適用レバレッジ（倍）</label><select id="marginLeverage"><option value="100">100倍</option><option value="200">200倍</option><option value="300">300倍</option><option value="400">400倍</option><option value="500">500倍</option><option value="600">600倍</option><option value="700">700倍</option><option value="800">800倍</option><option value="900">900倍</option><option value="1000" selected title="1,000倍（初期値）">1,000倍</option><option value="1100">1,100倍</option><option value="1200">1,200倍</option><option value="1300">1,300倍</option><option value="1400">1,400倍</option><option value="1500">1,500倍</option><option value="1600">1,600倍</option><option value="1700">1,700倍</option><option value="1800">1,800倍</option><option value="1900">1,900倍</option><option value="2000">2,000倍</option><option value="2100">2,100倍</option><option value="2200">2,200倍</option><option value="2300">2,300倍</option><option value="2400">2,400倍</option><option value="2500">2,500倍</option><option value="2600">2,600倍</option><option value="2700">2,700倍</option><option value="2800">2,800倍</option><option value="2900">2,900倍</option><option value="3000">3,000倍</option></select></div></div><div class="grid"><div class="metric"><small>トレード用資金合計（現金＋クレジット）</small><strong id="balanceOut">—</strong></div><div class="metric"><small>許容損失額</small><strong id="allowOut">—</strong></div><div class="metric"><small>現在の現金残高（出金可能額とは限りません）</small><strong id="cashOut">—</strong></div><div class="metric"><small>現在のクレジット残高</small><strong id="creditOut">—</strong></div></div><details class="item" id="creditEditor"><summary style="cursor:pointer;font-weight:700;color:var(--fx-c-16436d,#16436d)">クレジットを追加・減額する</summary><p class="note">現在のクレジット残高に加算・減算します。損益履歴には反映しません。初期クレジット欄は開始時の金額として残ります。</p><div class="grid"><div class="field"><label>変更日</label><input id="creditDate" type="date"></div><div class="field"><label>変更種別</label><select id="creditType"><option value="add">追加（＋）</option><option value="subtract">減額（−）</option></select></div><div class="field"><label>変更額（円・正の数）</label><input id="creditAmount" type="number" min="1" step="1" placeholder="例 10000"></div><div class="field"><label>理由・メモ（任意）</label><input id="creditMemo" placeholder="例 入金ボーナス付与"></div></div><button id="addCredit" type="button">クレジットの変更を記録</button><div class="metric credit-history-panel"><small>クレジット増減履歴</small><div id="creditHistory" class="small"></div></div></details><details class="quick-fold" id="accountRules"><summary><span>資金の計算ルール</span><span aria-hidden="true"><span class="rules-plus">+</span><span class="rules-minus">&minus;</span></span></summary><p class="note">利益は現金に加算。損失は現金から優先的に差し引き、不足分のみクレジットから差し引きます。一度減ったクレジットは利益で復活しません。トレード用資金＝現在の現金＋現在のクレジット。クレジットは損益に加算せず、出金可能な現金としても扱いません。入出金は初期現金欄を調整し、クレジット増減は上の履歴に記録してください。含み損益は未反映です。</p></details></div></details><section class="card quick fx-menu-target" id="entrySection"><div class="quick-heading"><h2>新規エントリー</h2><div class="entry-quote" title="biquoteの売値と買値の中間。注文価格ではありません"><span>参考現在値</span><strong id="entryQuotePrice">—</strong><small id="entryQuoteStatus">取得中</small></div></div><div id="mtRisk" hidden>
+<span id="mtBrief" class="note">手入力</span>
+<div class="mt-inline"><span>許容額の使用率 <b id="mtUsage">—</b></span><span>残り <b id="mtRemaining">—</b></span></div>
+<div class="mt-inline"><span>追加上限（概算）</span><b id="mtMax">—</b></div>
+<p id="mtLimit" class="note"></p>
+<p class="err" id="mtWarn" role="status" hidden></p>
+<div class="field" id="mtMarket" hidden><label for="mtSymbol">MT4の銘柄</label><select id="mtSymbol"></select></div>
+<p class="note" id="mtContract"></p>
+</div>
+<div class="grid quick-inputs"><div class="field"><label for="pair">通貨ペア</label><select id="pair"></select></div><div class="field"><label for="side">売買方向</label><select id="side" required><option value="" disabled>選択してください</option><option value="buy">買い（ロング）</option><option value="sell">売り（ショート）</option></select></div><div class="field"><label for="entry">エントリー価格（建値）</label><input id="entry" type="number" step="any" placeholder="例 155.000"></div><div class="field"><label for="stop">損切り価格</label><input id="stop" type="number" step="any" placeholder="例 154.500"></div></div><div class="field"><label for="entryLot">使用ロット（必須）</label><input id="entryLot" name="trade_position_volume_lots" type="number" min="0.01" step="0.01" inputmode="decimal" autocomplete="off" placeholder="例 0.10" required aria-describedby="entryLotHelp"><p id="entryLotHelp" class="note">0.01 lot刻みで入力。</p></div><div id="fxBox" class="field"><label id="fxLabel">決済通貨/JPY 換算レート</label><div class="row"><input id="fx" type="number" step="any" placeholder="円換算レート"><button id="fetch" type="button">自動取得</button></div><p id="fxStatus" class="note">参考レート。更新日を確認してください。</p></div><section class="margin-panel" aria-labelledby="marginTitle"><div class="margin-heading"><h3 id="marginTitle">追加前・追加後の比較</h3><a id="marginSettingsJump" href="#marginLeverage">レバレッジ設定</a></div>
 <div class="grid"><div class="metric"><small>追加分の必要証拠金（概算）</small><strong id="newMargin">—</strong></div><div class="metric"><small>差し引く含み損（概算・含み益は除外）</small><strong id="marginLoss">—</strong></div></div>
 <table class="fx-add-compare" aria-label="追加前と追加後の試算">
 <thead><tr><th scope="col">比較項目</th><th scope="col">追加前</th><th scope="col">追加後</th></tr></thead>
@@ -674,7 +749,7 @@ html:has(#fxCalPopup[open]){overflow:hidden}
 </div>
 <div class="reverse-allowance-actions"><small id="reverseYenSource" class="note"></small><button type="button" class="secondary" id="reverseUseAllowance">設定額を適用</button></div>
 <div class="metric"><small>逆算した損切り価格</small><strong id="reverseStop">—</strong><div class="note" id="reverseStatus" role="status"></div><button type="button" class="secondary" id="adjustReverseStop" aria-controls="stopPlanner" disabled>チャートで微調整</button></div>
-<details class="stop-chart-setup"><summary>逆算の説明</summary><p class="note">口座資金・リスク設定の許容損失額を自動入力します。既に損切り価格がある場合は「設定額を適用」で反映します。今回だけ変えたいときは金額を上書きできます。使用ロットは変更しません。手数料・スプレッド・スリッページは含みません。</p></details>
+<details class="stop-chart-setup"><summary>逆算の説明</summary><p class="note">手入力は保有分、連携中は保有・予約分を差し引いた残りを自動入力します。既に損切り価格がある場合は「設定額を適用」で反映します。今回だけ変えたいときは金額を上書きできます。使用ロットは変更しません。手入力では手数料・スプレッド・滑りを含みません。連携中は設定した追加費用と滑りを反映します。</p></details>
 </details>
 </section>
 <section class="mt4-transfer" aria-labelledby="mt4TransferTitle">
@@ -726,13 +801,21 @@ html:has(#fxCalPopup[open]){overflow:hidden}
 </div>
 </section>
 <div id="splitStatus"><p id="splitOut" class="note" role="status"></p><a id="splitRiskSettingsLink" href="#accountSettings" hidden>口座資金・リスク設定へ ↑</a></div>
-<button id="addSplit" type="button" class="secondary" disabled>分割分をまとめて記録</button><p class="note" id="splitSaved" role="status"></p><p class="note">このツール内の保有ポジションに記録します。発注はしません。</p></details></section><details class="fx-menu-target card fold" id="positionSettings"><summary><span class="positions-title">保有ポジション <span id="positionCount" class="tag">0件</span></span><small id="positionSummary" class="positions-summary" hidden></small></summary><div class="fold-body"><div class="grid"><div class="metric"><small>保有中の想定損失合計</small><strong id="openRisk">—</strong></div><div class="metric"><small>保有中の合計リスク率</small><strong id="freeRisk">—</strong></div></div><div id="positions"></div><p class="note">各エントリーの損失許容率は登録時に記録され、次のエントリーでは自由に変更できます。合計リスクは警告用の参考表示で、新規ロットから差し引きません。保有ポジションの想定損失は、登録時の換算レートを使用。最新のレート・手数料・スリッページは自動反映されません。</p></div></details><details class="fx-menu-target card fold" id="tradeCalendar"><summary>取引カレンダー</summary><div class="fold-body">
+<button id="addSplit" type="button" class="secondary" disabled>分割分をまとめて記録</button><p class="note" id="splitSaved" role="status"></p><p class="note">このツール内の保有ポジションに記録します。発注はしません。</p></details></section><details class="fx-menu-target card fold" id="positionSettings"><summary><span class="positions-title">保有ポジション <span id="positionCount" class="tag">0件</span></span><small id="positionSummary" class="positions-summary" hidden></small></summary><div class="fold-body"><div class="grid"><div class="metric"><small>保有中の想定損失合計</small><strong id="openRisk">—</strong></div><div class="metric"><small>保有中の合計リスク率</small><strong id="freeRisk">—</strong></div></div><div id="positions"></div><p class="note">各エントリーの損失許容率は登録時に記録され、次のエントリーでは自由に変更できます。追加の記録では、保有分を含む想定損失が現在の許容額に収まるかを確認します。保有ポジションの想定損失は、登録時の換算レートを使用。最新のレート・手数料・スリッページは自動反映されません。</p></div></details><details class="fx-menu-target card fold" id="tradeCalendar"><summary>取引カレンダー</summary><p class="note mt-only" id="mtCalendarNote" hidden></p><div class="fold-body">
 <div class="fx-cal-nav"><button type="button" class="secondary" id="fxCalPrev" aria-label="前の月">‹</button><strong id="fxCalMonth" aria-live="polite"></strong><button type="button" class="secondary" id="fxCalNext" aria-label="次の月">›</button></div>
 <div class="fx-cal-days" aria-hidden="true"><small data-cal-tone="red">日</small><small>月</small><small>火</small><small>水</small><small>木</small><small>金</small><small data-cal-tone="amber">土</small></div><div class="fx-cal-days" id="fxCalGrid" role="group" aria-label="日付を選択"></div>
 <div class="row"><small class="note">● エントリー　◆ 決済</small><button type="button" class="secondary" id="fxCalToday">今日に戻る</button></div>
 <dialog id="fxCalPopup" aria-labelledby="fxCalPopupTitle"><div class="fx-cal-popup-head"><div><span id="fxCalBroker" class="note"></span><h2 id="fxCalPopupTitle"></h2></div><div class="fx-cal-popup-actions"><button id="fxCalPopupToday" class="secondary" type="button">今日に戻る</button><button id="fxCalPopupClose" class="secondary" type="button" aria-label="取引明細を閉じる" autofocus>×</button></div></div><div id="fxCalDetail" class="fx-cal-detail" aria-live="polite" tabindex="0" role="region" aria-label="取引明細"></div></dialog><p class="note">日本時間。エントリー日はポジションの登録日。登録日が記録されていない過去取引は決済日のみ表示します。</p>
 </div></details>
-<details class="fx-menu-target card fold" id="historySettings"><summary>決済履歴・口座資金の自動更新</summary><div class="fold-body"><p class="note">保有ポジションを決済した場合は、上の「保有ポジション」にある「決済して履歴に登録」を使ってください。エントリー詳細も一緒に記録されます。</p><details class="item" id="manualHistory"><summary style="cursor:pointer;font-weight:700;color:#16436d">過去の未登録取引を追加</summary><p class="warn">⚠ 保有ポジションから決済登録した取引は、ここで再登録しないでください。二重登録すると口座資金が誤って増減します。</p><div class="grid"><div class="field"><label>決済日</label><input id="closeDate" type="date"></div><div class="field"><label for="pnl">売買損益（円・スワップを除く）</label><input id="pnl" type="number" step="any" placeholder="例 -2500"></div><div class="field"><label for="historySwap">スワップ（円・任意）</label><input id="historySwap" type="number" step="any" placeholder="例 -150"></div></div><p class="note">受取はプラス、支払いはマイナス。スワップなしは空欄でOK。合計を残高に反映します。</p><div class="field"><label>メモ</label><input id="memo" placeholder="任意"></div><button id="addHistory">未登録取引の損益を追加</button></details><div class="grid"><div class="metric"><small>更新後の現金残高</small><strong id="historyBalance">—</strong></div><div class="metric"><small>累計確定損益</small><strong id="historyTotal">—</strong></div></div><div class="metric" style="margin-top:10px"><small>更新後のトレード用資金（現金＋クレジット）</small><strong id="historyTradingBalance">—</strong></div><p class="note">履歴をタップすると取引の詳細を確認できます。履歴の「決済後」は現金・クレジット・合計資金をそれぞれ表示します。過去の取引・クレジット変更は日付順に再計算します。</p><div id="history"></div><div class="row fx-menu-target" id="backupSection"><button id="export" class="secondary">選択中の業者をJSONでバックアップ</button><button id="importBtn" class="secondary">バックアップを復元</button></div><input id="importFile" class="hidden" type="file" accept="application/json,.json"><p class="note">バックアップと復元は選択中の業者だけが対象です。履歴と設定はブラウザのローカル保存です。端末間で自動同期されません。ブラウザデータ削除や端末変更に備えてバックアップしてください。</p></div></details><nav id="fxAppDock" class="fx-app-dock" aria-label="取引画面に移動"><a href="#entrySection"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-8-8v16"/></svg><span>エントリー</span></a><a href="#stopMethodSection"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6zM9 12h6"/></svg><span>損切り</span></a><button id="fxDockTradingView" type="button" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19h18M5 14l4-4 4 2 5-6m-3 0h3v3"/></svg><span>チャート</span></button><a href="#splitWorkbench" id="fxDockSplit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h5m0 0v-6h10M9 12h10M9 12v6h10m-3-15 3 3-3 3m0 0 3 3-3 3m0 0 3 3-3 3"/></svg><span>分割</span></a><a href="#positionSettings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16v12H4zM8 8V5h8v3M4 13h16"/></svg><span>保有</span></a><a href="#historySettings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5a7 7 0 1 1-7 7m0 0V8m0 4h4m3-3v4l3 2"/></svg><span>履歴</span></a></nav></main></div><dialog id="entryReasonDialog" class="entry-reason-dialog" aria-labelledby="entryReasonTitle">
+<details class="fx-menu-target card fold" id="historySettings"><summary>決済履歴・口座資金の自動更新</summary><div class="fold-body"><p class="note">保有ポジションを決済した場合は、上の「保有ポジション」にある「決済して履歴に登録」を使ってください。エントリー詳細も一緒に記録されます。</p><details class="item" id="manualHistory"><summary style="cursor:pointer;font-weight:700;color:#16436d">過去の未登録取引を追加</summary><p class="warn">⚠ 保有ポジションから決済登録した取引は、ここで再登録しないでください。二重登録すると口座資金が誤って増減します。</p><div class="grid"><div class="field"><label>決済日</label><input id="closeDate" type="date"></div><div class="field"><label for="pnl">売買損益（円・スワップを除く）</label><input id="pnl" type="number" step="any" placeholder="例 -2500"></div><div class="field"><label for="historySwap">スワップ（円・任意）</label><input id="historySwap" type="number" step="any" placeholder="例 -150"></div></div><p class="note">受取はプラス、支払いはマイナス。スワップなしは空欄でOK。合計を残高に反映します。</p><div class="field"><label>メモ</label><input id="memo" placeholder="任意"></div><button id="addHistory">未登録取引の損益を追加</button></details><div class="grid"><div class="metric"><small>更新後の現金残高</small><strong id="historyBalance">—</strong></div><div class="metric"><small>累計確定損益</small><strong id="historyTotal">—</strong></div></div><div class="metric" style="margin-top:10px"><small>更新後のトレード用資金（現金＋クレジット）</small><strong id="historyTradingBalance">—</strong></div><p class="note">履歴をタップすると取引の詳細を確認できます。履歴の「決済後」は現金・クレジット・合計資金をそれぞれ表示します。過去の取引・クレジット変更は日付順に再計算します。</p><div id="history"></div><p class="note mt-only" id="mtBackupNote" hidden>JSONは手動台帳専用です。MT4口座の同期記録・鍵は含みません。復元は連携OFFで行います。</p><div class="row fx-menu-target" id="backupSection"><button id="export" class="secondary">選択中の業者をJSONでバックアップ</button><button id="importBtn" class="secondary">バックアップを復元</button></div><input id="importFile" class="hidden" type="file" accept="application/json,.json"><p class="note">バックアップと復元は選択中の業者だけが対象です。履歴と設定はブラウザのローカル保存です。端末間で自動同期されません。ブラウザデータ削除や端末変更に備えてバックアップしてください。</p></div></details><details class="fx-menu-target card fold" id="mt4Settings">
+<summary>MT4連携</summary>
+<div class="fold-body">
+<div class="mt-top"><strong id="mtState">手入力</strong><span id="mtIdentity">bitcastle・閲覧専用</span></div>
+<p class="note">この画面には手動で記録した資金と履歴が表示されます。実口座は承認済みの端末で専用画面を開き、緑の接続表示・最終同期・口座末尾を確認してください。</p>
+<div class="mt-buttons"><button type="button" id="bcOpen">bitcastleを開く</button><button type="button" class="secondary" id="bcGuide">使い方</button></div>
+<p class="note" id="mtInfo" role="status">専用画面の許容率も確認してください。手動台帳・認証を別のサイトに送ることはありません。ここにMT4のパスワードや口座番号を入力する必要はありません。</p>
+</div></details>
+<nav id="fxAppDock" class="fx-app-dock" aria-label="取引画面に移動"><a href="#entrySection"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-8-8v16"/></svg><span>エントリー</span></a><a href="#stopMethodSection"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6zM9 12h6"/></svg><span>損切り</span></a><button id="fxDockTradingView" type="button" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19h18M5 14l4-4 4 2 5-6m-3 0h3v3"/></svg><span>チャート</span></button><a href="#splitWorkbench" id="fxDockSplit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h5m0 0v-6h10M9 12h10M9 12v6h10m-3-15 3 3-3 3m0 0 3 3-3 3m0 0 3 3-3 3"/></svg><span>分割</span></a><a href="#positionSettings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16v12H4zM8 8V5h8v3M4 13h16"/></svg><span>保有</span></a><a href="#historySettings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5a7 7 0 1 1-7 7m0 0V8m0 4h4m3-3v4l3 2"/></svg><span>履歴</span></a><a class="mt-dock-link" href="#mt4Settings" aria-label="MT4連携"><svg class="fx-menu-icon mt-link-mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8.6 15.4l6.8-6.8M7 10.4l-2.4 2.4a4.67 4.67 0 0 0 6.6 6.6l2.4-2.4M10.4 7l2.4-2.4a4.67 4.67 0 0 1 6.6 6.6L17 13.6"/></svg><span>MT4<span class="mt-dock-full">連携</span></span></a></nav></main></div><dialog id="entryReasonDialog" class="entry-reason-dialog" aria-labelledby="entryReasonTitle">
 <form id="entryReasonForm"><h2 id="entryReasonTitle">エントリー根拠</h2><p id="entryReasonContext" class="note"></p>
 <fieldset id="reasonTags" class="reason-tags"><legend id="reasonTagLegend">エントリー根拠の分類</legend>
 <div class="reason-tag-buttons"><button type="button" class="secondary" id="reasonTagCp" aria-expanded="false" aria-controls="reasonTagPanel">チャートパターン</button><button type="button" class="secondary" id="reasonTagMove" aria-expanded="false" aria-controls="reasonTagPanel">反発・値動き</button></div>
@@ -754,6 +837,9 @@ html:has(#fxCalPopup[open]){overflow:hidden}
 <p class="err" id="closeTradeError" role="alert"></p>
 <div class="row"><button type="button" class="secondary" id="closeTradeCancel">キャンセル</button><button type="submit">決済を記録</button></div></form></dialog><script>
 (()=>{'use strict';const $=id=>document.getElementById(id),cur=['EUR','GBP','AUD','NZD','USD','CAD','CHF','JPY'],pairs=[];for(let i=0;i<cur.length;i++)for(let j=i+1;j<cur.length;j++)pairs.push(cur[i]+'/'+cur[j]);$('pair').innerHTML=pairs.map(p=>`<option>${p}</option>`).join('');$('risk').innerHTML=Array.from({length:9},(_,i)=>`<option value="${10+i*5}">${10+i*5}%</option>`).join('')+'<option value="custom">詳細設定</option>';
+if('serviceWorker' in navigator&&location.origin==='https://daita1421.github.io'&&['/fx-risk-manager/','/fx-risk-manager/index.html'].includes(location.pathname)){
+ navigator.serviceWorker.register('./bc-documents.js',{scope:'./',updateViaCache:'none'}).catch(()=>{const n=document.getElementById('mtInfo');if(n)n.textContent='画面のオフライン保存ができません。通信と保存領域を確認してください。';});
+}
 const legacyKey='fx_risk_manager_official_v1', brokerListKey='fxrisk_broker_profiles_v1', brokerLastKey='fxrisk_broker_last_v1';
 const legacyProfile={id:'original',name:'これまでのデータ'};
 function readPreferences(k){try{return localStorage.getItem(k);}catch{return null;}}
@@ -767,15 +853,25 @@ let brokers=readProfiles();
 const fromUrl=new URL(location.href).searchParams.get('broker');
 const brokerId=brokers.find(p=>p.id===fromUrl)?.id||brokers.find(p=>p.id===readPreferences(brokerLastKey))?.id||'original';
 let broker=brokers.find(p=>p.id===brokerId);
-const key=brokerId==='original'?legacyKey:legacyKey+':'+brokerId;
+const sourceKey=brokerId==='original'?legacyKey:legacyKey+':'+brokerId;
+const key='fx_risk_manager_official_v2'+sourceKey.slice(legacyKey.length);
 function showBroker(){
  for(const id of ['fxBrokerSelect','fxBrokerQuick']){const list=$(id);list.replaceChildren(...brokers.map(p=>new Option(p.name,p.id)));list.value=brokerId;}
  $('fxBrokerBadge').textContent=broker.name;
  $('mt4TransferBroker').textContent=broker.name;
  $('copyStopStatus').textContent='';
 }
+let routing=false;
 async function selectBroker(id){
- while(writeTask)await writeTask;
+ for(const el of ['fxBrokerSelect','fxBrokerQuick'])$(el).value=brokerId;
+ if(routing)return;
+ routing=true;
+ try{
+   await mt?.drain();
+   while(writeTask)await writeTask;
+   const found=readProfiles().filter(p=>p.id===id);
+   if(found.length!==1||riskRestoreHold()||journalRetry||pendingRaw!==null)throw Error('review manual save');
+ }catch{routing=false;$('fxBrokerNotice').textContent='保存状態を確認するまで業者の切り替えを止めました。';return;}
  const url=new URL(location.href);
  url.searchParams.set('broker',id);url.hash='';
  try{localStorage.setItem(brokerLastKey,id);}catch{}
@@ -786,6 +882,8 @@ function updateBrokers(add){
  if(!name){notice.textContent='業者名を入力してください。';field.focus();return;}
  const latest=readProfiles();
  if(latest.some(p=>p.name.normalize('NFKC').toLowerCase()===name.normalize('NFKC').toLowerCase()&&(add||p.id!==brokerId))){notice.textContent='同じ名前の業者がすでにあります。';return;}
+ if(!add&&mt?.hasRegistration&&name!==broker.name){notice.textContent='MT4の登録がある業者名は変更できません。手動台帳と対象の会社を確認してください。';return;}
+ if(mt?.conflicts(latest,name,add)){notice.textContent='この会社の別名がすでにあります。既存の業者を使用してください。';return;}
  const id=add?'b-'+crypto.randomUUID():brokerId;
  const next=add?[...latest,{id,name}]:latest.map(p=>p.id===id?{id,name}:p);
  try{localStorage.setItem(brokerListKey,JSON.stringify(next));}catch{notice.textContent='ブラウザに保存できませんでした。';return;}
@@ -799,14 +897,341 @@ $('fxBrokerRename').onclick=()=>updateBrokers(false);
 window.addEventListener('storage',e=>{if(e.key===brokerListKey){
  brokers=readProfiles();broker=brokers.find(p=>p.id===brokerId)||broker;showBroker();
 }});
+let bookGate='保存済みの手動台帳を確認しています。',originalView=null,sourceReceipt=null;
+let mt=null;
 const defaults={initial:'0',credit:'0',risk:'20',pair:'USD/JPY',side:'buy',entry:'',stop:'',fx:'',fixedLot:'0.10',splitCount:'3',splitMode:'lot',entryLot:'',marginLeverage:'1000',split1:'',split2:'',split3:'',weight1:'50',weight2:'30',weight3:'20',positions:[],history:[],creditHistory:[]};let storageRaw=readPreferences(key),pendingRaw=null,writeTask=null,saveEpoch=0;
+let damaged=false;
+function validDay(d){
+ return typeof d==='string'&&/^\d{4}-\d\d-\d\d$/.test(d)&&Number.isFinite(Date.parse(d))&&new Date(d).toISOString().slice(0,10)===d;
+}
+function checkData(data,strict){
+ const ids=new Set(),number=x=>(typeof x==='number'||typeof x==='string'&&x.trim()!=='')&&Number.isFinite(+x)&&Math.abs(+x)<=Number.MAX_SAFE_INTEGER;
+ const check=ok=>{if(!ok)throw Error('バックアップの数値・日付・重複・内訳を確認してください');};
+ const unique=r=>{check(r&&typeof r.id==='string'&&r.id.trim()&&!ids.has(r.id));ids.add(r.id);};
+ check(data&&typeof data==='object'&&!Array.isArray(data));
+ if(strict){
+  check(number(data.initial)&&(+data.initial>=0||Array.isArray(data.cashFlows))&&Array.isArray(data.positions)&&Array.isArray(data.history));
+  if(data.credit!==undefined)check(number(data.credit)&&+data.credit>=0);
+  if(data.risk!==undefined)check(riskValue(data.risk));
+ }
+ for(const k of ['history','positions','creditHistory'])if(k in data)check(Array.isArray(data[k]));
+ const position=(p,active)=>{
+  check(p&&pairs.includes(p.pair)&&['buy','sell'].includes(p.side)&&[p.entry,p.stop,p.lot].every(x=>number(x)&&+x>0));
+  if(active||p.id!==undefined)unique(p);
+  if(active){const [u,v]=ratio(+p.lot);check(u*100n%v===0n&&Number.isSafeInteger(Math.round(+p.lot*100)));}
+  if(p.entryDay!==undefined)check(validDay(p.entryDay));
+  check(p.side==='buy'?+p.entry>+p.stop:+p.entry<+p.stop);
+  if(active||p.risk!=null){
+   const fx=p.pair.endsWith('/JPY')?1:p.fx;
+   check(number(fx)&&+fx>0&&number(p.risk)&&+p.risk>=0);
+   const risk=Math.abs(+p.entry-+p.stop)*100000*(+p.lot)*fx;
+   check(Math.abs(+p.risk-risk)<=Math.max(.00001,risk*1e-9));
+  }
+ };
+ for(const p of data.positions||[])position(p,true);
+ for(const h of data.history||[]){
+  unique(h);check(validDay(h.date)&&number(h.pnl));
+  if('tradePnl' in h||'swap' in h)check(number(h.tradePnl)&&number(h.swap)&&Math.abs(+h.tradePnl+ +h.swap- +h.pnl)<1e-6);
+  if(h.trade){position(h.trade,false);if(h.trade.entryDay)check(h.trade.entryDay<=h.date);}
+ }
+ if(Number(data.initial)<0)check(Array.isArray(data.cashFlows)&&data.cashFlows.length>0);
+ if('creditRuleCount' in data)check(Number.isSafeInteger(data.creditRuleCount)&&data.creditRuleCount>0&&Array.isArray(data.cashFlows));
+ if('openingCash' in data||'cashFlows' in data){
+  check(Number.isSafeInteger(data.openingCash)&&data.openingCash>=0&&Array.isArray(data.cashFlows)&&data.cashFlows.length>0);
+  let net=BigInt(data.openingCash);
+  const orders=new Set();let lastOrder=0,ruleCount=0;
+  for(const h of [...(data.creditHistory||[]),...(data.history||[])]){
+   if(h.ledgerOrder==null)continue;
+   check(ledgerOrder(h)>0&&!orders.has(h.ledgerOrder));orders.add(h.ledgerOrder);
+  }
+  for(const h of data.cashFlows){
+   unique(h);check(validDay(h.date)&&Number.isSafeInteger(h.amount)&&h.amount!==0&&ledgerOrder(h)>0&&!orders.has(h.ledgerOrder));
+   if('creditRule' in h){
+    check(h.amount<0&&(h.creditRule==='BB-20250408'||h.creditRule==='BC-FX'));
+    ruleCount++;
+   }
+   check(h.ledgerOrder>lastOrder&&h.date<=fxJapanDay());lastOrder=h.ledgerOrder;orders.add(h.ledgerOrder);net+=BigInt(h.amount);
+   check(net>=BigInt(Number.MIN_SAFE_INTEGER)&&net<=BigInt(Number.MAX_SAFE_INTEGER));
+  }
+  check(ruleCount===(data.creditRuleCount??0));
+  check(number(data.initial)&&Number.isSafeInteger(+data.initial)&&Number(net)===+data.initial);
+  if(net<0n)check(wholeYen(data.initial));
+  const account=replayAccount(data,+data.initial,Number(data.credit||0));
+  check(!account.cashShortfall&&!account.unsafe&&Number.isFinite(account.total));
+ }
+ for(const h of data.creditHistory||[]){unique(h);check(validDay(h.date)&&number(h.amount)&&Number.isSafeInteger(+h.amount));}
+}
 function decodeState(raw){
  const fresh={...defaults,positions:[],history:[],creditHistory:[]};
- let data;try{data={...fresh,...JSON.parse(raw||'{}')}}catch{data=fresh;}
- for(const field of ['creditHistory','positions','history'])if(!Array.isArray(data[field]))data[field]=[];
- return data;
+ damaged=false;
+ if(raw===null)return fresh;
+ try{const data=JSON.parse(raw);checkData(data,false);
+  if('risk' in data&&!riskValue(data.risk))throw Error('invalid stored risk');return {...fresh,...data};}
+ catch{damaged=true;return fresh;}
 }
 let state=decodeState(storageRaw);
+// Local test candidate only. Manual book and preferences are distinct from the
+// MT4 link. Never copy browser credentials or a relay snapshot into this record.
+// Web Locks supplies ordering. The temporary per-document key makes a pending
+// manual write recoverable after a tab is terminated while waiting for the lock.
+const journalPrefix='fxrisk.manual.pending.v1:'+key+'#';
+let journalOwn='',journalLive=false,journalBusy=false,journalHalted=false;
+const journalAgeMs=24*60*60*1000;
+const journalConflict='別の画面の保存を優先しました。この画面の未保存の操作は、最新の内容を確認してからやり直してください。';
+const journalWarning='この端末の保存データを確認できません。';
+let journalPeer=false,journalPeerConflict=false;
+const reviewFlag='fxrisk.manual.unconfirmed.v1:'+key;
+let journalReview=false,journalRetry=false;
+try{journalReview=sessionStorage.getItem(reviewFlag)==='1';}catch{journalHalted=true;}
+// A broker's manual ledger is never
+// changed here. A small, separate status survives tab closure. It contains
+// no account number, setting, password, ticket or amount.
+const reviewScope='fxrisk.rate.v2:';
+const okRateToken='o'+'0'.repeat(36);
+const rateStamp=slot=>reviewScope+'stamp:'+slot;
+const rateSeat=slot=>reviewScope+'ready:'+slot;
+let seenReviewToken=null;
+function readRateStamp(slot){
+ if(localStorage.getItem(rateSeat(slot))!=='1')throw Error('review storage unavailable');
+ return localStorage.getItem(rateStamp(slot));
+}
+function provisionRateReview(){
+ if(damaged)return;
+ try{
+  // Only the first visit provisions a seat. From then on a missing stamp is
+  // a failure and must never be silently replaced at boot.
+  if(localStorage.getItem(rateSeat(key))===null&&localStorage.getItem(rateStamp(key))===null){
+   localStorage.setItem(rateSeat(key),'1');
+   localStorage.setItem(rateStamp(key),okRateToken);
+  }
+  seenReviewToken=readRateStamp(key);
+  if(seenReviewToken!==okRateToken)journalReview=true;
+ }catch{journalHalted=true}
+}
+function holdSharedRate(){
+ if(journalHalted||journalBusy||journalPeer||journalReview||damaged)return true;
+ try{
+  const latestMark=readRateStamp(key);
+  if(journalRetry){
+   if(latestMark===seenReviewToken)return false;
+   journalHalted=true;return true;
+  }
+  if(latestMark===okRateToken)return false;
+  seenReviewToken=latestMark;journalReview=true;
+ }catch{
+  // An unreadable review token invalidates this edit just like a failed
+  // ledger write. Do not let another tab silently use a higher old rate.
+  warnRateReview();journalHalted=true;
+ }
+ return true;
+}
+function markRateUnconfirmed(){
+ // The replacement is the same size even when quota is tight. If writes
+ // are refused, drop just this synthetic receipt. Its seat stays enrolled.
+ try{
+  const next='!'+crypto.randomUUID();
+  localStorage.setItem(rateStamp(key),next);
+  if(readRateStamp(key)===next)return;
+ }catch{}
+ try{localStorage.removeItem(rateStamp(key))}catch{}
+}
+function confirmRateStamp(){
+ // Called only after an explicit user confirmation and an exact ledger
+ // readback. A later notice from another tab must not be acknowledged.
+ if(readRateStamp(key)!==seenReviewToken)throw Error('review changed');
+ localStorage.setItem(rateStamp(key),okRateToken);
+ if(readRateStamp(key)!==okRateToken)throw Error('review not committed');
+ seenReviewToken=okRateToken;
+}
+function inspectRateNotice(){
+ if(!journalLive||journalHalted||journalBusy)return;
+ // A tab which displayed an error still needs *its own* confirmation or
+ // reload. A peer tab never silently substitutes the former higher limit.
+ if(holdSharedRate())refresh(false);
+}
+window.addEventListener('storage',e=>{
+ if(e.key===null||e.key===rateStamp(key)||e.key===rateSeat(key))inspectRateNotice();
+});
+window.addEventListener('pageshow',e=>{if(e.persisted)inspectRateNotice()});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)inspectRateNotice()});
+// A failed rate update invalidates quantity calculations, not a verified
+// manual book. Avoid drawing an empty account when opening a fresh tab.
+let reviewedManualBook=null;
+function showVerifiedManualBook(){
+ if(!mt||mt.enabled||!canReviewRate()||pendingRaw!==null||!storageRaw||reviewedManualBook===storageRaw)return;
+ try{
+  if(localStorage.getItem(key)!==storageRaw||journalList().length||!cashInputOK()||!creditInputOK())return;
+  const saved=JSON.parse(storageRaw);
+  checkData(saved,false);
+  if(Number(saved.initial)!==Number($('initial').value)||Number(saved.credit??0)!==Number($('credit').value))return;
+  for(const k of ['openingCash','cashFlows','history','positions','creditHistory']){
+   if(JSON.stringify(saved[k]??null)!==JSON.stringify(state[k]??null))return;
+  }
+  const a=replayAccount(saved,Number(saved.initial),Number(saved.credit??0));
+  if(invalidCashLedger(a)||a.creditShortfall!==0||a.total>Number.MAX_SAFE_INTEGER)return;
+  $('balanceOut').textContent=money(a.total);
+  $('cashOut').textContent=money(a.cash);
+  $('creditOut').textContent=money(a.credit);
+  renderCreditHistory();renderPositions();renderHistory();renderTradeCalendar();
+  reviewedManualBook=storageRaw;
+ }catch{journalHalted=true}
+}
+// Receipt and rate status are provisioned only after a validated copy.
+
+function editedRate(){
+ try{return journalRetry||String(appliedRisk)!==String(JSON.parse(storageRaw||"{}").risk??defaults.risk);}catch{return true;}
+}
+function warnRateReview(){
+ if(!editedRate())return;
+ markRateUnconfirmed();
+ try{sessionStorage.setItem(reviewFlag,'1');}catch{}
+}
+function canReviewRate(){return journalReview&&!damaged&&!journalBusy&&!journalHalted&&!journalPeer;}
+function beginRateReview(value){
+ if(canReviewRate()&&riskValue(value)){journalReview=false;journalRetry=true;}
+}
+function finishRateReview(){
+ if(!journalRetry)return;
+ try{
+  if(localStorage.getItem(key)!==storageRaw||riskValue(JSON.parse(storageRaw).risk)!==appliedRisk)throw Error("unconfirmed");
+  confirmRateStamp();sessionStorage.removeItem(reviewFlag);journalRetry=false;
+  saveNotice('');
+ }catch{journalHalted=true;refresh(false);}
+}
+function riskRestoreHold(){if(bookGate)return true;if(!stableOriginal()){warnRateReview();bookGate='旧画面の保存内容が変わりました。画面を開き直して台帳を確認してください。';journalHalted=true;return true;}return holdSharedRate();}
+function riskRestoreReason(){
+ if(bookGate)return bookGate;
+ if(damaged)return '保存データの破損を検出しました。上書きを停止しています。';
+ if(journalHalted)return '保存が未確認です。許容率と台帳を確認するまで試算できません。';
+ if(canReviewRate())return '前回の許容率を保存できませんでした。「口座資金・リスク設定」で率を入れ直してください。';
+ return journalPeer?'別の画面の保存を確認しています。':'保存中の許容率と台帳を確認しています。';
+}
+function suppressCalculation(){
+ for(const id of ['allowOut','remainOut','diffOut','lossOut','lossPct','qtyOut','usedLotOut','mtMax','mtUsage','mtRemaining','newMargin','marginLoss','marginSpare','marginPct','addRiskBefore','addRiskAfter','reverseStop','reverseLot','mt4TransferLot','mt4TransferStop','splitLotTotal','splitLossTotal','splitLossLimit','splitCompareRiskTotal','splitCompareLotTotal','splitCompareRiskLoss','splitCompareLotLoss','splitCompareRiskRemaining','splitCompareLotRemaining','splitLot1','splitLot2','splitLot3','splitLoss1','splitLoss2','splitLoss3','stopLineLoss']){
+  const el=$(id);if(el&&!el.childElementCount)el.textContent='—';
+ }
+ for(const id of ['risk','riskCustomApply','addSingle','addSplit','copyStop','copyChartStop','reverseUseAllowance','adjustReverseStop'])$(id).disabled=true;
+ $('risk').value='';
+ if(!reverseManual)$('reverseYen').value='';
+ if(canReviewRate())$('risk').disabled=$('riskCustomApply').disabled=false;
+ reverseArmed=false;reverseAllowance=NaN;
+ for(const id of ['copyStopStatus','copyChartStopStatus','splitCompareLotReason','splitCompareRiskReason','reverseStatus'])$(id).textContent='';
+ if($('stopPlanner').open)$('stopPlannerHint').textContent=riskRestoreReason();
+ if(calc){calc.ready=false;calc.riskInputsReady=false;calc.overBudget=true;calc.splits=[];calc.reverse=NaN;}
+ saveNotice(riskRestoreReason());
+}
+function resumeCalculation(){
+ if(!riskRestoreHold()){
+  $('risk').disabled=false;$('riskCustomApply').disabled=false;setRisk(state.risk);
+  saveNotice(journalPeerConflict?journalConflict:'');journalPeerConflict=false;
+ }
+ refresh(false);
+ document.dispatchEvent(new Event('fx-state-sync'));
+}
+function inspectPendingPeer(){
+ if(!journalLive||journalBusy||journalHalted)return;
+ try{
+  const other=journalList().some(id=>id!==journalOwn);
+  if(other&&!journalPeer){journalPeer=true;refresh(false);return;}
+  if(other)return;
+  const waiting=journalPeer;syncStored();
+  if(waiting){journalPeer=false;resumeCalculation();}
+ }catch{journalHalted=true;refresh(false);}
+}
+ window.addEventListener('storage',e=>{if(e.key===null||e.key===key||e.key?.startsWith(journalPrefix))inspectPendingPeer();});
+ window.addEventListener('pageshow',e=>{if(e.persisted)inspectPendingPeer();});
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)inspectPendingPeer();});
+function journalList(){
+ return Object.keys(localStorage).filter(n=>n.startsWith(journalPrefix));
+}
+function journalRemove(id){
+ // Only remove this exact staged item. Never remove a book or reset another broker.
+ if(!id||!id.startsWith(journalPrefix)||!/^[\da-f-]{36}$/.test(id.slice(journalPrefix.length)))return;
+ localStorage.removeItem(id);
+}
+function journalDone(){
+ if(!journalOwn)return;
+ try{journalRemove(journalOwn);journalOwn='';}
+ catch{saveNotice(journalWarning);}
+}
+function journalStage(next){
+ if(!journalLive||!navigator.locks?.request)return;
+ if(next===storageRaw){journalDone();return;}
+ const previous=storageRaw??'';
+ // Store an exact precondition and a single edit. Bound growth when a long
+ // history changes only by a single row. No partial delta is applied to disk.
+ let i=0,j=0;
+ const n=Math.min(previous.length,next.length);
+ while(i<n&&previous[i]===next[i])i++;
+ while(j<n-i&&previous[previous.length-j-1]===next[next.length-j-1])j++;
+ const current=journalOwn||journalPrefix+crypto.randomUUID();
+ const raw=JSON.stringify({v:1,book:key,id:current,t:Date.now(),base:storageRaw,left:i,right:j,insert:next.slice(i,next.length-j)});
+ localStorage.setItem(current,raw);
+ journalOwn=current;
+ if(localStorage.getItem(current)!==raw)throw Error('journal unavailable');
+}
+function journalReplay(staged){
+ // Inside the existing per-book lock, always re-read the authoritative value.
+ const disk=localStorage.getItem(key),pending=[];
+ if(journalList().some(id=>!staged.includes(id)))throw Error('pending set changed');
+ for(const id of staged){
+  const raw=localStorage.getItem(id);
+  if(raw===null)continue;
+  const z=JSON.parse(raw);
+  if(!z||z.v!==1||z.book!==key||z.id!==id||!/^[\da-f-]{36}$/.test(id.slice(journalPrefix.length))||
+     typeof z.insert!=='string'||!(z.base===null||typeof z.base==='string')||
+     ![z.left,z.right,z.t].every(x=>Number.isSafeInteger(x)&&x>=0))throw Error('invalid temporary record');
+  const old=z.base??'';
+  if(z.left+z.right>old.length)throw Error('invalid range');
+  const next=old.slice(0,z.left)+z.insert+old.slice(old.length-z.right);
+  if(next===disk){journalRemove(id);continue;}
+  // Never guess a reconciliation, recover an obsolete draft, or resurrect
+  // a transaction after an explicit reset or another committed transaction.
+  if(z.base!==disk||z.t>Date.now()+5000||Date.now()-z.t>journalAgeMs)throw Error('review required');
+  const data=JSON.parse(next);
+  checkData(data,true);
+  const a=replayAccount(data,+data.initial,Number(data.credit??0));
+  if(invalidCashLedger(a)||!riskValue(data.risk))throw Error('ledger validation');
+  pending.push({id,raw,next});
+ }
+ if(pending.length>1)throw Error('conflicting drafts');
+ if(!pending.length)return false;
+ const {id,raw,next}=pending[0];
+ if(damaged||localStorage.getItem(key)!==disk||localStorage.getItem(id)!==raw)throw Error('precondition changed');
+ localStorage.setItem(key,next);
+ if(localStorage.getItem(key)!==next)throw Error('readback');
+ journalRemove(id);
+ return true;
+}
+function journalBoot(){
+ let staged;
+ try{staged=journalList();}catch{journalHalted=true;refresh(false);return;}
+ if(!staged.length){
+  refresh();journalLive=true;return;
+ }
+ journalBusy=true;
+ refresh(false);
+ const run=()=>{
+  if(!navigator.locks?.request)throw Error('cannot recover without a lock');
+  const restored=journalReplay(staged);
+  if(localStorage.getItem(key)!==storageRaw){
+   // Reload from disk before reflecting a recovered row. No profit recalculation
+   // is added to a value obtained from MT4.
+   syncStored();
+   if(restored)saveNotice('');
+  }
+ };
+ writeTask=(navigator.locks?.request ? navigator.locks.request('fxrisk-save:'+key,run) : Promise.reject(Error('no lock')))
+  .catch(()=>{
+   journalHalted=true;saveEpoch++;
+   try{syncStored();}catch{}
+   saveNotice(journalWarning);
+  }).finally(()=>{
+   journalBusy=false;journalLive=true;writeTask=null;
+   resumeCalculation();
+  });
+}
+
 const weightIds=['weight1','weight2','weight3'];
 let activeWeightKey;
 function splitWeightKey(){return $('splitMode').value==='risk'?($('splitCount').value==='2'?'riskPercent2':'riskPercent3'):'lot';}
@@ -843,10 +1268,11 @@ function saveSplitWeights(){
 const ids=['initial','credit','risk','pair','side','entry','stop','fx','entryLot','marginLeverage','splitCount','splitMode','split1','split2','split3'];function formatEntryLot(){const field=$('entryLot'),value=field.value;if(/^[0-9]+$/.test(value)&&Number.isFinite(Number(value)))field.value=value+'.0';}
 let appliedRisk='20';
 function riskValue(raw){
+ if(typeof raw!=='string'&&typeof raw!=='number')return '';
  const clean=String(raw??'').normalize('NFKC').trim();
  if(!/^[0-9]{1,2}(?:[.][0-9])?$/.test(clean))return '';
  const value=Number(clean);
- return value>=10&&value<=50?String(value):'';
+ return value>=0.1&&value<=50?String(value):'';
 }
 function setRisk(raw){
  const field=$('risk'), value=riskValue(raw)||defaults.risk;
@@ -869,21 +1295,22 @@ function closeRiskEditor(){
  clearRiskError();
 }
 function openRiskEditor(){
- $('risk').value=appliedRisk;
+ $('risk').value=journalReview?'':appliedRisk;
  $('riskCustomPanel').hidden=false;
  clearRiskError();
- $('riskCustom').value=appliedRisk;
+ $('riskCustom').value=journalReview?'':appliedRisk;
  $('riskCustom').focus({preventScroll:true});
  $('riskCustom').select();
 }
 function applyRiskEditor(){
  const value=riskValue($('riskCustom').value);
  if(!value){
-  $('riskCustomError').textContent='10〜50％で、小数第1位まで入力してください。';
+  $('riskCustomError').textContent='0.1〜50％で、小数第1位まで入力してください。';
   $('riskCustomError').hidden=false;
   $('riskCustom').setAttribute('aria-invalid','true');
   return;
  }
+ beginRateReview(value);
  setRisk(value);
  closeRiskEditor();
  refresh();
@@ -893,7 +1320,10 @@ $('riskCustomApply').onclick=applyRiskEditor;
 $('riskCustomCancel').onclick=()=>{closeRiskEditor();$('risk').focus({preventScroll:true});};
 $('riskCustom').addEventListener('input',clearRiskError);
 $('riskCustom').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();applyRiskEditor();}});
+let editingContribution=false,editingCredit=false;
 function restoreFields(){
+ editingContribution=false;editingCredit=false;
+ $('credit').removeAttribute('aria-invalid');
  closeRiskEditor();
  ids.forEach(id=>{
   if(id==='risk'){setRisk(state.risk);return;}
@@ -913,21 +1343,141 @@ function restoreFields(){
  formatEntryLot();
 }
 $('entryLot').addEventListener('blur',formatEntryLot);
-restoreFields();$('closeDate').value=new Date().toLocaleDateString('sv-SE');$('creditDate').value=new Date().toLocaleDateString('sv-SE');const n=v=>Number(v),valid=v=>v!==''&&v!==null&&Number.isFinite(n(v)),money=v=>Number.isFinite(v)?Math.round(v).toLocaleString('ja-JP')+'円':'—',num=(v,d=2)=>Number.isFinite(v)?v.toLocaleString('ja-JP',{maximumFractionDigits:d,minimumFractionDigits:d}):'—',esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));function ledger(){const events=[...state.history.map((h,i)=>({kind:'trade',date:String(h.date||''),index:i,item:h})),...(state.creditHistory||[]).map((h,i)=>({kind:'credit',date:String(h.date||''),index:i,item:h}))];events.sort((a,b)=>a.date.localeCompare(b.date)||ledgerOrder(a.item)-ledgerOrder(b.item)||(a.kind===b.kind?a.index-b.index:a.kind==='credit'?-1:1));let cash=Math.max(0,n($('initial').value)),credit=Math.max(0,n($('credit').value));const snapshots={},creditSnapshots={};let uncovered=0;for(const event of events){if(event.kind==='credit'){credit+=n(event.item.amount);if(credit<0){uncovered+=-credit;credit=0}creditSnapshots[event.item.id]={cash,credit,total:cash+credit};}else{const pnl=n(event.item.pnl);if(pnl>=0)cash+=pnl;else{let remaining=-pnl;const cashUsed=Math.min(cash,remaining);cash-=cashUsed;remaining-=cashUsed;const creditUsed=Math.min(credit,remaining);credit-=creditUsed;remaining-=creditUsed;uncovered+=remaining;}snapshots[event.item.id]={cash,credit,total:cash+credit};}}return {cash,credit,total:cash+credit,snapshots,creditSnapshots,uncovered};}
+restoreFields();$('closeDate').value=new Date().toLocaleDateString('sv-SE');$('creditDate').value=new Date().toLocaleDateString('sv-SE');const n=v=>Number(v),valid=v=>v!==''&&v!==null&&Number.isFinite(n(v)),money=v=>Number.isFinite(v)?Math.round(v).toLocaleString('ja-JP')+'円':'—',num=(v,d=2)=>Number.isFinite(v)?v.toLocaleString('ja-JP',{maximumFractionDigits:d,minimumFractionDigits:d}):'—',esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));function ledger(){
+ const rawCash=n($('initial').value),rawBonus=n($('credit').value);
+ // Invalid partial text must not reach the decimal ledger. The draft guard
+ // suppresses both position entry and sizing until the value can be parsed.
+ return replayAccount(state,Number.isFinite(rawCash)?rawCash:n(state.initial),
+  Number.isFinite(rawBonus)?rawBonus:n(state.credit));
+}
+function currencySum(a,b){
+ if(Number.isSafeInteger(a)&&Number.isSafeInteger(b))return a+b;
+ if(!Number.isFinite(a)||!Number.isFinite(b))return NaN;
+ const [x,y]=ratio(a),[u,v]=ratio(b),scale=y>v?y:v;
+ return decimalAmount(x*(scale/y)+u*(scale/v),scale);
+}
+function replayAccount(book,initial,bonus){
+ const events=[];
+ for(const [kind,list] of [['credit',book.creditHistory],['trade',book.history],['cash',book.cashFlows]]){
+  for(const item of list||[])events.push({kind,date:String(item.date||''),item});
+ }
+ events.sort((a,b)=>a.date.localeCompare(b.date)||ledgerOrder(a.item)-ledgerOrder(b.item));
+ const start=Math.max(0,book.openingCash??initial),initialCredit=Math.max(0,bonus);
+ const snapshots=Object.create(null),creditSnapshots=Object.create(null);
+ let scale=1n;
+ function asRatio(value){
+  if(!Number.isFinite(value))throw Error('バックアップの数値・日付・重複・内訳を確認してください');
+  if(Number.isSafeInteger(value))return [BigInt(value),1n];
+  const parts=ratio(value);
+  if(parts[1]>scale)scale=parts[1];
+  return parts;
+ }
+ const startParts=asRatio(start),creditParts=asRatio(initialCredit);
+ for(const ev of events)ev.parts=asRatio(Number(ev.kind==='trade'?ev.item.pnl:ev.item.amount));
+ const scaled=([a,d])=>a*(scale/d);
+ const amount=x=>scale===1n?Number(x):decimalAmount(x,scale);
+ const limit=BigInt(Number.MAX_SAFE_INTEGER)*scale;
+ let cash=scaled(startParts),credit=scaled(creditParts),unsafe=cash+credit>limit;
+ let uncovered=0n,cashShortfall=0n,creditShortfall=0n;
+ const snapshot=()=>({cash:amount(cash),credit:amount(credit),total:amount(cash+credit)});
+ for(const {kind,item,parts} of events){
+  const value=scaled(parts);
+  if(kind==='cash'){
+   const priorCash=cash;
+   cash+=value;
+   if(value<0n&&cash>=0n&&credit>0n){
+    if(item.creditRule==='BC-FX')credit=0n;
+    // The debit already includes any fee. Whole JPY rounded down for
+    // the remaining bonus, pending reconciliation with the statement.
+    if(item.creditRule==='BB-20250408')credit=(credit*cash/(priorCash*scale))*scale;
+   }
+   if(cash<0n){cashShortfall-=cash;cash=0n;}
+  }else if(kind==='credit'){
+   credit+=value;
+   if(credit<0n){creditShortfall-=credit;uncovered-=credit;credit=0n;}
+   creditSnapshots[item.id]=snapshot();
+  }else{
+   cash+=value;
+   if(cash<0n){
+    credit+=cash;cash=0n;
+    if(credit<0n){uncovered-=credit;credit=0n;}
+   }
+   snapshots[item.id]=snapshot();
+  }
+  if(cash+credit>limit)unsafe=true;
+ }
+ return {...snapshot(),snapshots,creditSnapshots,uncovered:amount(uncovered),
+   creditShortfall:amount(creditShortfall),cashShortfall:amount(cashShortfall),unsafe};
+}
 function ledgerOrder(item){return Number.isSafeInteger(item?.ledgerOrder)&&item.ledgerOrder>0&&item.ledgerOrder<Number.MAX_SAFE_INTEGER?item.ledgerOrder:0;}
 function nextLedgerOrder(){
  let next=0;
- for(const rows of [state.history,state.creditHistory])for(const item of rows)next=Math.max(next,ledgerOrder(item));
+ for(const rows of [state.history,state.creditHistory,state.cashFlows||[]])for(const item of rows)next=Math.max(next,ledgerOrder(item));
  return next+1;
 }
+// A negative net contribution is possible after realized gains. Neither credit
+// nor later profits can fund a withdrawal that overdraws cash on its own date.
+function wholeYen(raw){
+ return (typeof raw==='number'||typeof raw==='string'&&/^-?\d+(?:\.0+)?$/.test(raw))&&Number.isSafeInteger(Number(raw));
+}
+function creditInputOK(){
+ const raw=$('credit').value,value=Number(raw);
+ if(raw===''||!Number.isFinite(value)||value<0||value>Number.MAX_SAFE_INTEGER)return false;
+ // Preserve fractional credit from a valid earlier import without rounding it.
+ return wholeYen(raw)||String(state.credit)===raw;
+}
+function cashInputOK(){
+ if(editingContribution&&$('initial').getAttribute('aria-invalid')==='true')return false;
+ const raw=$('initial').value,amount=Number(raw);
+ if(!wholeYen(raw))return false;
+ return amount>=0||!!(state.cashFlows?.length&&state.openingCash>=0&&amount===Number(state.initial));
+}
+function activeCreditRule(){
+ const label=typeof broker==='undefined'?'':String(broker.name||'').normalize('NFKC').trim().toLowerCase().replace(/\s+/g,'');
+ if(label==='bigboss')return 'BB-20250408';
+ if(label==='bitcastle'||label==='bitcastlefx')return 'BC-FX';
+ return '';
+}
+function creditedOpening(){
+ return !!(activeCreditRule()&&Number(state.initial)>0&&(Number(state.credit)>0||state.creditHistory?.length));
+}
+function stageContribution(){
+ const raw=$('initial').value,amount=Number(raw),prev=Number(state.initial);
+ if(!wholeYen(raw))return false;
+ const policy=activeCreditRule();
+ if(!state.history.length&&!state.cashFlows?.length&&!(amount<prev&&creditedOpening()))return amount>=0;
+ if(!Number.isSafeInteger(prev))return false;
+ if(amount===prev)return cashInputOK();
+ const openingCash=state.openingCash??prev,delta=amount-prev,order=nextLedgerOrder();
+ if(openingCash<0||!Number.isSafeInteger(openingCash)||!Number.isSafeInteger(delta)||!ledgerOrder({ledgerOrder:order}))return false;
+ const flow={id:crypto.randomUUID(),ledgerOrder:order,amount:delta,date:fxJapanDay()};
+ const next={...state,initial:String(amount),openingCash,cashFlows:[...(state.cashFlows||[]),flow]};
+ if(delta<0&&policy){
+  flow.creditRule=policy;
+  next.creditRuleCount=(state.creditRuleCount||0)+1;
+ }
+ const a=replayAccount(next,amount,Number($('credit').value));
+ if(a.cashShortfall||a.unsafe||!Number.isFinite(a.total))return false;
+ state=next;
+ return true;
+}
+function invalidCashLedger(a){return a.unsafe||a.cashShortfall!==0||!Number.isFinite(a.total);}
 function saveNotice(text){
  const el=$('fxSaveNotice');
  el.hidden=!text;el.textContent=text;
 }
 function syncStored(){
+ if(bookGate)return false;
  const latest=localStorage.getItem(key);
+ if(latest===null||!stableOriginal()){lockBook('台帳の変更または欠落を検出しました。保存と試算を停止しました。旧画面を閉じ、データを消さずに開き直してください。');return false;}
+ if(latest!==storageRaw){try{checkData(JSON.parse(latest),true)}catch{lockBook('変更された台帳の確認に失敗しました。保存と試算を停止しました。');return false}}
  if(latest===storageRaw)return true;
  const conflict=pendingRaw!==null;
+ if(conflict){
+  if(journalPeer)journalPeerConflict=true;
+  if(editedRate()){warnRateReview();journalHalted=true;}
+  journalDone();
+ }
  pendingRaw=null;saveEpoch++;storageRaw=latest;state=decodeState(latest);
  for(const id of ['entryReasonDialog','closeTradeDialog'])if($(id).open)$(id).close();
  for(const id of ['entrySaved','splitSaved'])$(id).textContent='';
@@ -936,35 +1486,67 @@ function syncStored(){
  saveNotice(conflict?'別の画面の保存を優先しました。この画面の未保存の操作は、最新の内容を確認してからやり直してください。':'別の画面で保存された最新の内容を表示しています。');
  return false;
 }
+function failedWrite(){
+ if(editedRate()){if(!journalOwn)warnRateReview();journalHalted=true;}
+ if(!journalHalted)journalDone();
+ pendingRaw=null;saveEpoch++;
+ // Roll back uncommitted transactions. Keep input fields available for retry.
+ state=decodeState(storageRaw);
+ $('initial').value=state.initial;$('credit').value=state.credit;
+ refresh(false);
+ saveNotice('この端末に保存できませんでした。内容を確認し、再度操作してください。');
+}
 function flushWrite(){
+ if(!stableOriginal()){warnRateReview();journalHalted=true;pendingRaw=null;refresh(false);return;}
  try{
   if(!syncStored()||pendingRaw===null)return;
   const next=pendingRaw;pendingRaw=null;
-  if(next!==storageRaw){localStorage.setItem(key,next);storageRaw=next;saveNotice('');}
- }catch{pendingRaw=null;saveEpoch++;saveNotice('この端末に保存できませんでした。内容を確認し、再度操作してください。');}
+  if(next!==storageRaw){localStorage.setItem(key,next);if(localStorage.getItem(key)!==next)throw Error('readback');storageRaw=next;saveNotice('');}
+  finishRateReview();
+  journalDone();
+ }catch{failedWrite();}
 }
 function requestWrite(){
  if(writeTask)return;
  if(!navigator.locks?.request){flushWrite();return;}
  writeTask=navigator.locks.request('fxrisk-save:'+key,flushWrite)
-  .catch(()=>{pendingRaw=null;saveEpoch++;saveNotice('この端末に保存できませんでした。再度操作してください。');})
+  .catch(failedWrite)
   .finally(()=>{writeTask=null;if(pendingRaw!==null)requestWrite();});
 }
 async function saveConfirmed(){
+ if(journalHalted||journalPeer||journalReview)return false;
  const started=saveEpoch;
  while(writeTask)await writeTask;
- return started===saveEpoch;
+ return !journalHalted&&!journalPeer&&!journalReview&&started===saveEpoch;
 }
 function save(){
+ if(riskRestoreHold()){saveNotice(riskRestoreReason());return false;}
+ if(damaged){saveNotice('保存データの破損を検出しました。上書きを停止しています。');return false;}
  try{if(!syncStored())return false;}
- catch{saveNotice('この端末の保存データを確認できません。');return false;}
+ catch{warnRateReview();journalHalted=true;refresh(false);return false;}
+ // A fetch, timer, or redraw must never commit a partially typed withdrawal.
+ if(editingContribution||editingCredit)return false;
+ if(!creditInputOK()){
+  refresh(false);saveNotice('現金残高が不足するか入力が無効です。');return false;
+ }
+ if(!state.history.length&&!state.cashFlows?.length&&!cashInputOK()){
+  refresh(false);return false;
+ }
+ if(!stageContribution()||invalidCashLedger(ledger())){
+  saveEpoch++;
+  state=decodeState(pendingRaw??storageRaw);
+  $('initial').value=state.initial;$('credit').value=state.credit;
+  refresh(false);saveNotice('現金残高が不足するため変更できません。');
+  return false;
+ }
  saveSplitWeights();
  ids.forEach(id=>state[id]=$(id).value);
  const next=JSON.stringify(state);
- if(next===storageRaw&&pendingRaw===null)return true;
+ if(next===storageRaw&&pendingRaw===null){finishRateReview();return !journalHalted;}
+ try{journalStage(next);}catch{warnRateReview();failedWrite();return false;}
  pendingRaw=next;
- requestWrite();
- return true;
+ const epoch=saveEpoch;requestWrite();
+ return epoch===saveEpoch;
 }
 window.addEventListener('storage',e=>{if(e.storageArea===localStorage&&(e.key===key||e.key===null)){try{syncStored();}catch{/* A later action will show a save error. */}}});
 $('fxAppReload').addEventListener('click',async event=>{
@@ -977,14 +1559,14 @@ $('fxAppReload').addEventListener('click',async event=>{
  }
  button.disabled=false;
 });
-function reversePrice(entry, lots, yenAmount, fx, isBuy, decimals){
- const factor=10**decimals, cost=lots*100000*fx;
- const boundary=entry+(isBuy?-1:1)*yenAmount/cost;
- const ticks=boundary*factor;
- if(!Number.isFinite(cost)||cost<=0||!Number.isSafeInteger(Math.trunc(ticks)))return NaN;
- const eps=Math.max(1,Math.abs(ticks))*Number.EPSILON*4;
- const candidate=(isBuy?Math.ceil(ticks-eps):Math.floor(ticks+eps))/factor;
- return candidate>0&&(isBuy?candidate<entry:candidate>entry)?candidate:NaN;
+function reversePrice(entry,lots,yenAmount,fx,isBuy,decimals){
+ if(![entry,lots,yenAmount,fx].every(x=>Number.isFinite(x)&&x>0))return NaN;
+ const [a,b]=ratio(entry),[l,m]=ratio(lots),[f,g]=ratio(fx),[y,z]=ratio(yenAmount);
+ const scale=10n**BigInt(decimals),cost=100000n*l*f*z,delta=y*m*g*b;
+ const top=(a*cost+(isBuy?-delta:delta))*scale,den=b*cost;
+ if(top<=0n)return NaN;
+ const ticks=Number((top+(isBuy?den-1n:0n))/den),price=ticks/Number(scale);
+ return Number.isSafeInteger(ticks)&&price>0&&(isBuy?price<entry:price>entry)?price:NaN;
 }
 function readReverseYen(){
  const raw=$('reverseYen').value.trim().replace(/[\uFF10-\uFF19\uFF0C]/g,c=>String.fromCharCode(c.charCodeAt(0)-0xFEE0));
@@ -995,9 +1577,9 @@ function readReverseYen(){
 let reverseArmed=false, applyingReverse=false, reverseManual=false, reverseAllowance=NaN;
 function resetReverseAmount(){reverseArmed=false;reverseManual=false;reverseAllowance=NaN;$('reverseYen').value='';}
 const wholeAllowanceYen=allow=>Math.floor(allow+Math.min(1e-7,Math.abs(allow)*Number.EPSILON*4));
-function syncReverseAllowance(allow){
- const whole=wholeAllowanceYen(allow);
- reverseAllowance=valid($('initial').value)&&n($('initial').value)>=0&&valid($('credit').value)&&n($('credit').value)>=0&&Number.isSafeInteger(whole)&&whole>0?whole:NaN;
+function syncReverseAllowance(allow,synced=false){
+ const whole=synced?Math.floor(allow):wholeAllowanceYen(allow);
+ reverseAllowance=cashInputOK()&&creditInputOK()&&Number.isSafeInteger(whole)&&whole>0?whole:NaN;
  const available=Number.isFinite(reverseAllowance);
  if(!reverseManual){
   const amount=available?reverseAllowance.toLocaleString('ja-JP'):'';
@@ -1005,11 +1587,12 @@ function syncReverseAllowance(allow){
  }
  $('reverseUseAllowance').disabled=!available;
  $('reverseYenLabel').textContent=reverseManual?'今回の許容損失額（円）':'許容損失額（円）';
- $('reverseYenSource').textContent=reverseManual?'今回だけ手入力':available?'口座資金・リスク設定から自動入力':'設定額なし。手入力もできます。';
+ $('reverseYenSource').textContent=reverseManual?'今回だけ手入力':available?(synced?'保有・予約を引いた残りから自動入力':'口座資金・リスク設定から自動入力'):'設定額なし。手入力もできます。';
 }
 function applyReverseStop(){
+ if(riskRestoreHold())return;
  if(!reverseArmed||!Number.isFinite(calc?.reverse))return;
- const field=$('stop'),value=calc.reverse.toFixed(calc.quote==='JPY'?3:5);
+ const field=$('stop'),value=calc.reverse.toFixed(mt?.digits??(calc.quote==='JPY'?3:5));
  if(field.value!==value){
   applyingReverse=true;
   try{field.value=value;field.dispatchEvent(new Event('input',{bubbles:true}));}finally{applyingReverse=false;}
@@ -1045,6 +1628,7 @@ $('reverseSection').addEventListener('toggle',()=>{
  if(refresh())applyReverseStop();
 });
 function draftTransferStop(side, entry, stop, raw){
+ if(riskRestoreHold())return '';
  return entry>0&&stop>0&&Number.isFinite(entry)&&Number.isFinite(stop)&&
   ((side==='buy'&&stop<entry)||(side==='sell'&&stop>entry))?raw:'';
 }
@@ -1129,12 +1713,13 @@ async function loadMarginQuotes(){
 $('marginQuoteRefresh').onclick=loadMarginQuotes;
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&marginQuoteState==='ready')refresh();});
 function renderMargin(entry,lots,fx,balance,accountOK,draftLoss){
- const storedRisks=state.positions.map(p=>valid(p.risk)?n(p.risk):NaN);
- const riskBefore=storedRisks.every(x=>Number.isFinite(x)&&x>=0)?storedRisks.reduce((a,b)=>a+b,0):NaN;
+ const storedRisks=state.positions.map(p=>singleStopLoss(+p.entry,+p.stop,+p.lot,p.pair.endsWith('/JPY')?1:+p.fx));
+ const riskBefore=storedRisks.every(x=>Number.isFinite(x)&&x>=0)?storedRisks.reduce(currencySum,0):NaN;
  // Stop-loss totals and available margin are different estimates. Neither modifies positions.
  $('addRiskBefore').textContent=money(riskBefore);
- $('addRiskAfter').textContent=money(Number.isFinite(draftLoss)?riskBefore+draftLoss:NaN);
+ $('addRiskAfter').textContent=money(Number.isFinite(draftLoss)?currencySum(riskBefore,draftLoss):NaN);
  const lev=$('marginLeverage'), equity=$('marginEquity'), used=$('marginUsed'), card=$('marginCard');
+ if(lev.value==='1000')lev.title='1,000倍（初期値）';else lev.removeAttribute('title');
  const clear=id=>$(id).textContent='—';for(const id of ['newMargin','marginPct','marginLoss','marginSpare','marginBeforePct','marginBeforeSpare'])clear(id);
  $('marginBeforeCard').removeAttribute('data-band');
  $('marginQuoteRow').hidden=!state.positions.length||!!(equity.value||used.value);$('marginQuoteRefresh').disabled=marginQuoteState==='loading';$('marginBand').textContent='';card.removeAttribute('data-band');
@@ -1207,6 +1792,7 @@ function renderMargin(entry,lots,fx,balance,accountOK,draftLoss){
  const time=Number.isFinite(oldest)?'参考レート '+new Date(oldest).toLocaleTimeString('ja-JP',{timeZone:'Asia/Tokyo'})+'（日本時間）。':'';
  const note=manualOK?'維持率・余剰はMT4入力値で試算。想定損失は登録内容ベース。':time+'保有分の含み損のみ反映。追加分のスプレッド・手数料等は未反映。';
  status(note+(!addedOK?' 追加後の維持率には建値・ロット・必要な円換算レートを入力。':''));
+ return addedOK&&Number.isFinite(currentUsed+added)&&currentUsed+added<=adjusted;
 }
 function fxJapanDay(date=new Date()){return date.toLocaleDateString('sv-SE',{timeZone:'Asia/Tokyo'});}
 let fxCalSelected=fxJapanDay(),fxCalVisibleMonth=fxCalSelected.slice(0,7);
@@ -1228,14 +1814,14 @@ function fxCalendarBuckets(data){
  for(const h of data.history){
   if(!h)continue;
   if(isDay(h.trade?.entryDay))at(h.trade.entryDay).entries.push({p:h.trade,closeDay:isDay(h.date)?h.date:''});
-  if(isDay(h.date)){const day=at(h.date);day.closes.push(h);if(valid(h.pnl))day.net+=n(h.pnl);}
+  if(isDay(h.date)){const day=at(h.date);day.closes.push(h);if(valid(h.pnl))day.net=currencySum(day.net,n(h.pnl));}
  }
  return result;
 }
 function fxCalAmount(value){return (value>0?'+':'')+money(value);}
 function renderTradeCalendar(){
  if(!$('tradeCalendar').open)return;
- const buckets=fxCalendarBuckets(state), [year,month]=fxCalVisibleMonth.split('-').map(Number), grid=$('fxCalGrid'), oldFocus=document.activeElement?.dataset.calDay;
+ const buckets=fxCalendarBuckets(mt?.enabled?mt.calendarData():state), [year,month]=fxCalVisibleMonth.split('-').map(Number), grid=$('fxCalGrid'), oldFocus=document.activeElement?.dataset.calDay;
  $('fxCalMonth').textContent=year+'年'+month+'月';
  const dayOfWeek=new Date(Date.UTC(year,month-1,1)).getUTCDay(), days=new Date(Date.UTC(year,month,0)).getUTCDate();
  let html='<span aria-hidden="true"></span>'.repeat(dayOfWeek);
@@ -1251,7 +1837,7 @@ function renderTradeCalendar(){
  $('fxCalPopupTitle').dataset.calTone=fxCalDayStyle(fxCalSelected).tone;
  $('fxCalPopupTitle').textContent=fxCalSelected.replace(/-(\d{2})-(\d{2})$/,(_,m,d)=>'年'+Number(m)+'月'+Number(d)+'日')+'（'+'日月火水木金土'[new Date(fxCalSelected+'T00:00:00Z').getUTCDay()]+'）';
  const day=buckets.get(fxCalSelected)||{entries:[],closes:[],net:0};
- const trade=p=>esc(p.pair||'通貨ペア不明')+' ／ '+(p.side==='buy'?'買い':p.side==='sell'?'売り':'方向不明')+' ／ '+num(n(p.lot))+' lot';
+ const trade=p=>esc(p.pair||'通貨ペア不明')+' ／ '+(p.side==='buy'?'買い':p.side==='sell'?'売り':'方向不明')+' ／ '+num(n(p.lot),mt?.enabled?Math.max(2,Math.min(8,(String(p.lot).split('.')[1]||'').length)):2)+' lot';
  const entries=day.entries.map(({p,closeDay})=>'<li><b>'+trade(p)+'</b><small>建値 '+esc(p.entry??'—')+' ／ '+(closeDay===null?'保有中':closeDay?'決済日 '+esc(closeDay):'決済日不明')+'</small></li>').join('');
  const closes=day.closes.map(h=>'<li><b>'+(h.trade?trade(h.trade):'手動登録')+' ／ '+(valid(h.pnl)?fxCalAmount(n(h.pnl)):'—')+'</b><small>エントリー日 '+esc(h.trade?.entryDay||'記録なし')+(h.memo?' ／ '+esc(h.memo):'')+'</small></li>').join('');
  $('fxCalDetail').innerHTML='<div class="fx-cal-total">確定収支（スワップ込み） <strong>'+fxCalAmount(day.net)+'</strong></div><h3>エントリー '+day.entries.length+'件</h3>'+(entries?'<ul>'+entries+'</ul>':'<p class="note">なし</p>')+'<h3>決済 '+day.closes.length+'件</h3>'+(closes?'<ul>'+closes+'</ul>':'<p class="note">なし</p>');
@@ -1332,8 +1918,69 @@ let fxCalBackdropStart=false;
 fxCalPopup.addEventListener('pointerdown',event=>{fxCalBackdropStart=event.target===fxCalPopup;});
 fxCalPopup.addEventListener('click',event=>{if(fxCalBackdropStart&&event.target===fxCalPopup)fxCalPopup.close();fxCalBackdropStart=false;});
 fxCalPopup.addEventListener('close',()=>{fxCalBackdropStart=false;$('fxCalGrid').querySelector('[data-cal-day="'+fxCalSelected+'"]')?.focus({preventScroll:true});});
-const singleStopLoss=(entry,stop,lots,fx)=>lots*100000*Math.abs(entry-stop)*fx;
-let calc=null;function refresh(persist=true){if(persist&&!save())return false;const [base,quote]=$('pair').value.split('/'),yen=quote==='JPY';$('fxBox').classList.toggle('hidden',yen);$('fxLabel').textContent=quote+'/JPY 換算レート（1 '+quote+' = 何円）';const account=ledger(),cash=account.cash,credit=account.credit,balance=account.total,allow=balance*n($('risk').value)/100,open=state.positions.reduce((a,p)=>a+n(p.risk),0),free=allow,entry=n($('entry').value),stop=n($('stop').value),fx=yen?1:n($('fx').value),side=$('side').value,sideSelected=side==='buy'||side==='sell',sideOK=sideSelected&&(side==='buy'?stop<entry:stop>entry),riskInputsReady=(yen||(valid($('fx').value)&&fx>0))&&balance>0&&valid($('initial').value)&&n($('initial').value)>=0&&valid($('credit').value)&&n($('credit').value)>=0&&credit>=0,ready=valid($('entry').value)&&valid($('stop').value)&&entry>0&&stop>0&&sideOK&&riskInputsReady;const pip=yen?.01:.0001;let lots=NaN,loss=NaN,pips=NaN,qty=NaN,diff=NaN,reverse=NaN;let message='';if(!valid($('initial').value)||n($('initial').value)<0||!valid($('credit').value)||n($('credit').value)<0||credit<0)message='初期現金とクレジットは0以上の数値を入力してください。';else if(!Number.isFinite(balance)||balance<=0)message='トレード用資金はプラスの数値にしてください。';else if(!valid($('entry').value)||!valid($('stop').value)||entry<=0||stop<=0)message='有効なエントリー価格と損切り価格を入力してください。';else if(!sideSelected)message='売買方向を選択してください。';else if(!sideOK)message=side==='buy'?'買いは損切り価格をエントリーより下にしてください。':'売りは損切り価格をエントリーより上にしてください。';else if(!yen&&(!valid($('fx').value)||fx<=0))message='円換算レートを入力または取得してください。';const lotField=$('entryLot'),manualLot=lotField.value!==''||lotField.validity.badInput;
+// Decimal quantities as exact rational values, including exponential input.
+function ratio(x){
+ const [v,e='0']=String(x).split('e'),[i,d='']=v.split('.'),shift=Number(e)-d.length;
+ return [BigInt(i+d)*10n**BigInt(Math.max(0,shift)),10n**BigInt(Math.max(0,-shift))];
+}
+// All denominators from ratio() are powers of ten. Round only once.
+function decimalAmount(num,den){return Number(String(num)+'e-'+(String(den).length-1));}
+function centLoss(price,stop,fx){
+ const [a,b]=ratio(price),[c,d]=ratio(stop),[f,g]=ratio(fx),delta=a*d-c*b;
+ return [(delta<0n?-delta:delta)*1000n*f,b*d*g];
+}
+function singleStopLoss(entry,stop,lots,fx){
+ if(![entry,stop,lots,fx].every(Number.isFinite))return NaN;
+ const [a,b]=centLoss(entry,stop,fx);
+ return decimalAmount(a*BigInt(Math.round(lots*100)),b);
+}
+function costAbove(entry,stop,lots,fx,limit){
+ const [a,b]=centLoss(entry,stop,fx),[u,v]=Array.isArray(limit)?limit:ratio(limit);
+ return a*BigInt(Math.round(lots*100))*v>b*u;
+}
+
+// Monetary limits are exact decimal fractions. Never round the remaining budget up.
+function fundsLimit(balance,percent,positions){
+ const invalid={allow:NaN,open:NaN,free:0,available:[0n,1n],exceeded:true};
+ if(!Number.isFinite(balance)||balance<0||balance>Number.MAX_SAFE_INTEGER||!riskValue(percent))return invalid;
+ const [a,b]=ratio(balance),[r,s]=ratio(percent);
+ const limit=a*r,scale=b*s*100n;
+ let used=0n,units=1n;
+ for(const p of positions){
+  const fx=p.pair.endsWith('/JPY')?1:Number(p.fx),lot=Number(p.lot);
+  if(!Number.isFinite(lot)||lot<=0||!Number.isFinite(fx)||fx<=0)return invalid;
+  const [l,m]=ratio(lot);
+  if(l*100n%m!==0n||!Number.isSafeInteger(Math.round(lot*100)))return invalid;
+  const [x,y]=centLoss(Number(p.entry),Number(p.stop),fx);
+  const common=y>units?y:units;
+  used=used*(common/units)+x*(l*100n/m)*(common/y);units=common;
+ }
+ const diff=limit*units-used*scale,den=scale*units;
+ const available=[diff>0n?diff:0n,den];
+ return {allow:decimalAmount(limit,scale),open:decimalAmount(used,units),free:decimalAmount(...available),available,exceeded:diff<0n};
+}
+function mayRegister(rows){
+ if(mt?.enabled)return false;
+ if(damaged||editingContribution||editingCredit||!creditInputOK()||!cashInputOK()||!rows.length||!syncStored())return false;
+ const current=ledger();
+ if(current.cashShortfall||current.creditShortfall||!Number.isFinite(current.total)||current.total<=0)return false;
+ return !fundsLimit(current.total,$('risk').value,[...state.positions,...rows]).exceeded;
+}
+let calc=null;function refresh(persist=true){
+ if(riskRestoreHold()){
+  if(persist&&journalLive&&journalHalted)warnRateReview();
+  if(mt?.enabled)mt.draw();else showVerifiedManualBook();
+  suppressCalculation();return false;
+ }
+ if(persist&&!save()){
+  if(journalRetry){journalRetry=false;journalReview=true;suppressCalculation();}
+  return false;
+ }
+ if(mt?.enabled)return mt.draw();
+ // The original control remains the sole editor. Only its numeric lower bound changes.
+ if(state.history.length||state.cashFlows?.length)$('initial').removeAttribute('min');
+ else $('initial').min='0';
+ const [base,quote]=$('pair').value.split('/'),yen=quote==='JPY';$('fxBox').classList.toggle('hidden',yen);$('fxLabel').textContent=quote+'/JPY 換算レート（1 '+quote+' = 何円）';const account=ledger(),cash=account.cash,credit=account.credit,balance=account.total,{allow,open,free,available,exceeded}=fundsLimit(balance,$('risk').value,state.positions),entry=n($('entry').value),stop=n($('stop').value),fx=yen?1:n($('fx').value),side=$('side').value,sideSelected=side==='buy'||side==='sell',sideOK=sideSelected&&(side==='buy'?stop<entry:stop>entry),riskInputsReady=!account.cashShortfall&&!account.creditShortfall&&balance<=Number.MAX_SAFE_INTEGER&&(yen||(valid($('fx').value)&&fx>0))&&balance>0&&cashInputOK()&&creditInputOK()&&credit>=0,ready=valid($('entry').value)&&valid($('stop').value)&&entry>0&&stop>0&&sideOK&&riskInputsReady&&Math.max(entry,stop,fx)<=Number.MAX_SAFE_INTEGER&&Math.min(entry,stop,fx)>=Number.EPSILON;const pip=yen?.01:.0001;let lots=NaN,loss=NaN,pips=NaN,qty=NaN,diff=NaN,reverse=NaN;let message='';if(!cashInputOK()||!creditInputOK()||credit<0)message='初期現金とクレジットは0以上の数値を入力してください。';else if(!Number.isFinite(balance)||balance<=0)message='トレード用資金はプラスの数値にしてください。';else if(!valid($('entry').value)||!valid($('stop').value)||entry<=0||stop<=0)message='有効なエントリー価格と損切り価格を入力してください。';else if(!sideSelected)message='売買方向を選択してください。';else if(!sideOK)message=side==='buy'?'買いは損切り価格をエントリーより下にしてください。':'売りは損切り価格をエントリーより上にしてください。';else if(!yen&&(!valid($('fx').value)||fx<=0))message='円換算レートを入力または取得してください。';const lotField=$('entryLot'),manualLot=lotField.value!==''||lotField.validity.badInput;
  const manualValue=n(lotField.value),cents=Math.round(manualValue*100);
  const manualValid=manualLot&&lotField.validity.valid&&Number.isSafeInteger(cents)&&cents>0;
  lotField.setAttribute('aria-invalid',String(manualLot&&!manualValid));
@@ -1344,12 +1991,14 @@ let calc=null;function refresh(persist=true){if(persist&&!save())return false;co
  if(manualLot&&!manualValid)message='使用ロットは0.01以上、0.01 lot刻みで入力してください。';
  else if(!manualLot&&ready)message='使用ロットを入力してください。';
  if(ready&&Number.isFinite(lots)){
-  qty=lots*100000;loss=singleStopLoss(entry,stop,lots,fx);diff=Math.max(0,allow-loss);
+  qty=lots*100000;loss=singleStopLoss(entry,stop,lots,fx);diff=Math.max(0,free-loss);
  }
- const overBudget=manualValid&&Number.isFinite(loss)&&loss-allow>Math.max(1,Math.abs(allow))*1e-10;
+ const overBudget=manualValid&&Number.isFinite(loss)&&Number.isFinite(allow)&&costAbove(entry,stop,lots,fx,available);
  $('lossOut').dataset.overBudget=String(overBudget);
- if(overBudget)message='入力したロットの想定損失（'+money(loss)+'）は、設定した許容額（'+money(allow)+'）を超えています。';
-syncReverseAllowance(allow);
+ if(exceeded&&Number.isFinite(allow))message='保有リスク（'+money(open)+'）が許容額（'+money(allow)+'）を超えています。追加登録できません。';
+ else if(overBudget)message='保有分と今回の想定損失の合計が許容額（'+money(allow)+'）を超えています。追加登録できません。';
+ else if(open>0&&free===0)message='保有分で許容額に達しています。追加登録できません。';
+ syncReverseAllowance(free);
  const budgetField=$('reverseYen'), budget=readReverseYen();
 const usableLot=Number.isFinite(lots)&&lots>=.01;
  const canReverse=sideSelected&&usableLot&&valid($('entry').value)&&entry>0&&(yen||(valid($('fx').value)&&fx>0));
@@ -1365,13 +2014,13 @@ else{
  reverse=reversePrice(entry,lots,budget,fx,side==='buy',yen?3:5);
  reverseStatus=Number.isFinite(reverse)?(Number($('stop').value)===reverse?'新規エントリーの損切り価格に反映済み。':'現在の損切り価格は変更していません。設定額を適用するか、金額を入力してください。'):'この金額では有効な損切り価格を設定できません。';
 }
-$('adjustReverseStop').disabled=!(reverseArmed&&Number.isFinite(reverse)&&Number($('stop').value)===reverse);$('reverseStatus').textContent=reverseStatus;$('balanceOut').textContent=money(balance);$('cashOut').textContent=money(cash);$('creditOut').textContent=money(credit);renderCreditHistory();$('allowOut').textContent=money(wholeAllowanceYen(allow));$('openRisk').textContent=money(open);$('freeRisk').textContent=balance>0?num(open/balance*100,2)+'%':'—';$('freeRisk').style.color=balance>0&&open/balance>=.5?'#a32626':'';$('usedLotOut').textContent=usableLot?num(lots)+' lot':'—';$('pipsOut').textContent=Number.isFinite(pips)?num(pips,1)+' pips':'—';$('qtyOut').textContent=Number.isFinite(qty)?num(qty,0)+'通貨':'—';$('lossOut').textContent=money(loss);$('lossPct').textContent=Number.isFinite(loss)?num(loss/balance*100)+'%':'—';$('remainOut').textContent=money(Math.max(0,allow-loss));$('diffOut').textContent=money(diff);$('reverseStop').textContent=num(reverse,yen?3:5);$('validation').textContent=message;$('validation').classList.toggle('hidden',!message);$('addSingle').disabled=!usableLot||!sideSelected;calc={balance,cash,credit,allow,open,free,base,quote,entry,stop,fx,side,ready,riskInputsReady,lots,loss,pips,qty,reverse,overBudget};renderMargin(entry,lots,fx,balance,valid($('initial').value)&&n($('initial').value)>=0&&valid($('credit').value)&&n($('credit').value)>=0,loss);renderPositions();renderHistory();renderTradeCalendar();renderSplit();renderMT4Transfer(side,entry,stop,lots);return true}
+$('adjustReverseStop').disabled=!(reverseArmed&&Number.isFinite(reverse)&&Number($('stop').value)===reverse);$('reverseStatus').textContent=reverseStatus;$('balanceOut').textContent=money(balance);$('cashOut').textContent=money(cash);$('creditOut').textContent=money(credit);renderCreditHistory();$('allowOut').textContent=money(wholeAllowanceYen(allow));$('openRisk').textContent=money(open);$('freeRisk').textContent=balance>0?num(open/balance*100,2)+'%':'—';$('freeRisk').style.color=balance>0&&open/balance>=.5?'#a32626':'';$('usedLotOut').textContent=usableLot?num(lots)+' lot':'—';$('pipsOut').textContent=Number.isFinite(pips)?num(pips,1)+' pips':'—';$('qtyOut').textContent=Number.isFinite(qty)?num(qty,0)+'通貨':'—';$('lossOut').textContent=money(loss);$('lossPct').textContent=Number.isFinite(loss)?num(loss/balance*100)+'%':'—';$('remainOut').textContent=money(Math.max(0,free-loss));$('diffOut').textContent=money(diff);$('reverseStop').textContent=num(reverse,yen?3:5);$('validation').textContent=message;$('validation').classList.toggle('hidden',!message);$('addSingle').disabled=!usableLot||!ready||overBudget||exceeded||free<=0||!Number.isFinite(loss);calc={balance,cash,credit,allow,open,free,available,accountBlocked:!!(account.cashShortfall||account.creditShortfall),base,quote,entry,stop,fx,side,ready,riskInputsReady,lots,loss,pips,qty,reverse,overBudget};const covered=renderMargin(entry,lots,fx,balance,cashInputOK()&&creditInputOK(),loss);renderPositions();renderHistory();renderTradeCalendar();renderSplit();renderMT4Transfer(side,entry,stop,covered&&!$('addSingle').disabled?lots:NaN);return true}
 function renderCreditHistory(){const rows=state.creditHistory||[];$('creditHistory').innerHTML=rows.length?rows.slice().reverse().map(h=>`<div class="item"><b>${esc(h.date)}</b>　${n(h.amount)>0?'+':''}${money(n(h.amount))}<div class="small">${esc(h.memo||'メモなし')}</div><button class="danger" type="button" data-credit-delete="${esc(h.id)}">この変更を取り消す</button></div>`).join(''):'<p class="note">追加・減額の履歴はまだありません。</p>'}
 function splitEntrySource(){
  const field=$('entry');
  return field.validity.valid&&valid(field.value)&&n(field.value)>0?field.value:'';
 }
-$('splitWorkbench').addEventListener('toggle',()=>{
+for(const type of ['toggle','fx-open-split'])$('splitWorkbench').addEventListener(type,()=>{
  const panel=$('splitWorkbench'),first=$('split1'),price=splitEntrySource();
  if(!panel.open||first.value!==''||first.validity.badInput||!price)return;
  first.value=price;
@@ -1396,9 +2045,9 @@ function calculateSplit(c, byLot, inputs){
  const weightsOK=shares.length>0;
  const plan=byLot&&lotOK&&weightsOK?splitLotPlan(desired,shares):null;
  const planOK=!!plan&&plan.every(x=>x>0);
- const ready=sideOK&&stopOK&&fxOK&&(byLot?planOK:budgetOK&&weightsOK);
+ const ready=sideOK&&stopOK&&fxOK&&Math.min(c.stop,c.fx)>=Number.EPSILON&&Math.max(c.stop,c.fx,...legs.map(l=>l.price))<=Number.MAX_SAFE_INTEGER&&(byLot?planOK:budgetOK&&weightsOK);
  const rows=[];
- let total=0,totalLot=0;
+ let total=0,totalLot=0,exactTotal=0n,exactScale=1n;
  const details=legs.map(({price,hasPrice,hasInput},index)=>{
    const share=shares[index],allocated=planOK?plan[index]:null;
    let note=byLot?(planOK?'配分比率 '+num(share*100,1)+'%':''):(weightsOK&&budgetOK?'損失予算 '+money(c.free*share)+'（'+num(share*100,1)+'%）':''),result;
@@ -1413,15 +2062,16 @@ function calculateSplit(c, byLot, inputs){
      else if(byLot&&!planOK)note=plan?.[index]===0?'この回に0.01 lotを配分できません。ロットか配分を見直してください。':'各回に0.01 lot以上が必要です。ロットか配分を見直してください。';
      else if(!byLot&&!budgetOK)note='トレード用資金を確認してください。';
      else if(ready){
-       const perLot=Math.abs(price-c.stop)*100000*c.fx;
+       const [unit,den]=centLoss(price,c.stop,c.fx);
        let cents=allocated;
        if(!byLot){
-         const target=c.free*share;
-         cents=Math.floor((target/perLot+1e-10)*100);
-         if(Number.isSafeInteger(cents)&&cents/100*perLot>target+Math.max(1,target)*1e-10)cents--;
+         const [u,v]=c.available||ratio(c.free),[w,z]=inputs.fractions?.[index]||ratio(share);
+         cents=Number(u*w*den/(v*z*unit));
        }
-       if(Number.isSafeInteger(cents)&&cents>=1&&Number.isFinite(cents/100*perLot)){
-         const lot=cents/100,risk=lot*perLot;
+       if(Number.isSafeInteger(cents)&&cents>=1&&Number.isFinite(decimalAmount(BigInt(cents)*unit,den))){
+         const lot=cents/100,risk=decimalAmount(BigInt(cents)*unit,den);
+         exactTotal=exactTotal*den+BigInt(cents)*unit*exactScale;
+         exactScale*=den;
          result={i:index+1,price,lot,risk};total+=risk;totalLot+=cents;
          rows.push(result);
        }else note=byLot?'損失額を計算できません。価格と円換算レートを確認してください。':'この損失予算では最小ロット（0.01）に届きません。';
@@ -1430,7 +2080,8 @@ function calculateSplit(c, byLot, inputs){
    return {allocated,note,result,hasInput};
  });
  const full=ready&&rows.length===legs.length&&Number.isSafeInteger(totalLot)&&Number.isFinite(total)&&(!byLot||totalLot===desired);
- const over=full&&budgetOK&&total>c.free+Math.max(1,c.free)*1e-10;
+ total=decimalAmount(exactTotal,exactScale);
+ const over=full&&budgetOK&&(()=>{const [u,v]=c.available||ratio(c.free);return exactTotal*v>u*exactScale;})();
  return {details,rows,total,totalLot,planOK,full,over,complete:full&&budgetOK&&!over};
 }
 function renderSplitComparison(c, inputs, label, result){
@@ -1491,6 +2142,8 @@ for(let i=1;i<=3;i++)$('weightSlider'+i).addEventListener('input',event=>{
 });
 // Chart-only estimates do not commit a provisional stop or enable recording.
 $('stopPlot').estimateStopLoss=(m,displayed,actual,chartStopValid)=>{
+ if(riskRestoreHold())return {chartLoss:'—',over:false,riskHint:riskRestoreReason()};
+ if(mt?.enabled)return mt.chart(m,displayed,chartStopValid);
  let lossAmount=NaN,splitLabel='',over=false;
  if(chartStopValid&&m.split&&calc?.chartSplit){
    const {byLot,inputs,result}=calc.chartSplit;
@@ -1504,7 +2157,7 @@ $('stopPlot').estimateStopLoss=(m,displayed,actual,chartStopValid)=>{
    }
  }else if(chartStopValid&&!m.split&&calc?.riskInputsReady&&Number.isFinite(calc.lots)&&calc.lots>0){
    lossAmount=actual?calc.loss:singleStopLoss(m.entry,displayed,calc.lots,calc.fx);
-   over=actual?calc.overBudget:Number.isFinite(lossAmount)&&lossAmount-calc.allow>Math.max(1,Math.abs(calc.allow))*1e-10;
+   over=actual?calc.overBudget:Number.isFinite(lossAmount)&&lossAmount>calc.free;
  }
  return {chartLoss:money(lossAmount)+splitLabel,over};
 };
@@ -1514,7 +2167,29 @@ for(let i=1;i<=3;i++){
  touch.className='split-weight-touch';
  touch.setAttribute('aria-hidden','true');
  range.after(touch);
- let gesture;
+ let gesture,pan;
+ touch.addEventListener('touchstart',e=>{
+  const t=e.touches[0];
+  if(e.touches.length!==1||range.disabled||window.visualViewport?.scale>1){
+   pan=gesture=undefined;return;
+  }
+  pan={id:t.identifier,x:t.clientX,y:t.clientY,scroll:window.scrollY,axis:''};
+ },{passive:true});
+ touch.addEventListener('touchmove',e=>{
+  if(!pan)return;
+  const t=e.touches[0];
+  if(e.touches.length!==1||t.identifier!==pan.id||window.visualViewport?.scale>1){
+   pan=gesture=undefined;return;
+  }
+  const dx=Math.abs(t.clientX-pan.x),dy=Math.abs(t.clientY-pan.y);
+  if(!pan.axis&&(dx>=8||dy>=8))pan.axis=gesture?.direction||(dy>=dx?'vertical':'horizontal');
+  if(pan.axis!=='vertical')return;
+  gesture=undefined;
+  if(!e.cancelable){pan=undefined;return;}
+  e.preventDefault();
+  window.scrollTo({top:pan.scroll+pan.y-t.clientY,behavior:'instant'});
+ },{passive:false});
+ for(const type of ['touchcancel','touchend'])touch.addEventListener(type,()=>{pan=undefined;},{passive:true});
  function applyTouchX(clientX){
    const rect=range.getBoundingClientRect(), inset=8;
    const fraction=Math.min(1,Math.max(0,(clientX-rect.left-inset)/Math.max(1,rect.width-inset*2)));
@@ -1546,6 +2221,7 @@ for(let i=1;i<=3;i++){
  touch.addEventListener('lostpointercapture',clear);
 }
 function renderSplit(){
+ if(riskRestoreHold())return;
  const source=splitEntrySource(),useEntry=$('splitUseEntry');
  useEntry.disabled=!source;
  useEntry.textContent=source?source+'を使う':'新規の建値を使う';
@@ -1570,7 +2246,7 @@ function renderSplit(){
  $('splitWeightWarning').hidden=!allocationWarning;
  $('splitWeightWarning').textContent=allocationWarning;
  syncSplitWeightSliders(editable,percent);
- const sideOK=c.side==='buy'||c.side==='sell',stopOK=valid($('stop').value)&&c.stop>0,fxOK=c.quote==='JPY'||(valid($('fx').value)&&c.fx>0),budgetOK=Number.isFinite(c.free)&&c.free>0,weightsOK=Number.isFinite(sum)&&sum>0&&inputsOK&&(!percent||remaining>0);
+ const sideOK=c.side==='buy'||c.side==='sell',stopOK=valid($('stop').value)&&c.stop>0,fxOK=c.quote==='JPY'||(valid($('fx').value)&&c.fx>0),budgetOK=!damaged&&!c.accountBlocked&&cashInputOK()&&creditInputOK()&&c.balance<=Number.MAX_SAFE_INTEGER&&Number.isFinite(c.free)&&c.free>0,weightsOK=Number.isFinite(sum)&&sum>0&&inputsOK&&(!percent||remaining>0);
  const desired=Math.round(c.lots*100),lotOK=Number.isSafeInteger(desired)&&desired>0;
  const shares=weightsOK?weights.map(w=>w/sum):[];
  const weightGrid=$('splitWeightGrid');
@@ -1593,7 +2269,9 @@ function renderSplit(){
    return {price,hasPrice:field.validity.valid&&valid(field.value)&&price>0,hasInput:field.value!==''||field.validity.badInput};
  });
  // Use the selected mode's effective shares for both calculations.
- const inputs={legs,shares,allocationWarning,sideOK,stopOK,fxOK,budgetOK,desired,lotOK};
+ const fractions=percent&&weightsOK?weights.map(w=>{const [x,y]=ratio(w);return [x,100n*y];}):null;
+ const inputs={legs,shares,fractions,allocationWarning,sideOK,stopOK,fxOK,budgetOK,desired,lotOK};
+ if(mt?.enabled)return mt.split(c,inputs,weights,byLot);
  const fixed=calculateSplit(c,true,inputs),reverse=calculateSplit(c,false,inputs);
  const result=byLot?fixed:reverse;
  c.chartSplit={byLot,inputs,result};
@@ -1625,7 +2303,7 @@ function renderSplit(){
  $('splitStatus').classList.toggle('is-over-budget',showRiskLink);
  $('splitRiskSettingsLink').hidden=!showRiskLink;
  $('splitOut').classList.toggle('warn',!showRiskLink&&!!allocationWarning);
- $('splitOut').textContent=allocationWarning||(byLot&&!lotOK?'上の「新規エントリー」で使用ロットを入力してください。':!weightsOK?'配分を開き、各回に正の比率を入力してください。':byLot&&!planOK?'各回に0.01 lot以上が必要です。使用ロット・分割回数・配分を見直してください。':!sideOK?'上の「新規エントリー」で売買方向を選んでください。':!stopOK?'共通の損切り価格を入力してください。':!fxOK?'上の「新規エントリー」で円換算レートを入力または取得してください。':!budgetOK?'上の「口座資金・リスク設定」でトレード用資金を確認してください。':over?'許容損失額を超えています。ロットは変更せず表示しています。このままでは記録できません。':complete?'全'+count+'回が約定し、共通の損切り価格に達した場合の試算です。':rows.length+'／'+count+'回を計算済み。全回分の建値を確認してください。');
+ $('splitOut').textContent=allocationWarning||(byLot&&!lotOK?'上の「新規エントリー」で使用ロットを入力してください。':!weightsOK?'配分を開き、各回に正の比率を入力してください。':byLot&&!planOK?'各回に0.01 lot以上が必要です。使用ロット・分割回数・配分を見直してください。':!sideOK?'上の「新規エントリー」で売買方向を選んでください。':!stopOK?'共通の損切り価格を入力してください。':!fxOK?'上の「新規エントリー」で円換算レートを入力または取得してください。':!budgetOK?(c.open>0&&c.free===0?'保有分を含めると残り許容額がありません。':'上の「口座資金・リスク設定」でトレード用資金を確認してください。'):over?'許容損失額を超えています。ロットは変更せず表示しています。このままでは記録できません。':complete?'全'+count+'回が約定し、共通の損切り価格に達した場合の試算です。':rows.length+'／'+count+'回を計算済み。全回分の建値を確認してください。');
 }
 $('splitStop').addEventListener('input',()=>{
  $('stop').value=$('splitStop').value;
@@ -1822,8 +2500,8 @@ function renderPositions(){
 }
 function settlementAmounts(pnlInput,swapInput){
  if(pnlInput.validity.badInput||swapInput.validity.badInput||!valid(pnlInput.value)||(swapInput.value!==''&&!valid(swapInput.value)))return null;
- const tradePnl=n(pnlInput.value),swap=n(swapInput.value),pnl=tradePnl+swap;
- return Number.isFinite(pnl)?{tradePnl,swap,pnl}:null;
+ const tradePnl=n(pnlInput.value),swap=n(swapInput.value),pnl=currencySum(tradePnl,swap);
+ return [tradePnl,swap,pnl].every(v=>Number.isFinite(v)&&Math.abs(v)<=Number.MAX_SAFE_INTEGER)?{tradePnl,swap,pnl}:null;
 }
 let closeTradeId=null;
 const closeTradeDialog=$('closeTradeDialog');
@@ -1850,19 +2528,25 @@ $('closeTradeForm').onsubmit=async e=>{
  state.history.push({id:crypto.randomUUID(),ledgerOrder:nextLedgerOrder(),date,...amounts,memo:note||p.pair+' '+num(n(p.lot))+' lot 決済',trade:{...p}});
  state.positions=state.positions.filter(x=>x.id!==p.id);if(refresh()&&await saveConfirmed())closeTradeDialog.close();
 };
-function renderHistory(){const total=state.history.reduce((a,h)=>a+n(h.pnl),0),account=ledger();$('historyBalance').textContent=money(account.cash);$('historyTradingBalance').textContent=money(account.total);$('historyTotal').textContent=money(total);const sorted=state.history.map((h,i)=>({...h,_index:i})).sort((a,b)=>String(a.date||'').localeCompare(String(b.date||''))||a._index-b._index);const balances=account.snapshots;$('history').innerHTML=state.history.length?sorted.reverse().map(h=>{const p=h.trade;return `<details class="item"><summary><b>${esc(h.date||'日付不明')}</b>　${money(n(h.pnl))}　<small>決済後 現金 ${money(balances[h.id]?.cash)} ／ クレジット ${money(balances[h.id]?.credit)} ／ 合計 ${money(balances[h.id]?.total)}</small>${p?'　'+esc(p.pair):''}</summary><div style="padding-top:10px">${Number.isFinite(h.tradePnl)&&Number.isFinite(h.swap)?`<p class="small">売買損益：${money(h.tradePnl)} ／ スワップ：${money(h.swap)}<br><b>合計確定損益：${money(n(h.pnl))}</b></p>`:'' }<p class="small">メモ：${esc(h.memo||'なし')}</p>${p?`<p class="small">通貨ペア：${esc(p.pair)} ／ ${p.side==='buy'?'買い':'売り'}<br>エントリー価格：${esc(p.entry)} ／ 損切り価格：${esc(p.stop)}<br>ロット数：${num(n(p.lot))} lot ／ 通貨数量：${num(n(p.lot)*100000,0)}<br>登録時の許容損失率：${p.riskPct==null?'不明':esc(p.riskPct)+'%'}<br>登録時の想定損失：${money(n(p.risk))}<br>登録時の円換算レート：${String(p.pair||'').split('/')[1]==='JPY'?'-':num(n(p.fx),5)}</p>`:'<p class="small">手動登録のため、エントリー詳細は記録されていません。</p>'}<div class="position-reason"><button type="button" data-history-reason="${esc(h.id)}" data-has-note="${!!(entryReason(p)||afterCloseNote(h)||hasReasonTags(p?.entryReasonTags)||hasReasonTags(h.reviewReasonTags))}">エントリー根拠・振り返り${afterCloseNote(h)||hasReasonTags(h.reviewReasonTags)?' ✓':''}</button></div><button class="danger" data-history="${esc(h.id)}">履歴を削除</button></div></details>`}).join(''):'<p class="note">決済履歴はまだありません。</p>'}
+function renderHistory(){const total=state.history.reduce((a,h)=>currencySum(a,n(h.pnl)),0),account=ledger();$('historyBalance').textContent=money(account.cash);$('historyTradingBalance').textContent=money(account.total);$('historyTotal').textContent=money(total);const sorted=state.history.map((h,i)=>({...h,_index:i})).sort((a,b)=>String(a.date||'').localeCompare(String(b.date||''))||a._index-b._index);const balances=account.snapshots;$('history').innerHTML=state.history.length?sorted.reverse().map(h=>{const p=h.trade;return `<details class="item"><summary><b>${esc(h.date||'日付不明')}</b>　${money(n(h.pnl))}　<small>決済後 現金 ${money(balances[h.id]?.cash)} ／ クレジット ${money(balances[h.id]?.credit)} ／ 合計 ${money(balances[h.id]?.total)}</small>${p?'　'+esc(p.pair):''}</summary><div style="padding-top:10px">${Number.isFinite(h.tradePnl)&&Number.isFinite(h.swap)?`<p class="small">売買損益：${money(h.tradePnl)} ／ スワップ：${money(h.swap)}<br><b>合計確定損益：${money(n(h.pnl))}</b></p>`:'' }<p class="small">メモ：${esc(h.memo||'なし')}</p>${p?`<p class="small">通貨ペア：${esc(p.pair)} ／ ${p.side==='buy'?'買い':'売り'}<br>エントリー価格：${esc(p.entry)} ／ 損切り価格：${esc(p.stop)}<br>ロット数：${num(n(p.lot))} lot ／ 通貨数量：${num(n(p.lot)*100000,0)}<br>登録時の許容損失率：${p.riskPct==null?'不明':esc(p.riskPct)+'%'}<br>登録時の想定損失：${money(n(p.risk))}<br>登録時の円換算レート：${String(p.pair||'').split('/')[1]==='JPY'?'-':num(n(p.fx),5)}</p>`:'<p class="small">手動登録のため、エントリー詳細は記録されていません。</p>'}<div class="position-reason"><button type="button" data-history-reason="${esc(h.id)}" data-has-note="${!!(entryReason(p)||afterCloseNote(h)||hasReasonTags(p?.entryReasonTags)||hasReasonTags(h.reviewReasonTags))}">エントリー根拠・振り返り${afterCloseNote(h)||hasReasonTags(h.reviewReasonTags)?' ✓':''}</button></div><button class="danger" data-history="${esc(h.id)}">履歴を削除</button></div></details>`}).join(''):'<p class="note">決済履歴はまだありません。</p>'}
 function clearNewEntry(){resetReverseAmount();['entry','stop','fx','entryLot','marginEquity','marginUsed','split1','split2','split3'].forEach(id=>$(id).value='');$('fxStatus').textContent='新規エントリー用に入力欄をクリアしました。';}
-async function addPosition(entry,lot){const c=calc;if(!c.ready||!Number.isFinite(lot)||lot<.01)return;state.positions.push({id:crypto.randomUUID(),entryDay:fxJapanDay(),pair:$('pair').value,side:c.side,entry,stop:c.stop,fx:c.fx,lot,riskPct:n($('risk').value),risk:lot*100000*Math.abs(entry-c.stop)*c.fx});clearNewEntry();return refresh()&&await saveConfirmed()}
-$('addCredit').onclick=()=>{const value=n($('creditAmount').value),date=$('creditDate').value,type=$('creditType').value;if(!valid($('creditAmount').value)||!Number.isInteger(value)||value<=0||!date)return alert('日付と1円以上の整数額を入力してください。');const delta=type==='subtract'?-value:value;const current=ledger().credit;if(current+delta<0)return alert('クレジット残高がマイナスになる減額はできません。');state.creditHistory.push({id:crypto.randomUUID(),ledgerOrder:nextLedgerOrder(),date,amount:delta,memo:$('creditMemo').value});$('creditAmount').value='';$('creditMemo').value='';$('creditEditor').open=false;refresh()};$('creditHistory').onclick=e=>{const el=e.target.closest('[data-credit-delete]');if(!el)return;const row=state.creditHistory.find(h=>h.id===el.dataset.creditDelete);if(!row)return;const current=ledger().credit;if(current-n(row.amount)<0)return alert('この追加を取り消すとクレジットがマイナスになります。先に後続の減額を取り消してください。');if(confirm('このクレジット変更履歴を取り消しますか？')){state.creditHistory=state.creditHistory.filter(h=>h.id!==row.id);refresh()}};$('addSingle').onclick=async()=>{if(!calc.ready||!Number.isFinite(calc.lots)||calc.lots<.01||!Number.isFinite(calc.loss))return alert('計算条件と使用ロットを確認してください。');if(calc.overBudget&&!confirm('想定損失が設定した許容額を超えています。ツールに記録しますか？（実際の発注は行いません）'))return;if(!await addPosition(calc.entry,calc.lots))return;$('entrySaved').textContent='保有ポジションに記録しました。続けて次のエントリーを入力できます。'};$('addSplit').onclick=async()=>{
+async function addPosition(entry,lot){const c=calc;if(!c.ready||c.overBudget||!Number.isFinite(lot)||lot<.01)return;const row={id:crypto.randomUUID(),entryDay:fxJapanDay(),pair:$('pair').value,side:c.side,entry,stop:c.stop,fx:c.fx,lot,riskPct:n($('risk').value),risk:singleStopLoss(entry,c.stop,lot,c.fx)};if(!mayRegister([row]))return;state.positions.push(row);clearNewEntry();return refresh()&&await saveConfirmed()}
+$('addCredit').onclick=()=>{const value=n($('creditAmount').value),date=$('creditDate').value,type=$('creditType').value;if(!valid($('creditAmount').value)||!Number.isSafeInteger(value)||value<=0||!date)return alert('日付と1円以上の整数額を入力してください。');const delta=type==='subtract'?-value:value;const prior=ledger(),current=prior.credit;if(current+delta<0)return alert('クレジット残高がマイナスになる減額はできません。');state.creditHistory.push({id:crypto.randomUUID(),ledgerOrder:nextLedgerOrder(),date,amount:delta,memo:$('creditMemo').value});
+if(ledger().creditShortfall>prior.creditShortfall){state.creditHistory.pop();return alert('変更日以降にクレジットが不足します。');}
+$('creditAmount').value='';$('creditMemo').value='';$('creditEditor').open=false;refresh()};$('creditHistory').onclick=e=>{const el=e.target.closest('[data-credit-delete]');if(!el)return;const row=state.creditHistory.find(h=>h.id===el.dataset.creditDelete);if(!row)return;const current=ledger().credit;if(current-n(row.amount)<0)return alert('この追加を取り消すとクレジットがマイナスになります。先に後続の減額を取り消してください。');if(confirm('このクレジット変更履歴を取り消しますか？')){const previous=state.creditHistory,before=ledger().creditShortfall;
+state.creditHistory=state.creditHistory.filter(h=>h.id!==row.id);
+if(ledger().creditShortfall>before){state.creditHistory=previous;return alert('変更日以降にクレジットが不足します。');}refresh()}};$('addSingle').onclick=async()=>{if(!refresh(false)||!calc.ready||!Number.isFinite(calc.lots)||calc.lots<.01||!Number.isFinite(calc.loss))return alert('計算条件と使用ロットを確認してください。');if(calc.overBudget||$('addSingle').disabled)return;if(!await addPosition(calc.entry,calc.lots))return;$('entrySaved').textContent='保有ポジションに記録しました。続けて次のエントリーを入力できます。'};$('addSplit').onclick=async()=>{
+ if(!refresh(false))return;
  const rows=calc?.splits;
  if(!rows?.length||$('addSplit').disabled)return;
  const {side,stop,fx}=calc,pair=$('pair').value,riskPct=n($('risk').value);
  const entryDay=fxJapanDay();
  const positions=rows.map(r=>({id:crypto.randomUUID(),entryDay,pair,side,entry:r.price,stop,fx,lot:r.lot,riskPct,risk:r.risk}));
+ if(!mayRegister(positions))return;
  state.positions.push(...positions);
  clearNewEntry();if(!refresh()||!await saveConfirmed())return;
  $('splitSaved').textContent='分割分を'+positions.length+'件、保有ポジションに記録しました。';
-};$('positions').onclick=e=>{const reason=e.target.closest('[data-entry-reason]');if(reason){openEntryReason(reason.dataset.entryReason);return;}const close=e.target.closest('[data-close]'),remove=e.target.closest('[data-remove]');if(close){const p=state.positions.find(p=>p.id===close.dataset.close);if(p)openCloseTrade(p);return;}if(remove&&confirm('このポジション登録を削除しますか？（履歴には反映しません）')){state.positions=state.positions.filter(p=>p.id!==remove.dataset.remove);refresh()}};$('addHistory').onclick=()=>{const amounts=settlementAmounts($('pnl'),$('historySwap'));if(!amounts||!$('closeDate').value)return alert('決済日と売買損益を入力し、スワップは空欄か有効な金額にしてください。');if(!confirm('この取引は保有ポジションから決済登録していない、未登録の取引ですか？\n登録済みの取引を追加すると損益が二重計上されます。'))return;state.history.push({id:crypto.randomUUID(),ledgerOrder:nextLedgerOrder(),date:$('closeDate').value,...amounts,memo:$('memo').value});$('pnl').value='';$('historySwap').value='';$('memo').value='';$('manualHistory').open=false;refresh()};$('history').onclick=e=>{const reason=e.target.closest('[data-history-reason]');if(reason){viewHistoryReason(reason.dataset.historyReason);return;}const el=e.target.closest('[data-history]');if(el&&confirm('この履歴を削除すると口座資金も再計算されます。削除しますか？')){state.history=state.history.filter(h=>h.id!==el.dataset.history);refresh()}};let activeFxLookup=null;
+};$('positions').onclick=e=>{if(mt?.enabled)return;const reason=e.target.closest('[data-entry-reason]');if(reason){openEntryReason(reason.dataset.entryReason);return;}const close=e.target.closest('[data-close]'),remove=e.target.closest('[data-remove]');if(close){const p=state.positions.find(p=>p.id===close.dataset.close);if(p)openCloseTrade(p);return;}if(remove&&confirm('このポジション登録を削除しますか？（履歴には反映しません）')){state.positions=state.positions.filter(p=>p.id!==remove.dataset.remove);refresh()}};$('addHistory').onclick=()=>{const amounts=settlementAmounts($('pnl'),$('historySwap'));if(!amounts||!$('closeDate').value)return alert('決済日と売買損益を入力し、スワップは空欄か有効な金額にしてください。');if(!confirm('この取引は保有ポジションから決済登録していない、未登録の取引ですか？\n登録済みの取引を追加すると損益が二重計上されます。'))return;state.history.push({id:crypto.randomUUID(),ledgerOrder:nextLedgerOrder(),date:$('closeDate').value,...amounts,memo:$('memo').value});$('pnl').value='';$('historySwap').value='';$('memo').value='';$('manualHistory').open=false;refresh()};$('history').onclick=e=>{const reason=e.target.closest('[data-history-reason]');if(reason){viewHistoryReason(reason.dataset.historyReason);return;}const el=e.target.closest('[data-history]');if(el&&confirm('この履歴を削除すると口座資金も再計算されます。削除しますか？')){state.history=state.history.filter(h=>h.id!==el.dataset.history);refresh()}};let activeFxLookup=null;
 function cancelFxLookup(){
  const pending=activeFxLookup;
  activeFxLookup=null;
@@ -1924,7 +2608,8 @@ function cancelFxLookup(){
    const erase=()=>{
     if(!current())return false;
     if(localStorage.getItem(pinKey)!==expected)throw Error('暗証番号の設定が変わりました。開き直してください。');
-    localStorage.removeItem(key);pendingRaw=null;storageRaw=null;saveEpoch++;
+    if(journalHalted||journalBusy||journalList().length)throw Error('unconfirmed');
+    if(!stableOriginal())throw Error('source changed');const clearRecord=JSON.stringify(defaults);localStorage.setItem(key,clearRecord);if(localStorage.getItem(key)!==clearRecord)throw Error('reset incomplete');pendingRaw=null;storageRaw=clearRecord;saveEpoch++;
     cancelFxLookup();state=decodeState(null);return true;
    };
    const erased=navigator.locks?.request?await navigator.locks.request('fxrisk-save:'+key,erase):erase();
@@ -1936,9 +2621,73 @@ function cancelFxLookup(){
   finally{if(run===attempt)submit.disabled=false;}
  };
 })();
-[...ids,...weightIds].forEach(id=>$(id).addEventListener('input',()=>{
+function signedDraft(raw){
+ const s=String(raw).trim().replace(/[−－]/g,'-').replace(/[０-９]/g,d=>String(d.charCodeAt(0)-0xff10)).replace(/，/g,',');
+ return /^-?[0-9]{1,3}(?:,[0-9]{3})+$/.test(s)?s.replace(/,/g,''):s;
+}
+const cashEditor=$('initial'),bonusEditor=$('credit');
+function mobileFundsEditor(input){
+ if(!navigator.maxTouchPoints&&!matchMedia('(pointer: coarse)').matches&&!/Android|iPhone|iPad|iPod/i.test(navigator.userAgent))return;
+ const signed=input===cashEditor&&(state.history.length||state.cashFlows?.length);
+ input.type='text';
+ input.inputMode=signed?'text':'numeric';
+}
+function closeFundsEditor(input){
+ if(input.type!=='text')return;
+ input.type='number';
+ input.removeAttribute('inputmode');
+}
+for(const input of [cashEditor,bonusEditor]){
+ // Convert before native focus on a real touch. Changing the type inside
+ // a programmatic focus event resets selection during replace-all operations.
+ for(const event of ['pointerdown','touchstart'])input.addEventListener(event,()=>mobileFundsEditor(input),{passive:true});
+ input.addEventListener('compositionend',()=>{
+  if(input.type==='text'&&document.activeElement===input)input.dispatchEvent(new Event('input',{bubbles:true}));
+ });
+ input.addEventListener('paste',e=>{
+  if(!e.clipboardData||input.type==='text')return;
+  const raw=e.clipboardData.getData('text/plain'),clean=signedDraft(raw);
+  if(raw===clean&&wholeYen(clean))return;
+  e.preventDefault();
+  input.value=wholeYen(clean)?clean:'';
+  input.dispatchEvent(new Event('input',{bubbles:true}));
+ });
+}
+[...ids,...weightIds].forEach(id=>$(id).addEventListener('input',event=>{
+ if(id==='credit'&&document.activeElement===$('credit')){
+  editingCredit=true;
+  if(event.isComposing){$('addSingle').disabled=true;$('addSplit').disabled=true;return;}
+  if(bonusEditor.type==='text'){
+   const clean=signedDraft(bonusEditor.value);
+   if(clean!==bonusEditor.value)bonusEditor.value=clean;
+  }
+  const ok=creditInputOK()&&!invalidCashLedger(ledger());
+  $('credit').setAttribute('aria-invalid',String(!ok));
+  refresh(false);
+  if(ok)saveNotice('');
+  else{$('addSingle').disabled=true;$('addSplit').disabled=true;saveNotice('現金残高が不足するか入力が無効です。');}
+  return;
+ }
+ if(id==='initial'&&document.activeElement===$('initial')&&(state.history.length||state.cashFlows?.length||creditedOpening()||cashEditor.type==='text')){
+  const input=$('initial'),previous=state;
+  editingContribution=true;
+  if(event.isComposing){$('addSingle').disabled=true;$('addSplit').disabled=true;return;}
+  if(input.type==='text'){
+   const clean=signedDraft(input.value);
+   if(clean!==input.value)input.value=clean;
+  }
+  input.removeAttribute('aria-invalid');
+  const ok=stageContribution();
+  input.setAttribute('aria-invalid',String(!ok));
+  refresh(false);
+  state=previous;
+  if(!ok){$('addSingle').disabled=true;$('addSplit').disabled=true;saveNotice('現金残高が不足するか入力が無効です。');}
+  else saveNotice('');
+  return;
+ }
  if(id==='risk'){
   if($('risk').value==='custom'){openRiskEditor();return;}
+  beginRateReview($('risk').value);
   setRisk($('risk').value);closeRiskEditor();
  }
  if(id==='stop'&&!applyingReverse)reverseArmed=false;
@@ -1953,6 +2702,37 @@ function cancelFxLookup(){
  refresh();
  if(['entry','entryLot','side','fx'].includes(id))applyReverseStop();
 }));
+function confirmCredit(){
+ const input=$('credit'),draft=editingCredit;
+ if(input.type==='text')input.value=signedDraft(input.value);
+ editingCredit=false;
+ input.removeAttribute('aria-invalid');
+ if(!creditInputOK()||invalidCashLedger(ledger())){
+  input.value=state.credit;refresh(false);saveNotice('現金残高が不足するか入力が無効です。');return;
+ }
+ if(input.value!==String(state.credit))refresh();
+ else if(draft)refresh(false);
+}
+$('credit').addEventListener('change',confirmCredit);
+$('credit').addEventListener('blur',()=>{confirmCredit();closeFundsEditor(bonusEditor);});
+$('credit').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing)confirmCredit();});
+function confirmContribution(){
+ const input=$('initial'),draft=editingContribution;
+ if(input.type==='text')input.value=signedDraft(input.value);
+ editingContribution=false;
+ input.removeAttribute('aria-invalid');
+ if(!state.history.length&&!state.cashFlows?.length&&!cashInputOK()){
+  input.value=state.initial;refresh(false);saveNotice('現金残高が不足するか入力が無効です。');return;
+ }
+ if(input.value!==String(state.initial))refresh();
+ else if(draft)refresh(false);
+}
+$('initial').addEventListener('change',confirmContribution);
+$('initial').addEventListener('blur',()=>{
+ confirmContribution();
+ closeFundsEditor(cashEditor);
+});
+$('initial').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing)confirmContribution();});
 $('fetch').onclick=async()=>{
  const pair=$('pair').value,quote=pair.split('/')[1];
  if(quote==='JPY')return;
@@ -1969,6 +2749,8 @@ $('fetch').onclick=async()=>{
   const data=await response.json(),rate=data.rates?.JPY;
   if(!isCurrent())return;
   if(controller.signal.aborted)throw Error('タイムアウト');
+  const age=Date.parse(new Date().toISOString().slice(0,10))-Date.parse(data.date);
+  if(data.base!==quote||!validDay(data.date)||age<0||age>7*86400000)throw Error('通貨または参照基準日が不正です');
   if(!Number.isFinite(rate)||rate<=0)throw Error('有効なレートがありません');
   $('fx').value=rate;
   $('fxStatus').textContent='参照基準日：'+data.date+' ／ 取得日時：'+new Date().toLocaleString('ja-JP')+'（日次参考レート・取引価格ではありません）';
@@ -1983,7 +2765,155 @@ $('fetch').onclick=async()=>{
   }
  }
 };
-$('export').onclick=()=>{save();const blob=new Blob([JSON.stringify({...state,_fxBrokerName:broker.name},null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='fx-risk-'+broker.name.replace(/[^\p{L}\p{N}_.-]+/gu,'-')+'-'+new Date().toISOString().slice(0,10)+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};$('importBtn').onclick=()=>$('importFile').click();$('importFile').onchange=async e=>{const file=e.target.files[0];if(!file)return;try{const obj=JSON.parse(await file.text());if(!Array.isArray(obj.history)||!Array.isArray(obj.positions)||!valid(obj.initial))throw Error('形式が正しくありません');if(!confirm('復元先：'+broker.name+'\nバックアップ元：'+(typeof obj._fxBrokerName==='string'?obj._fxBrokerName.slice(0,40):'業者名の記録なし')+'\n復元先のデータを上書きします。他の業者には影響しません。続けますか？')){e.target.value='';return;}cancelFxLookup();const {_fxBrokerName,...rest}=obj;state={...defaults,...rest};if(!Array.isArray(state.creditHistory))state.creditHistory=[];resetReverseAmount();restoreFields();refresh();alert('「'+broker.name+'」に復元しました')}catch(err){alert('復元失敗：'+err.message)}e.target.value=''};refresh()})();
+function signedCashHistory(book){
+ if(!Array.isArray(book.cashFlows)||!book.cashFlows.length)return false;
+ let net=BigInt(book.openingCash);
+ for(const flow of book.cashFlows){
+  net+=BigInt(flow.amount);
+  if(net<0n)return true;
+ }
+ return false;
+}
+function cashFormat(book){
+ if(book.creditRuleCount)return 'fx-risk/4';
+ return signedCashHistory(book)?'fx-risk/3':'fx-risk/2';
+}
+function exportAccount(book){
+ const record={...book,_fxBrokerName:broker.name};
+ if(!book.cashFlows?.length&&Number(book.risk)>=10)return record;
+ const {initial,...fields}=record;
+ return {...fields,_fxFormat:cashFormat(book),netDeposits:initial,cashFlowCount:book.cashFlows?.length||0};
+}
+function readBackup(text){
+ const raw=JSON.parse(text);
+ if(raw&&typeof raw==='object'&&('_fxFormat' in raw||'netDeposits' in raw||'cashFlowCount' in raw||'cashFlows' in raw||'openingCash' in raw)){
+  const {_fxFormat,netDeposits,cashFlowCount,...fields}=raw;
+  if(_fxFormat!==cashFormat(fields)||'initial' in fields||netDeposits==null||cashFlowCount!==(fields.cashFlows?.length||0))throw Error('バックアップの数値・日付・重複・内訳を確認してください');
+  return {...fields,initial:netDeposits};
+ }
+ return raw;
+}
+$('export').onclick=()=>{if(!save())return;const blob=new Blob([JSON.stringify(exportAccount(state),null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='fx-risk-'+broker.name.replace(/[^\p{L}\p{N}_.-]+/gu,'-')+'-'+new Date().toISOString().slice(0,10)+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};$('importBtn').onclick=()=>$('importFile').click();$('importFile').onchange=async e=>{if(mt?.enabled)return;const file=e.target.files[0];if(!file)return;try{const obj=readBackup(await file.text());checkData(obj,true);if(!confirm('復元先：'+broker.name+'\nバックアップ元：'+(typeof obj._fxBrokerName==='string'?obj._fxBrokerName.slice(0,40):'業者名の記録なし')+'\n復元先のデータを上書きします。他の業者には影響しません。続けますか？')){e.target.value='';return;}const {_fxBrokerName,...rest}=obj;
+ const next={...defaults,...rest};
+ if(!await saveConfirmed())throw Error('直前の保存に失敗しました');
+ const expected=storageRaw;
+ const commit=()=>{
+  if(!stableOriginal()||pendingRaw!==null||storageRaw!==expected||localStorage.getItem(key)!==expected)throw Error('保存内容が変更されました');
+  const raw=JSON.stringify(next);
+  localStorage.setItem(key,raw);
+  storageRaw=raw;state=next;damaged=false;
+  cancelFxLookup();resetReverseAmount();restoreFields();refresh(false);saveNotice('');
+ };
+ if(navigator.locks?.request)await navigator.locks.request('fxrisk-save:'+key,commit);else commit();
+ alert('「'+broker.name+'」に復元しました')}catch(err){alert('復元失敗：'+err.message)}e.target.value=''};
+// During local recovery and split-entry reload, the chart calls the same
+// public message hook as the account view. No synchronization code is needed.
+$('stopPlot').writeScenario=msg=>{$('stopPlannerHint').textContent=msg};
+mt=Object.freeze({enabled:false,hasRegistration:false,conflicts:()=>false,drain:async()=>{}});
+$('mtStrip').closest('button').onclick=()=>{
+ const el=$('mt4Settings');el.open=true;el.scrollIntoView({block:'start',behavior:'instant'});el.querySelector('summary').focus({preventScroll:true});
+};
+$('bcOpen').onclick=()=>{
+ if(!navigator.onLine){$('mtInfo').textContent='今はオフラインです。手動台帳を表示しています。通信を確認し、もう一度開いてください。';return}
+ window.open('https://fx-ro-e823e26dfb8528eb949b6cb9.okumura-daita.workers.dev/', '_blank','noopener,noreferrer');
+};
+$('bcGuide').onclick=()=>window.open('./manual/#connection','_blank','noopener,noreferrer');
+
+// The original application interprets rates below 10% as its 20% default.
+// Never let it read, normalize, or save new records. This copy is local to the
+// Pages origin and to the selected profile. No MT4 identity is involved.
+const receiptName='fxrisk.official.source.v2:'+key;
+// Keep the manual inputs quiet between document creation and verified reads.
+// On failure, the dedicated account and the guide remain reachable.
+const protectedInputs=[...document.querySelectorAll('main > :not(#fxSaveNotice):not(#mt4Settings),#fxBrokerAdd,#fxBrokerRename,#resetTradeInputs')]
+ .filter(el=>!el.contains($('bcOpen'))&&!el.inert);
+function waitForBook(block){for(const el of protectedInputs)el.inert=block}
+function lockBook(reason){
+ if(sourceReceipt&&!bookGate)warnRateReview();
+ waitForBook(true);pendingRaw=null;saveEpoch++;
+ bookGate=reason;
+ journalHalted=true;
+ refresh(false);
+ saveNotice(reason);
+}
+function stableOriginal(){
+ if(bookGate)return false;
+ try{return localStorage.getItem(key)!==null&&localStorage.getItem(sourceKey)===originalView&&localStorage.getItem(receiptName)===sourceReceipt;}
+ catch{return false}
+}
+function onOldBook(){
+ if(!bookGate&&!stableOriginal())lockBook('旧画面の保存内容が変わりました。旧画面を閉じて開き直し、新旧の台帳を確認してください。');
+}
+async function localBookReceipt(raw){
+ const data=new TextEncoder().encode(raw===null?'empty':'source:'+raw);
+ const bytes=new Uint8Array(await crypto.subtle.digest('SHA-256',data));
+ return Array.from(bytes,b=>b.toString(16).padStart(2,'0')).join('');
+}
+async function openOfficialBook(){
+ waitForBook(true);
+ $('risk').value='';$('risk').disabled=true;$('riskCustomApply').disabled=true;
+ $('initial').value='';$('credit').value='';
+ $('addSingle').disabled=true;$('addSplit').disabled=true;
+ saveNotice(bookGate);
+ window.addEventListener('storage',e=>{if([sourceKey,receiptName,null].includes(e.key))onOldBook()});
+ window.addEventListener('pageshow',e=>{if(e.persisted)onOldBook()});
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)onOldBook()});
+ const loading='手動台帳の保存を確認できません。空き容量を確認して開き直してください。旧版のデータは消さないでください。';
+ try{
+  if(!navigator.locks?.request||!crypto.subtle||journalHalted)throw Error('storage not available');
+  const open=async()=>{
+   const v1=localStorage.getItem(sourceKey),v2=localStorage.getItem(key);
+   const stamp=localStorage.getItem(receiptName),digest=await localBookReceipt(v1);
+   const seed=v1??JSON.stringify(defaults);
+   if(v2===null&&(localStorage.getItem(rateSeat(key))!==null||localStorage.getItem(rateStamp(key))!==null))
+    throw Error('record was previously present');
+   // Empty objects and malformed money must never become a new zero balance.
+   // Old releases omitted empty groups on some profiles. A V2 record,
+   // except for an exact, interrupted V1 copy, must include both groups.
+   if(v2!==null||v1!==null){
+    const tmp=JSON.parse(v2??seed);
+    const fromPrior=v1!==null&&(v2===null||v2===v1);
+    checkData(fromPrior?{positions:[],history:[],...tmp}:tmp,true);
+   }
+   if(stamp!==null&&(!/^[a-f0-9]{64}$/.test(stamp)||v2===null))throw Error('missing receipt or new record');
+   if(v2!==null&&stamp===null&&v2!==seed)throw Error('incomplete copy');
+   const raw=v2??seed;
+   const next=decodeState(raw);
+   if(damaged)throw Error('invalid book');
+   if(stamp!==null&&stamp!==digest){
+    const accept=confirm('旧画面に別の保存内容があります。新版の手動台帳を使い続けますか？\n「OK」で新版を表示します。旧版は別に残り、自動合算しません。\n違いを確認するまで停止する場合は「キャンセル」を押してください。');
+    if(!accept){bookGate='新旧台帳の選択を保留中です。どちらも変更していません。旧画面を閉じ、開き直して確認してください。';return false}
+   }
+   if(localStorage.getItem(sourceKey)!==v1||localStorage.getItem(key)!==v2||localStorage.getItem(receiptName)!==stamp)throw Error('concurrent copy');
+   if(v2===null){
+    if(journalList().length)throw Error('recovery data already exists');
+    localStorage.setItem(key,raw);
+    if(localStorage.getItem(key)!==raw)throw Error('copy could not be verified');
+   }
+   if(stamp!==digest)localStorage.setItem(receiptName,digest);
+   if(localStorage.getItem(receiptName)!==digest||localStorage.getItem(key)!==raw||localStorage.getItem(sourceKey)!==v1)throw Error('source changed');
+   provisionRateReview();
+   if(journalHalted)throw Error('unverified rate storage');
+   originalView=v1;sourceReceipt=digest;storageRaw=raw;state=next;
+   return true;
+  };
+  const ok=await navigator.locks.request('fxrisk-save:'+sourceKey,()=>navigator.locks.request('fxrisk-save:'+key,open));
+  if(!ok){lockBook(bookGate);return}
+  bookGate='';
+  if(!stableOriginal())throw Error('source changed');
+  $('risk').disabled=false;$('riskCustomApply').disabled=false;
+  restoreFields();
+  saveNotice('');
+  journalBoot();
+  if(journalBusy&&writeTask)await writeTask;
+  if(!bookGate&&!journalHalted)waitForBook(false);
+ }catch(error){
+  lockBook(damaged||/JSON|バックアップ/.test(String(error))?'保存データの破損を検出しました。元の台帳を保持し、上書きと試算を停止しています。':loading);
+ }
+}
+void openOfficialBook();
+
+})();
 
 // 数値欄はタップ時に既存の値を全選択し、次の入力で置き換えられるようにする。
 // 値そのものは消さず、誤タップやキャンセルでのデータ消失を防ぐ。
@@ -2162,7 +3092,7 @@ $('export').onclick=()=>{save();const blob=new Blob([JSON.stringify({...state,_f
     const first=number($('split1')),single=number(entryField);
     const split=$('splitWorkbench').open&&(keepSplitStopVisible||first>0||!(single>0));
     return {entry:split?first:single, split, stop:number(stopField), buy:sideField.value === 'buy',
-      pip: yen ? .01 : .0001, step: yen ? .001 : .00001, digits: yen ? 3 : 5};
+      pip: yen ? .01 : .0001, step:Number(plot.dataset.mtTick)||(yen ? .001 : .00001), digits:plot.dataset.mtDigits===undefined?(yen?3:5):Number(plot.dataset.mtDigits)};
   };
   const positive = x => Number.isFinite(x) && x > 0;
   const validStop = m => positive(m.stop) && (m.buy ? m.stop < m.entry : m.stop > m.entry);
@@ -2221,7 +3151,7 @@ $('export').onclick=()=>{save();const blob=new Blob([JSON.stringify({...state,_f
     $('lossMark').hidden=!hasLine;
     $('showStopLine').hidden=true;
     const chartStopValid=ready&&validStop({...m,stop:displayed});
-    const {chartLoss,over}=$('stopPlot').estimateStopLoss(m,displayed,actual,chartStopValid);
+    const {chartLoss,over,riskHint}=$('stopPlot').estimateStopLoss(m,displayed,actual,chartStopValid);
     $('lossMark').classList.toggle('over-budget',over);
     $('stopPlannerHint').textContent=storedSplitStop&&!ready?
       (!sideSelected?'共通の損切り価格を表示中。調整するには売買方向を選んでください。':'共通の損切り価格を表示中。調整するには分割1回目の建値を入力してください。'):
@@ -2229,6 +3159,7 @@ $('export').onclick=()=>{save();const blob=new Blob([JSON.stringify({...state,_f
       !hasLine?(!sideSelected?'損切りラインを動かすには売買方向を選択してください。':(m.split?'損切りラインを動かすには分割1回目の建値を入力してください。':'損切りラインを動かすにはエントリー価格を入力してください。')):actual?
       '':
       '点線は仮の位置。つまみを動かすと価格に反映されます。';
+    if(riskHint&&actual&&chartStopValid)$('stopPlot').writeScenario(riskHint);
     if(plot.hidden){scaleState=undefined;draw();return;}
     const bars=visibleBars();
     let s=drag?.scale??(hasLine?scaleFor(scaleModel,displayed,bars):scaleFor({...m,entry:candles.at(-1).c},candles.at(-1).c,bars));
@@ -2303,7 +3234,7 @@ $('export').onclick=()=>{save();const blob=new Blob([JSON.stringify({...state,_f
     }
     if(stopOutside&&canDrag){
       $('showStopLine').hidden=false;
-      $('stopPlannerHint').textContent='損切りは画面外です。赤いつまみで微調整できます。ライン全体を見るには「建値・損切りも表示」を選んでください。';
+      const advice='損切りは画面外です。赤いつまみで微調整できます。ライン全体を見るには「建値・損切りも表示」を選んでください。';if(riskHint&&actual&&chartStopValid)$('stopPlot').writeScenario(advice+'\n'+riskHint);else $('stopPlannerHint').textContent=advice;
     }
     }
     $('stopAxis').replaceChildren(...[0.17,0.5,0.83].map(f=>{const el=document.createElement('span');el.style.top=f*100+'%';el.textContent=(s.high-f*(s.high-s.low)).toFixed(m.digits);return el;}));
@@ -2331,7 +3262,6 @@ $('export').onclick=()=>{save();const blob=new Blob([JSON.stringify({...state,_f
     if(next===null||stopField.value===next)return;
     stopField.value=next;
     stopField.dispatchEvent(new Event('input',{bubbles:true}));
-    render();
   }
   function updateY(y){
     if(!drag)return;
@@ -2564,7 +3494,8 @@ $('export').onclick=()=>{save();const blob=new Blob([JSON.stringify({...state,_f
     $(id).addEventListener('input',()=>{$('entrySaved').textContent='';});
   }
   for(const id of ['entry','stop','side','pair','initial','credit','risk','fx']){
-    $(id).addEventListener('input',()=>{$('copyStopStatus').textContent='';soon();});
+    $(id).addEventListener('input',()=>{$('copyStopStatus').textContent='';if(planner.open&&(id==='stop'||id==='entry'))render();else soon();});
+    if(id==='stop')$('entryLot').addEventListener('input',()=>{if(planner.open)render();else soon();});
   }
   // Existing calculator is authoritative, including all validation and rounding.
   $('splitWorkbench').addEventListener('toggle',()=>{if(!$('splitWorkbench').open)keepSplitStopVisible=false;resetDrag();soon();});
@@ -2601,7 +3532,7 @@ $('export').onclick=()=>{save();const blob=new Blob([JSON.stringify({...state,_f
  }
  function dismiss(focusBack){
   if(!body.classList.contains('fx-menu-open'))return;
-  body.classList.remove('fx-menu-open');updateMenu();
+  body.classList.remove('fx-menu-open','fx-menu-swipe');updateMenu();
   if(focusBack)toggle.focus({preventScroll:true});
  }
  function setActive(id){
@@ -2612,6 +3543,7 @@ $('export').onclick=()=>{save();const blob=new Blob([JSON.stringify({...state,_f
   if(!targets.has(id)||!target)return false;
   if(id==='splitWorkbench')target.style.scrollMarginBlockStart=Math.ceil(document.getElementById('fxHeader').getBoundingClientRect().height+8)+'px';
   for(let node=target;node&&node!==main;node=node.parentElement)if(node.tagName==='DETAILS')node.open=true;
+  if(id==='splitWorkbench')target.dispatchEvent(new Event('fx-open-split'));
   setActive(id);
   if(focus){
    const heading=target.querySelector(':scope > summary, :scope .quick-heading h2')||target;
@@ -2627,27 +3559,49 @@ $('export').onclick=()=>{save();const blob=new Blob([JSON.stringify({...state,_f
  });
  // Touch shortcut: open from the page without taking over chart or form gestures.
  let menuSwipe=null;
- const swipeExcluded='input,select,textarea,button,a,label,summary,[contenteditable],[role="button"],.stop-plot,#fxCalGrid,iframe,dialog';
+ // A deliberate one-finger swipe may begin on an ordinary field. A long press,
+ // selection handles and native drag controls keep their original behavior.
+ const swipeExcluded='button,a,summary,[contenteditable],[role="button"],.stop-plot,#fxCalGrid,iframe,dialog,.split-weight-slider-row,.split-weight-touch';
+ function menuTextSelected(field){
+  if(!field||field!==document.activeElement)return false;
+  return typeof field.selectionStart==='number'&&field.selectionStart!==field.selectionEnd;
+ }
+ function formSwipeTarget(node){
+  const target=node.closest('input,select,textarea,label');
+  if(!target)return null;
+  const field=target.tagName==='LABEL'?(target.control||target.closest('.field')?.querySelector('input,select,textarea')):target;
+  if(!field||field.closest(swipeExcluded))return false;
+  if(field.tagName==='INPUT'&&!['text','search','number','tel','url','email','password'].includes((field.getAttribute('type')||'text').toLowerCase()))return false;
+  return menuTextSelected(field)?false:field;
+ }
+ main.addEventListener('contextmenu',()=>{if(menuSwipe?.field)menuSwipe=null;},true);
  main.addEventListener('pointerdown',event=>{
   if(event.pointerType!=='touch')return;
   if(!event.isPrimary){menuSwipe=null;return;}
   menuSwipe=null;
   if(wide.matches||body.classList.contains('fx-menu-open')||document.querySelector('dialog[open]')||event.target.closest(swipeExcluded))return;
+  const field=formSwipeTarget(event.target);
+  if(field===false)return;
   const width=document.documentElement.clientWidth;
   if(event.clientX<24||event.clientX>width*.76)return;
-  menuSwipe={id:event.pointerId,x:event.clientX,y:event.clientY,time:event.timeStamp};
+  menuSwipe={id:event.pointerId,x:event.clientX,y:event.clientY,time:event.timeStamp,field,moving:false};
  });
  main.addEventListener('pointermove',event=>{
   if(menuSwipe?.id!==event.pointerId)return;
   const dx=event.clientX-menuSwipe.x,dy=Math.abs(event.clientY-menuSwipe.y);
+  if(menuSwipe.field&&!menuSwipe.moving){
+   if(event.timeStamp-menuSwipe.time>=350){menuSwipe=null;return;}
+   if(dx>=10)menuSwipe.moving=true;
+  }
   if(dx< -12||(dy>16&&dy>Math.max(0,dx)))menuSwipe=null;
  });
  main.addEventListener('pointercancel',event=>{if(menuSwipe?.id===event.pointerId)menuSwipe=null;});
  main.addEventListener('pointerup',event=>{
   if(menuSwipe?.id!==event.pointerId)return;
   const start=menuSwipe;menuSwipe=null;
+  if(start.field&&((!start.moving&&event.timeStamp-start.time>=350)||menuTextSelected(start.field)))return;
   const dx=event.clientX-start.x,dy=Math.abs(event.clientY-start.y);
-  if(!wide.matches&&!body.classList.contains('fx-menu-open')&&!document.querySelector('dialog[open]')&&dx>=64&&dx>dy*1.6&&event.timeStamp-start.time<=850)toggle.click();
+  if(!wide.matches&&!body.classList.contains('fx-menu-open')&&!document.querySelector('dialog[open]')&&dx>=64&&dx>dy*1.6&&event.timeStamp-start.time<=850){body.classList.add('fx-menu-swipe');toggle.click();}
  });
  close.addEventListener('click',()=>dismiss(true));
  document.getElementById('fxMenuOverlay').addEventListener('click',()=>dismiss(true));
