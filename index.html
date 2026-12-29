@@ -663,7 +663,29 @@ body[data-mt-readonly] #mt4TransferLot{overflow-wrap:anywhere}
 }
 :root[data-fx-design=terminal][data-fx-theme=dark] #fxHeader{background:radial-gradient(ellipse at 18% 0%,#13272a 0%,transparent 66%),linear-gradient(118deg,#0a1016,#040609 76%);border-bottom-color:#35454d}
 :root[data-fx-design=terminal][data-fx-theme=dark] :is(input,select,textarea):not([type=range]):not([type=checkbox]):not([aria-invalid=true]):not(:disabled){border-color:#697b8f}
-:root[data-fx-design=terminal][data-fx-theme=dark] #fxSidebar #fxThemeSelect{border-color:#697b8f}</style><style>@media (max-width:959.98px){#fxHeader,#fxAppDock{touch-action:pan-y pinch-zoom}}</style></head><body><nav id="fxSidebar" aria-label="FXツールのメニュー">
+:root[data-fx-design=terminal][data-fx-theme=dark] #fxSidebar #fxThemeSelect{border-color:#697b8f}</style><style id="fx-readable-type">/* Keep the original sizes and native Japanese fonts. Use three text
+   weights. Preserve the wordmark, chart and semantic P/L colours. */
+:root[data-fx-design=terminal][data-fx-theme=dark]{
+ --term-text:#f5f7fa;--fx-c-18263a:#f5f7fa;
+ --term-muted:#c5cfdc;--fx-c-53647b:#c5cfdc;--fx-c-617187:#c5cfdc;
+ --fx-c-65768b:#c5cfdc;--fx-c-16436d:#afd6ff;
+ --fx-c-125397:#afd6ff;
+ --fx-ui-stack:system-ui,-apple-system,"Noto Sans JP","Noto Sans CJK JP","Yu Gothic UI",Meiryo,sans-serif;
+ font-family:var(--fx-ui-stack);
+}
+:root[data-fx-design=terminal][data-fx-theme=dark] :is(button,input,textarea,select,option,dialog){font-family:var(--fx-ui-stack)}
+:root[data-fx-design=terminal][data-fx-theme=dark] :is(input,textarea)::placeholder{color:#abb8c9;opacity:1}
+:root[data-fx-design=terminal][data-fx-theme=dark] :is(label,.tv-menu-context,.positions-summary,.split-leg .split-leg-note.is-blocked,#fxSidebar a,#fxSidebar #resetTradeInputs,#fxSidebar #fxThemeSelect,#fxAppDock a,#fxAppDock button){
+ font-weight:600;
+}
+:root[data-fx-design=terminal][data-fx-theme=dark] :is(b,strong,summary,.positions-title,#fxSidebar .fx-menu-label,#fxBrokerBadge,#tvMenuToggle,#positionCount,#mtStrip,.metric strong,.mt4-transfer-values dd,.stop-tv-link,.stop-method-buttons button[aria-pressed=true]){
+ font-weight:700;
+}
+:root[data-fx-design=terminal][data-fx-theme=dark] :is(.field>label,.stop-tools>label,#mt4Settings label):not(.err):not(.warn){color:#d9e2ee}
+:root[data-fx-design=terminal][data-fx-theme=dark] :is(.metric small,.mt4-transfer-values dt,.split-result small,#mtServer,#mtStamp,#mtInfo){color:var(--term-muted)}
+:root[data-fx-design=terminal][data-fx-theme=dark] :is(.metric strong,.mt4-transfer-values dd,#mtStamp,#mtInfo,input[inputmode=decimal],input[inputmode=numeric]){font-variant-numeric:lining-nums tabular-nums}
+:root[data-fx-design=terminal][data-fx-theme=dark] #manualHistory>summary{color:var(--fx-c-16436d)!important}
+</style><style>@media (max-width:959.98px){#fxHeader,#fxAppDock{touch-action:pan-y pinch-zoom}}</style></head><body><nav id="fxSidebar" aria-label="FXツールのメニュー">
 <button type="button" id="fxMenuClose" aria-label="メニューを閉じる">×</button><h2>Menu</h2>
 <div class="fx-broker"><label for="fxBrokerSelect">FX業者</label><select id="fxBrokerSelect"></select>
 <details id="fxBrokerManage"><summary>業者を追加・名前変更</summary>
