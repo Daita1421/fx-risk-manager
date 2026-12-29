@@ -1,4 +1,4 @@
-<!doctype html><html lang="ja"><head><link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" href="fx-risk-icon-preview.png"><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-YlCfEtj3REy1bFAMnicNjSn2Xa30H/qP0tk7apJ7Ru4=' 'sha256-01SvYBbaJptnQfZQnQzLGyMUDau1MGS7MmvKjEqrCks=' 'sha256-2LOv84XFLGGq5fwyOoZECOUy7KzL8nVrom3OdgTH4T8=' 'sha256-1gjeAeklyHAruMvUCygTzyHOq0cTPhCAWFNksIiqI34=' 'sha256-8hT5lJY4ltaROpnQQfOUPc0jcWmWXxz3CVcrxRXHV/g=' 'sha256-N/5WKAG7TpsdidWiZYaY1OolWa7jgtFOpEjn5zo4Q9c='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://biquote.io https://api.frankfurter.dev https://api.twelvedata.com; manifest-src 'self'; frame-src https://www.tradingview-widget.com https://www.tradingview.com; worker-src 'self'; form-action 'self'; base-uri 'none'; object-src 'none'"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#14263e"><title>FXロット計算・リスク管理ツール 正式版 Ver.1.0</title><style>:root{font-family:system-ui,-apple-system,sans-serif;color:var(--fx-c-18263a,#18263a);background:var(--fx-c-eef2f6,#eef2f6)}*{box-sizing:border-box}body{margin:0}header{background:var(--fx-c-14263e,#14263e);color:white;padding:20px 16px}header h1{margin:0;font-size:22px}header small{color:#cbd8e7}main{max-width:850px;margin:auto;padding:12px 12px 50px}.card{background:var(--fx-surface,white);border-radius:15px;padding:17px;margin:12px 0;box-shadow:0 2px 12px var(--fx-c-172b4210,#172b4210)}h2{font-size:18px;margin:0 0 14px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}label{display:block;font-size:12px;font-weight:650;color:var(--fx-c-53647b,#53647b);margin-bottom:5px}input,select,button{font:inherit}input,select{width:100%;border:1px solid var(--fx-c-cad4e0,#cad4e0);border-radius:9px;padding:11px;background:var(--fx-surface,white);color:var(--fx-c-18263a,#18263a);min-width:0}button{border:0;background:var(--fx-c-1762b0,#1762b0);color:white;border-radius:10px;padding:11px 14px;font-weight:700;cursor:pointer}button.secondary{background:var(--fx-c-e8eff7,#e8eff7);color:var(--fx-c-16436d,#16436d)}button.danger{background:var(--fx-c-fff0ee,#fff0ee);color:var(--fx-c-a72e2e,#a72e2e)}button:disabled{opacity:.5}.field{margin-bottom:12px}.metric{background:var(--fx-c-f1f5fa,#f1f5fa);border-radius:10px;padding:12px}.metric small{display:block;color:var(--fx-c-65768b,#65768b);font-size:12px}.metric strong{font-size:20px;overflow-wrap:anywhere}.hero{background:var(--fx-c-e5f0ff,#e5f0ff);padding:16px;border-radius:12px;text-align:center}.hero strong{font-size:33px;color:var(--fx-c-104c93,#104c93)}.note{font-size:12px;color:var(--fx-c-617187,#617187);line-height:1.6}.warn{background:var(--fx-c-fff4dd,#fff4dd);color:var(--fx-c-805200,#805200);padding:11px;border-radius:9px;font-size:13px;margin:10px 0}.err{background:var(--fx-c-ffebea,#ffebea);color:var(--fx-c-a32626,#a32626);padding:11px;border-radius:9px;font-size:13px;margin:10px 0}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.row>*{flex:1}.item{border:1px solid var(--fx-c-dce4ee,#dce4ee);border-radius:10px;padding:12px;margin:8px 0}.item p{margin:6px 0}.small{font-size:13px}hr{border:0;border-top:1px solid var(--fx-c-e0e6ed,#e0e6ed);margin:16px 0}.tag{font-size:12px;background:var(--fx-c-e9f2ff,#e9f2ff);padding:4px 8px;border-radius:30px;color:var(--fx-c-125397,#125397)}.hidden{display:none!important}@media(max-width:440px){.grid3{grid-template-columns:1fr 1fr}.metric strong{font-size:17px}header h1{font-size:20px}} #creditEditor .credit-history-panel{margin-top:6px}
+<!doctype html><html lang="ja"><head><link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" href="fx-risk-icon-preview.png"><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-YlCfEtj3REy1bFAMnicNjSn2Xa30H/qP0tk7apJ7Ru4=' 'sha256-01SvYBbaJptnQfZQnQzLGyMUDau1MGS7MmvKjEqrCks=' 'sha256-xBXwc7x35or0FbV7MPRNng4LQ8f+zNkUAZQcE9mcV8A=' 'sha256-1gjeAeklyHAruMvUCygTzyHOq0cTPhCAWFNksIiqI34=' 'sha256-+WK1bjONwK8F6aiA6X+YKuzrgEgrrYi/N9+S1UtmQZQ=' 'sha256-N/5WKAG7TpsdidWiZYaY1OolWa7jgtFOpEjn5zo4Q9c='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://biquote.io https://api.frankfurter.dev https://api.twelvedata.com; manifest-src 'self'; frame-src https://fx-ro-e823e26dfb8528eb949b6cb9.okumura-daita.workers.dev https://fx-bb-144ed2f17c154b96412cb9a4.okumura-daita.workers.dev https://www.tradingview-widget.com https://www.tradingview.com; worker-src 'self'; form-action 'self'; base-uri 'none'; object-src 'none'"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#14263e"><title>FXロット計算・リスク管理ツール 正式版 Ver.1.0</title><style>:root{font-family:system-ui,-apple-system,sans-serif;color:var(--fx-c-18263a,#18263a);background:var(--fx-c-eef2f6,#eef2f6)}*{box-sizing:border-box}body{margin:0}header{background:var(--fx-c-14263e,#14263e);color:white;padding:20px 16px}header h1{margin:0;font-size:22px}header small{color:#cbd8e7}main{max-width:850px;margin:auto;padding:12px 12px 50px}.card{background:var(--fx-surface,white);border-radius:15px;padding:17px;margin:12px 0;box-shadow:0 2px 12px var(--fx-c-172b4210,#172b4210)}h2{font-size:18px;margin:0 0 14px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}label{display:block;font-size:12px;font-weight:650;color:var(--fx-c-53647b,#53647b);margin-bottom:5px}input,select,button{font:inherit}input,select{width:100%;border:1px solid var(--fx-c-cad4e0,#cad4e0);border-radius:9px;padding:11px;background:var(--fx-surface,white);color:var(--fx-c-18263a,#18263a);min-width:0}button{border:0;background:var(--fx-c-1762b0,#1762b0);color:white;border-radius:10px;padding:11px 14px;font-weight:700;cursor:pointer}button.secondary{background:var(--fx-c-e8eff7,#e8eff7);color:var(--fx-c-16436d,#16436d)}button.danger{background:var(--fx-c-fff0ee,#fff0ee);color:var(--fx-c-a72e2e,#a72e2e)}button:disabled{opacity:.5}.field{margin-bottom:12px}.metric{background:var(--fx-c-f1f5fa,#f1f5fa);border-radius:10px;padding:12px}.metric small{display:block;color:var(--fx-c-65768b,#65768b);font-size:12px}.metric strong{font-size:20px;overflow-wrap:anywhere}.hero{background:var(--fx-c-e5f0ff,#e5f0ff);padding:16px;border-radius:12px;text-align:center}.hero strong{font-size:33px;color:var(--fx-c-104c93,#104c93)}.note{font-size:12px;color:var(--fx-c-617187,#617187);line-height:1.6}.warn{background:var(--fx-c-fff4dd,#fff4dd);color:var(--fx-c-805200,#805200);padding:11px;border-radius:9px;font-size:13px;margin:10px 0}.err{background:var(--fx-c-ffebea,#ffebea);color:var(--fx-c-a32626,#a32626);padding:11px;border-radius:9px;font-size:13px;margin:10px 0}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.row>*{flex:1}.item{border:1px solid var(--fx-c-dce4ee,#dce4ee);border-radius:10px;padding:12px;margin:8px 0}.item p{margin:6px 0}.small{font-size:13px}hr{border:0;border-top:1px solid var(--fx-c-e0e6ed,#e0e6ed);margin:16px 0}.tag{font-size:12px;background:var(--fx-c-e9f2ff,#e9f2ff);padding:4px 8px;border-radius:30px;color:var(--fx-c-125397,#125397)}.hidden{display:none!important}@media(max-width:440px){.grid3{grid-template-columns:1fr 1fr}.metric strong{font-size:17px}header h1{font-size:20px}} #creditEditor .credit-history-panel{margin-top:6px}
 
 #reverseSection .reverse-input-row{align-items:end}
 #reverseSection .reverse-input-row .field{margin-bottom:0}
@@ -651,13 +651,25 @@ html:has(#fxCalPopup[open]){overflow:hidden}
 body[data-mt-readonly] :is(#manualHistory,#creditEditor,#accountRules,#marginExisting,#addSingle,#addSplit,#marginSettingsJump,#marginQuoteRow,#positions+p.note,#historySettings>.fold-body>p.note:first-child,#historySettings>.fold-body>div.metric+p.note,#splitSaved+p.note){display:none!important}
 body[data-mt-readonly] #accountSettings input:is(#initial,#credit),body[data-mt-readonly] #marginLeverage{opacity:.55}
 body[data-mt-readonly] #mt4TransferLot{overflow-wrap:anywhere}
-</style></head><body><nav id="fxSidebar" aria-label="FXツールのメニュー">
+</style><style>/* Only the selected dark theme. No measurements, typography or artwork. */
+:root[data-fx-design=terminal][data-fx-theme=dark]{
+ --term-bg:#000000;--term-card:#0e1116;--term-panel:#191e25;--term-text:#f5f8fd;--term-muted:#bfcbda;
+ --term-border:#343f4d;--term-accent:#9ad4ff;--term-accent-bg:#153953;--term-head:#07090c;--term-dock:#080b0f;
+ --fx-surface:#0e1116;--fx-c-18263a:#f5f8fd;--fx-c-53647b:#bfcbda;--fx-c-617187:#b9c7d8;
+ --fx-c-eef2f6:#000000;--fx-c-14263e:#07090c;--fx-c-f1f5fa:#1a2027;--fx-c-e8eff7:#222c37;
+ --fx-c-f3f8fd:#171c23;--fx-c-f4f9fd:#171c23;--fx-c-f8fbff:#181e26;--fx-c-eef2f7:#202831;
+ --fx-c-cad4e0:#687a8e;--fx-c-dce4ee:#3b4755;--fx-c-e0e6ed:#3a4553;
+ --fx-c-eff5fa:#19212b;--fx-c-fff9:#0e1116ed;--fx-focus:#a6daff
+}
+:root[data-fx-design=terminal][data-fx-theme=dark] #fxHeader{background:radial-gradient(ellipse at 18% 0%,#13272a 0%,transparent 66%),linear-gradient(118deg,#0a1016,#040609 76%);border-bottom-color:#35454d}
+:root[data-fx-design=terminal][data-fx-theme=dark] :is(input,select,textarea):not([type=range]):not([type=checkbox]):not([aria-invalid=true]):not(:disabled){border-color:#697b8f}
+:root[data-fx-design=terminal][data-fx-theme=dark] #fxSidebar #fxThemeSelect{border-color:#697b8f}</style><style>@media (max-width:959.98px){#fxHeader,#fxAppDock{touch-action:pan-y pinch-zoom}}</style></head><body><nav id="fxSidebar" aria-label="FXツールのメニュー">
 <button type="button" id="fxMenuClose" aria-label="メニューを閉じる">×</button><h2>Menu</h2>
 <div class="fx-broker"><label for="fxBrokerSelect">FX業者</label><select id="fxBrokerSelect"></select>
 <details id="fxBrokerManage"><summary>業者を追加・名前変更</summary>
 <label for="fxBrokerName">業者名</label><input id="fxBrokerName" type="text" maxlength="40" placeholder="例：BigBoss" autocomplete="off">
 <div class="fx-broker-actions"><button type="button" id="fxBrokerAdd">追加</button><button type="button" class="secondary" id="fxBrokerRename">名前変更</button></div>
-<small class="note">業者ごとに分けて管理します。MT4連携はbitcastleの円建て口座に対応します。</small><p id="fxBrokerNotice" class="small" role="status"></p></details></div>
+<small class="note">業者ごとに分けて管理します。MT4連携はbitcastleとBigBossの円建て口座に対応します。</small><p id="fxBrokerNotice" class="small" role="status"></p></details></div>
 
 <p class="fx-menu-label">取引</p><a href="#entrySection"><span class="fx-menu-icon" aria-hidden="true">＋</span>新規エントリー</a>
 <a href="#stopPlanner"><span class="fx-menu-icon" aria-hidden="true">▤</span>損切りチャート</a>
@@ -810,9 +822,9 @@ body[data-mt-readonly] #mt4TransferLot{overflow-wrap:anywhere}
 <details class="fx-menu-target card fold" id="historySettings"><summary>決済履歴・口座資金の自動更新</summary><div class="fold-body"><p class="note">保有ポジションを決済した場合は、上の「保有ポジション」にある「決済して履歴に登録」を使ってください。エントリー詳細も一緒に記録されます。</p><details class="item" id="manualHistory"><summary style="cursor:pointer;font-weight:700;color:#16436d">過去の未登録取引を追加</summary><p class="warn">⚠ 保有ポジションから決済登録した取引は、ここで再登録しないでください。二重登録すると口座資金が誤って増減します。</p><div class="grid"><div class="field"><label>決済日</label><input id="closeDate" type="date"></div><div class="field"><label for="pnl">売買損益（円・スワップを除く）</label><input id="pnl" type="number" step="any" placeholder="例 -2500"></div><div class="field"><label for="historySwap">スワップ（円・任意）</label><input id="historySwap" type="number" step="any" placeholder="例 -150"></div></div><p class="note">受取はプラス、支払いはマイナス。スワップなしは空欄でOK。合計を残高に反映します。</p><div class="field"><label>メモ</label><input id="memo" placeholder="任意"></div><button id="addHistory">未登録取引の損益を追加</button></details><div class="grid"><div class="metric"><small>更新後の現金残高</small><strong id="historyBalance">—</strong></div><div class="metric"><small>累計確定損益</small><strong id="historyTotal">—</strong></div></div><div class="metric" style="margin-top:10px"><small>更新後のトレード用資金（現金＋クレジット）</small><strong id="historyTradingBalance">—</strong></div><p class="note">履歴をタップすると取引の詳細を確認できます。履歴の「決済後」は現金・クレジット・合計資金をそれぞれ表示します。過去の取引・クレジット変更は日付順に再計算します。</p><div id="history"></div><p class="note mt-only" id="mtBackupNote" hidden>JSONは手動台帳専用です。MT4口座の同期記録・鍵は含みません。復元は連携OFFで行います。</p><div class="row fx-menu-target" id="backupSection"><button id="export" class="secondary">選択中の業者をJSONでバックアップ</button><button id="importBtn" class="secondary">バックアップを復元</button></div><input id="importFile" class="hidden" type="file" accept="application/json,.json"><p class="note">バックアップと復元は選択中の業者だけが対象です。履歴と設定はブラウザのローカル保存です。端末間で自動同期されません。ブラウザデータ削除や端末変更に備えてバックアップしてください。</p></div></details><details class="fx-menu-target card fold" id="mt4Settings">
 <summary>MT4連携</summary>
 <div class="fold-body">
-<div class="mt-top"><strong id="mtState">手入力</strong><span id="mtIdentity">bitcastle・閲覧専用</span></div>
-<p class="note">この画面には手動で記録した資金と履歴が表示されます。実口座は承認済みの端末で専用画面を開き、緑の接続表示・最終同期・口座末尾を確認してください。</p>
-<div class="mt-buttons"><button type="button" id="bcOpen">bitcastleを開く</button><button type="button" class="secondary" id="bcGuide">使い方</button></div>
+<div class="mt-top"><strong id="mtState">手入力</strong><span id="mtIdentity">bitcastle・BigBoss 閲覧専用</span></div>
+<p class="note">ここは手動台帳です。登録した端末で「FX業者」からbitcastleかBigBossを選び、緑の接続表示・最終同期・口座末尾を確認してください。</p>
+<div class="mt-buttons"><button type="button" id="bcOpen">bitcastleを開く</button><button type="button" class="secondary" id="bcGuide" style="grid-row:1 / span 2;grid-column:2">使い方</button><button type="button" id="bbOpen">BigBossを開く</button></div>
 <p class="note" id="mtInfo" role="status">専用画面の許容率も確認してください。手動台帳・認証を別のサイトに送ることはありません。ここにMT4のパスワードや口座番号を入力する必要はありません。</p>
 </div></details>
 <nav id="fxAppDock" class="fx-app-dock" aria-label="取引画面に移動"><a href="#entrySection"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-8-8v16"/></svg><span>エントリー</span></a><a href="#stopMethodSection"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6zM9 12h6"/></svg><span>損切り</span></a><button id="fxDockTradingView" type="button" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19h18M5 14l4-4 4 2 5-6m-3 0h3v3"/></svg><span>チャート</span></button><a href="#splitWorkbench" id="fxDockSplit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h5m0 0v-6h10M9 12h10M9 12v6h10m-3-15 3 3-3 3m0 0 3 3-3 3m0 0 3 3-3 3"/></svg><span>分割</span></a><a href="#positionSettings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16v12H4zM8 8V5h8v3M4 13h16"/></svg><span>保有</span></a><a href="#historySettings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5a7 7 0 1 1-7 7m0 0V8m0 4h4m3-3v4l3 2"/></svg><span>履歴</span></a><a class="mt-dock-link" href="#mt4Settings" aria-label="MT4連携"><svg class="fx-menu-icon mt-link-mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8.6 15.4l6.8-6.8M7 10.4l-2.4 2.4a4.67 4.67 0 0 0 6.6 6.6l2.4-2.4M10.4 7l2.4-2.4a4.67 4.67 0 0 1 6.6 6.6L17 13.6"/></svg><span>MT4<span class="mt-dock-full">連携</span></span></a></nav></main></div><dialog id="entryReasonDialog" class="entry-reason-dialog" aria-labelledby="entryReasonTitle">
@@ -1664,6 +1676,23 @@ function renderMT4Transfer(side, entry, stop, lots){
  $('copyStop').disabled=!price;
  syncChartCopy();
 }
+// A cross-tab storage notification is asynchronous. Re-read the ledger at
+// the point of use, including keyboard activation and before chart copy.
+function guardManualAction(event){
+ const b=event.target?.closest?.('#copyStop,#copyChartStop,#addSingle,#addSplit');
+ if(!b)return;
+ let changed=false,ready=false;
+ try{
+  changed=localStorage.getItem(key)!==storageRaw||journalList().some(k=>k!==journalOwn);
+  ready=journalLive&&!changed&&!riskRestoreHold();
+ }catch{journalHalted=true}
+ if(ready)return;
+ event.preventDefault();event.stopImmediatePropagation();
+ if(changed)inspectPendingPeer();
+ if(!changed||riskRestoreHold())refresh(false);
+}
+window.addEventListener('click',guardManualAction,true);
+
 async function copyTransferStop(readPrice,statusId){
  const price=readPrice(), pair=$('pair').value, side=$('side').value, brokerName=broker.name;
  if(!price)return;
@@ -2806,18 +2835,163 @@ $('export').onclick=()=>{if(!save())return;const blob=new Blob([JSON.stringify(e
  };
  if(navigator.locks?.request)await navigator.locks.request('fxrisk-save:'+key,commit);else commit();
  alert('「'+broker.name+'」に復元しました')}catch(err){alert('復元失敗：'+err.message)}e.target.value=''};
-// During local recovery and split-entry reload, the chart calls the same
-// public message hook as the account view. No synchronization code is needed.
+// These are the only two destinations. No financial data or login code is
+// accepted here. This script is part of the existing manual-book closure.
 $('stopPlot').writeScenario=msg=>{$('stopPlannerHint').textContent=msg};
 mt=Object.freeze({enabled:false,hasRegistration:false,conflicts:()=>false,drain:async()=>{}});
-$('mtStrip').closest('button').onclick=()=>{
- const el=$('mt4Settings');el.open=true;el.scrollIntoView({block:'start',behavior:'instant'});el.querySelector('summary').focus({preventScroll:true});
-};
-$('bcOpen').onclick=()=>{
- if(!navigator.onLine){$('mtInfo').textContent='今はオフラインです。手動台帳を表示しています。通信を確認し、もう一度開いてください。';return}
- window.open('https://fx-ro-e823e26dfb8528eb949b6cb9.okumura-daita.workers.dev/', '_blank','noopener,noreferrer');
-};
-$('bcGuide').onclick=()=>window.open('./manual/#connection','_blank','noopener,noreferrer');
+(()=>{
+ const sites=Object.freeze({bc:'https://fx-ro-e823e26dfb8528eb949b6cb9.okumura-daita.workers.dev',bb:'https://fx-bb-144ed2f17c154b96412cb9a4.okumura-daita.workers.dev'});
+ const names=Object.freeze({bc:'bitcastle',bb:'BigBoss'});
+ const base='https://daita1421.github.io/fx-risk-manager/';
+ const key='fxrisk.last-view.v1',themes=['light','bunko','dark'];
+ const standalone=()=>matchMedia('(display-mode:standalone)').matches||matchMedia('(display-mode:fullscreen)').matches||navigator.standalone===true;
+ const valid=x=>x==='bc'||x==='bb';
+ const trusted=()=>self===top&&(location.origin+location.pathname===base||location.origin+location.pathname===base+'index.html');
+ const theme=()=>themes.includes(document.documentElement.dataset.fxTheme)?document.documentElement.dataset.fxTheme:'dark';
+ const last=()=>{try{return localStorage.getItem(key)}catch{return null}};
+ const remember=x=>{try{if(valid(x))localStorage.setItem(key,x);else localStorage.removeItem(key)}catch{}};
+ const direct=id=>{if(valid(id)&&navigator.onLine)window.open(sites[id]+'/','_blank','noopener,noreferrer');else $('mtInfo').textContent='今はオフラインです。手動台帳を表示しています。通信を確認し、もう一度開いてください。'};
+ const settings=()=>{
+  const el=$('mt4Settings');el.open=true;el.scrollIntoView({block:'start',behavior:'instant'});el.querySelector('summary').focus({preventScroll:true});
+ };
+ $('mtStrip').closest('button').onclick=settings;
+ $('bcGuide').onclick=()=>window.open('./manual/#connection','_blank','noopener,noreferrer');
+ const selectors=['fxBrokerSelect','fxBrokerQuick'];
+ let view=null,busy=false,holder=null,backNote='',directOnce='',epoch=0,manage=false;
+ function options(){
+  if(!trusted())return;
+  for(const k of selectors){
+   const select=$(k);
+   if(select.querySelector('option[value="@bc"]'))continue;
+   const original=select.value;
+   for(const opt of Array.from(select.options)){
+    const name=opt.text.normalize('NFKC').toLowerCase().replace(/\s/g,'');
+    if(['bitcastle','bigboss'].includes(name))opt.text+='（手入力）';
+   }
+   select.prepend(new Option(names.bc,'@bc'),new Option(names.bb,'@bb'));
+   select.value=original;
+  }
+ }
+ function detach(){
+  if(!view)return;
+  clearTimeout(view.timeout);view.el.remove();view=null;
+ }
+ function restore(){
+  ++epoch;busy=false;detach();
+  if(holder){
+   const h=holder;holder=null;
+   document.documentElement.style.overflow=h.overflow;
+   for(const [el,v] of h.blocks)el.inert=v;
+   if(h.focus?.isConnected)h.focus.focus({preventScroll:true});
+   scrollTo({left:h.x,top:h.y,behavior:'instant'});
+  }
+  if(backNote){$('mtInfo').textContent=backNote;backNote='';settings()}
+  if(manage){
+   manage=false;
+   if($('fxMenuToggle').getAttribute('aria-expanded')!=='true')$('fxMenuToggle').click();
+   $('fxBrokerManage').open=true;$('fxBrokerManage').scrollIntoView({block:'nearest'});
+  }
+ }
+ function leave(note,manual){
+  if(manual)remember(null);
+  backNote=note||'';
+  if(view)view.el.inert=true;
+  if(holder&&history.state?.fxView===1){history.back();return}
+  restore();
+ }
+ function rejected(id){
+  if(view?.id!==id)return;
+  directOnce=id;
+  leave(navigator.onLine?names[id]+'の保存済み登録をアプリ内で確認できません。「'+names[id]+'を開く」で専用ページを確認できます。データを消さないでください。':'今はオフラインです。手動台帳を表示しています。通信を確認し、もう一度開いてください。',false);
+ }
+ function mount(id){
+  if(!trusted()||!valid(id))return;
+  detach();
+  const el=document.createElement('iframe');
+  el.title='FX Risk Terminal '+names[id];
+  el.setAttribute('sandbox','allow-scripts allow-same-origin allow-storage-access-by-user-activation allow-downloads allow-modals allow-popups allow-popups-to-escape-sandbox');
+  el.allow="storage-access 'src'; clipboard-write 'src'; camera 'none'; microphone 'none'; geolocation 'none'; payment 'none'";
+  el.style.cssText='border:0;display:block;position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;z-index:2147483647;visibility:hidden;color-scheme:normal;';
+  // The iframe receives just the exact public homepage URL. It never sees
+  // a manual profile parameter, fragment, device secret or an account ID.
+  if(location.href!==base)throw Error('unexpected parent');
+  el.referrerPolicy='unsafe-url';
+  el.src=sites[id]+'/reader';
+  const current={el,id,timeout:setTimeout(()=>{if(view===current)rejected(id)},16000)};
+  view=current;document.body.appendChild(el);
+ }
+ const send=msg=>{if(view)view.el.contentWindow?.postMessage('fxrt.1/'+msg,sites[view.id])};
+ window.addEventListener('message',event=>{
+  if(!view||!trusted()||event.origin!==sites[view.id]||event.source!==view.el.contentWindow||typeof event.data!=='string'||!event.data.startsWith('fxrt.1/'))return;
+  const msg=event.data.slice(7);
+  if(msg==='hello'){send('start/'+theme());return}
+  if(msg==='unavailable'){rejected(view.id);return}
+  if(msg==='visible'){
+   clearTimeout(view.timeout);view.el.style.visibility='visible';view.el.focus({preventScroll:true});return;
+  }
+  if(msg==='current'){remember(view.id);directOnce='';return}
+  if(msg==='manual'||msg==='manage'||msg==='back'){manage=msg==='manage';leave('',msg!=='back');return}
+  if(msg==='refresh'){
+   if(location.href!==base)history.replaceState({fxView:1},'',base);
+   mount(view.id);return
+  }
+  if(msg==='hold'){if(holder&&history.state?.fxView!==1)history.pushState({fxView:1},'',base);return}
+  if(valid(msg)&&msg!==view.id){mount(msg);return}
+  if(msg.startsWith('theme/')&&themes.includes(msg.slice(6))){
+   $('fxThemeSelect').value=msg.slice(6);$('fxThemeSelect').dispatchEvent(new Event('change'));
+  }
+ });
+ async function open(id){
+  if(!valid(id)||!trusted()||busy||view||holder)return;
+  const seq=++epoch;busy=true;
+  try{
+   await manualReady;
+   await mt?.drain();
+   while(writeTask)await writeTask;
+   if(epoch!==seq)return;
+   if(riskRestoreHold()||journalRetry||pendingRaw!==null||routing)throw Error('manual book');
+   if(document.body.classList.contains('fx-menu-open'))$('fxMenuToggle').click();
+   const blocks=['fxLayout','fxSidebar','fxAppDock','fxMenuOverlay'].map($).filter(Boolean).map(el=>[el,el.inert]);
+   const h={focus:document.activeElement,overflow:document.documentElement.style.overflow,x:scrollX,y:scrollY,blocks};
+   if(history.state?.fxView!==1)history.pushState({fxView:1},'',base);
+   else if(location.href!==base)history.replaceState({fxView:1},'',base);
+   holder=h;
+   for(const [el] of blocks)el.inert=true;
+   document.documentElement.style.overflow='hidden';
+   mount(id);
+  }catch{
+   if(holder)leave('手動台帳の保存状態を確認してから開き直してください。',false);
+   else{$('mtInfo').textContent='保存状態を確認するまで業者の切り替えを止めました。';settings()}
+  }finally{busy=false}
+ }
+ for(const id of ['bc','bb'])$(id+'Open').onclick=()=>{
+  if(standalone()&&trusted()&&directOnce!==id)void open(id);else direct(id);
+ };
+ for(const k of selectors){
+  const el=$(k);
+  el.addEventListener('change',e=>{
+   const v=e.target.value;
+   if(v==='@bc'||v==='@bb'){e.stopImmediatePropagation();el.value=brokerId;void open(v.slice(1))}
+   else if(brokers.some(p=>p.id===v))remember(null);
+  },true);
+  new MutationObserver(options).observe(el,{childList:true});
+ }
+ options();
+ window.addEventListener('popstate',()=>{
+  if(holder&&history.state?.fxView!==1){
+   if(view?.el.style.visibility==='visible'&&!view.el.inert){
+    send('return');
+   }else restore();
+  }
+  else if(!holder&&history.state?.fxView===1&&valid(last()))void open(last());
+ });
+ window.addEventListener('pageshow',e=>{
+  const id=last();
+  if(!e.persisted&&trusted()&&!view&&valid(id)&&!location.search&&!location.hash&&(standalone()||history.state?.fxView===1)){
+   void open(id);
+  }
+ });
+})();
 
 // The original application interprets rates below 10% as its 20% default.
 // Never let it read, normalize, or save new records. This copy is local to the
@@ -2911,7 +3085,7 @@ async function openOfficialBook(){
   lockBook(damaged||/JSON|バックアップ/.test(String(error))?'保存データの破損を検出しました。元の台帳を保持し、上書きと試算を停止しています。':loading);
  }
 }
-void openOfficialBook();
+const manualReady=openOfficialBook();
 
 })();
 
@@ -3557,52 +3731,89 @@ void openOfficialBook();
   if(body.classList.contains('fx-menu-open'))return dismiss(true);
   body.classList.add('fx-menu-open');updateMenu();close.focus({preventScroll:true});
  });
- // Touch shortcut: open from the page without taking over chart or form gestures.
- let menuSwipe=null;
- // A deliberate one-finger swipe may begin on an ordinary field. A long press,
- // selection handles and native drag controls keep their original behavior.
- const swipeExcluded='button,a,summary,[contenteditable],[role="button"],.stop-plot,#fxCalGrid,iframe,dialog,.split-weight-slider-row,.split-weight-touch';
- function menuTextSelected(field){
-  if(!field||field!==document.activeElement)return false;
-  return typeof field.selectionStart==='number'&&field.selectionStart!==field.selectionEnd;
+// Keep the native gestures on controls with their own drag axis. No hit
+// layer is added: normal taps and vertical scrolling stay on the same target.
+let menuGesture=null,ignoreRelease=false;
+function canOpenMobileMenu(){
+ return !wide.matches&&(window.visualViewport?.scale||1)<=1.02&&!document.hidden&&!body.hidden&&!body.classList.contains('fx-menu-open')&&!document.querySelector('dialog[open]');
+}
+function resetMenuGesture(){
+ if(menuGesture)clearTimeout(menuGesture.timer);
+ menuGesture=null;
+}
+function revealMobileMenu(g){
+ if(menuGesture!==g||!canOpenMobileMenu())return;
+ g.opened=true;ignoreRelease=true;
+ clearTimeout(g.timer);
+ body.classList.add('fx-menu-swipe');
+ toggle.click();
+}
+function selectedMenuText(element){
+ if(!element||element!==document.activeElement)return false;
+ return typeof element.selectionStart==='number'&&element.selectionStart!==element.selectionEnd;
+}
+function keepOwnGesture(el){
+ return Boolean(el.closest('[contenteditable]:not([contenteditable="false"]),.stop-plot,#fxCalGrid,iframe,dialog,.split-weight-slider-row,.split-weight-touch,input[type="range"],[role="slider"]'));
+}
+const menuCapture={capture:true,passive:false};
+document.addEventListener('touchstart',e=>{
+ resetMenuGesture();ignoreRelease=false;
+ if(e.touches.length!==1||!canOpenMobileMenu())return;
+ const t=e.touches[0],el=e.target;
+ if(!(el instanceof Element)||el.closest('#fxSidebar,#fxMenuOverlay,dialog'))return;
+ const x=t.clientX,y=t.clientY,edge=x>=0&&x<=24;
+ const input=el.closest('input,select,textarea');
+ const nativeDrag=keepOwnGesture(el)||selectedMenuText(input)||(!edge&&window.getSelection()?.isCollapsed===false);
+ if(nativeDrag&&!edge)return;
+ const g=menuGesture={id:t.identifier,x,y,started:performance.now(),input,edge,nativeDrag,
+    distance:Math.min(58,Math.max(24,(root.clientWidth-x)*.62)),moving:false,opened:false,timer:0};
+ if(edge)g.timer=setTimeout(()=>{
+   if(menuGesture===g&&g.edge&&!g.moving&&canOpenMobileMenu())revealMobileMenu(g);
+ },1500);
+},{capture:true,passive:true});
+document.addEventListener('touchmove',e=>{
+ const g=menuGesture;if(!g)return;
+ if(e.touches.length!==1||e.touches[0].identifier!==g.id)return resetMenuGesture();
+ if(g.opened){if(e.cancelable)e.preventDefault();return}
+ const dx=e.touches[0].clientX-g.x,dy=Math.abs(e.touches[0].clientY-g.y);
+ if(Math.hypot(dx,dy)>11){clearTimeout(g.timer);g.edge=false}
+ if(g.nativeDrag){if(!g.edge)resetMenuGesture();return}
+ if(dx< -12||dy>15&&dy>Math.max(0,dx)||(!g.moving&&g.input&&performance.now()-g.started>=350&&!g.edge))return resetMenuGesture();
+ if(dx>=12&&dx>dy*1.55){
+   g.moving=true;
+   if(e.cancelable)e.preventDefault();
  }
- function formSwipeTarget(node){
-  const target=node.closest('input,select,textarea,label');
-  if(!target)return null;
-  const field=target.tagName==='LABEL'?(target.control||target.closest('.field')?.querySelector('input,select,textarea')):target;
-  if(!field||field.closest(swipeExcluded))return false;
-  if(field.tagName==='INPUT'&&!['text','search','number','tel','url','email','password'].includes((field.getAttribute('type')||'text').toLowerCase()))return false;
-  return menuTextSelected(field)?false:field;
- }
- main.addEventListener('contextmenu',()=>{if(menuSwipe?.field)menuSwipe=null;},true);
- main.addEventListener('pointerdown',event=>{
-  if(event.pointerType!=='touch')return;
-  if(!event.isPrimary){menuSwipe=null;return;}
-  menuSwipe=null;
-  if(wide.matches||body.classList.contains('fx-menu-open')||document.querySelector('dialog[open]')||event.target.closest(swipeExcluded))return;
-  const field=formSwipeTarget(event.target);
-  if(field===false)return;
-  const width=document.documentElement.clientWidth;
-  if(event.clientX<24||event.clientX>width*.76)return;
-  menuSwipe={id:event.pointerId,x:event.clientX,y:event.clientY,time:event.timeStamp,field,moving:false};
- });
- main.addEventListener('pointermove',event=>{
-  if(menuSwipe?.id!==event.pointerId)return;
-  const dx=event.clientX-menuSwipe.x,dy=Math.abs(event.clientY-menuSwipe.y);
-  if(menuSwipe.field&&!menuSwipe.moving){
-   if(event.timeStamp-menuSwipe.time>=350){menuSwipe=null;return;}
-   if(dx>=10)menuSwipe.moving=true;
-  }
-  if(dx< -12||(dy>16&&dy>Math.max(0,dx)))menuSwipe=null;
- });
- main.addEventListener('pointercancel',event=>{if(menuSwipe?.id===event.pointerId)menuSwipe=null;});
- main.addEventListener('pointerup',event=>{
-  if(menuSwipe?.id!==event.pointerId)return;
-  const start=menuSwipe;menuSwipe=null;
-  if(start.field&&((!start.moving&&event.timeStamp-start.time>=350)||menuTextSelected(start.field)))return;
-  const dx=event.clientX-start.x,dy=Math.abs(event.clientY-start.y);
-  if(!wide.matches&&!body.classList.contains('fx-menu-open')&&!document.querySelector('dialog[open]')&&dx>=64&&dx>dy*1.6&&event.timeStamp-start.time<=850){body.classList.add('fx-menu-swipe');toggle.click();}
- });
+},menuCapture);
+document.addEventListener('touchend',e=>{
+ const g=menuGesture;
+ if(!g)return;
+ try{
+   if(e.touches.length||e.changedTouches.length!==1||e.changedTouches[0].identifier!==g.id)return;
+   const t=e.changedTouches[0],dx=t.clientX-g.x,dy=Math.abs(t.clientY-g.y),ms=performance.now()-g.started;
+   if(!g.opened&&!g.nativeDrag&&!selectedMenuText(g.input)&&dx>=g.distance&&dx>dy*1.6&&ms<=900&&(g.moving||ms<350)){
+     revealMobileMenu(g);
+   }
+   if(g.opened&&e.cancelable)e.preventDefault();
+ }finally{resetMenuGesture()}
+},menuCapture);
+document.addEventListener('contextmenu',e=>{
+ const g=menuGesture;
+ if(!g)return;
+ if(g.edge||g.opened){e.preventDefault();return}
+ resetMenuGesture();
+},true);
+document.addEventListener('click',e=>{
+ if(!ignoreRelease||!e.isTrusted||!e.detail||e.pointerType==='mouse')return;
+ ignoreRelease=false;
+ e.preventDefault();e.stopImmediatePropagation();
+},true);
+document.addEventListener('touchcancel',resetMenuGesture,true);
+document.addEventListener('visibilitychange',resetMenuGesture);
+window.addEventListener('pagehide',resetMenuGesture);
+window.addEventListener('blur',resetMenuGesture);
+window.addEventListener('resize',resetMenuGesture);
+window.addEventListener('scroll',()=>{if(menuGesture&&!menuGesture.opened)resetMenuGesture()},{capture:true,passive:true});
+
  close.addEventListener('click',()=>dismiss(true));
  document.getElementById('fxMenuOverlay').addEventListener('click',()=>dismiss(true));
  document.addEventListener('keydown',event=>{if(event.key==='Escape'&&body.classList.contains('fx-menu-open')){event.preventDefault();dismiss(true);}});
