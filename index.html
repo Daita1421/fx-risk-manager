@@ -1,4 +1,4 @@
-<!doctype html><html lang="ja"><head><link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" href="fx-risk-icon-preview.png"><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-YlCfEtj3REy1bFAMnicNjSn2Xa30H/qP0tk7apJ7Ru4=' 'sha256-01SvYBbaJptnQfZQnQzLGyMUDau1MGS7MmvKjEqrCks=' 'sha256-OMxm7VxaesIGy5KJ7JK9dBjlHIaQdPEfVrYw5339Weo=' 'sha256-eXV7DafyaGLaL1czqr4R0QZ1cOA0pXi4vfQUNffu22M=' 'sha256-Q1kLQcpDSvgYX3wjbA9O9nEbL8oLt53jVAYODNTXvKQ=' 'sha256-N/5WKAG7TpsdidWiZYaY1OolWa7jgtFOpEjn5zo4Q9c='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://biquote.io https://api.frankfurter.dev https://api.twelvedata.com; manifest-src 'self'; frame-src https://fx-ro-e823e26dfb8528eb949b6cb9.okumura-daita.workers.dev https://fx-bb-144ed2f17c154b96412cb9a4.okumura-daita.workers.dev https://fx-xs-b08cb4c17b2ad9f8ced9c72e.okumura-daita.workers.dev https://www.tradingview-widget.com https://www.tradingview.com; worker-src 'self'; form-action 'self'; base-uri 'none'; object-src 'none'"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#14263e"><title>FXロット計算・リスク管理ツール 正式版 Ver.1.0</title><style>:root{font-family:system-ui,-apple-system,sans-serif;color:var(--fx-c-18263a,#18263a);background:var(--fx-c-eef2f6,#eef2f6)}*{box-sizing:border-box}body{margin:0}header{background:var(--fx-c-14263e,#14263e);color:white;padding:20px 16px}header h1{margin:0;font-size:22px}header small{color:#cbd8e7}main{max-width:850px;margin:auto;padding:12px 12px 50px}.card{background:var(--fx-surface,white);border-radius:15px;padding:17px;margin:12px 0;box-shadow:0 2px 12px var(--fx-c-172b4210,#172b4210)}h2{font-size:18px;margin:0 0 14px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}label{display:block;font-size:12px;font-weight:650;color:var(--fx-c-53647b,#53647b);margin-bottom:5px}input,select,button{font:inherit}input,select{width:100%;border:1px solid var(--fx-c-cad4e0,#cad4e0);border-radius:9px;padding:11px;background:var(--fx-surface,white);color:var(--fx-c-18263a,#18263a);min-width:0}button{border:0;background:var(--fx-c-1762b0,#1762b0);color:white;border-radius:10px;padding:11px 14px;font-weight:700;cursor:pointer}button.secondary{background:var(--fx-c-e8eff7,#e8eff7);color:var(--fx-c-16436d,#16436d)}button.danger{background:var(--fx-c-fff0ee,#fff0ee);color:var(--fx-c-a72e2e,#a72e2e)}button:disabled{opacity:.5}.field{margin-bottom:12px}.metric{background:var(--fx-c-f1f5fa,#f1f5fa);border-radius:10px;padding:12px}.metric small{display:block;color:var(--fx-c-65768b,#65768b);font-size:12px}.metric strong{font-size:20px;overflow-wrap:anywhere}.hero{background:var(--fx-c-e5f0ff,#e5f0ff);padding:16px;border-radius:12px;text-align:center}.hero strong{font-size:33px;color:var(--fx-c-104c93,#104c93)}.note{font-size:12px;color:var(--fx-c-617187,#617187);line-height:1.6}.warn{background:var(--fx-c-fff4dd,#fff4dd);color:var(--fx-c-805200,#805200);padding:11px;border-radius:9px;font-size:13px;margin:10px 0}.err{background:var(--fx-c-ffebea,#ffebea);color:var(--fx-c-a32626,#a32626);padding:11px;border-radius:9px;font-size:13px;margin:10px 0}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.row>*{flex:1}.item{border:1px solid var(--fx-c-dce4ee,#dce4ee);border-radius:10px;padding:12px;margin:8px 0}.item p{margin:6px 0}.small{font-size:13px}hr{border:0;border-top:1px solid var(--fx-c-e0e6ed,#e0e6ed);margin:16px 0}.tag{font-size:12px;background:var(--fx-c-e9f2ff,#e9f2ff);padding:4px 8px;border-radius:30px;color:var(--fx-c-125397,#125397)}.hidden{display:none!important}@media(max-width:440px){.grid3{grid-template-columns:1fr 1fr}.metric strong{font-size:17px}header h1{font-size:20px}} #creditEditor .credit-history-panel{margin-top:6px}
+<!doctype html><html lang="ja"><head><link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" href="fx-risk-icon-preview.png"><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-YlCfEtj3REy1bFAMnicNjSn2Xa30H/qP0tk7apJ7Ru4=' 'sha256-01SvYBbaJptnQfZQnQzLGyMUDau1MGS7MmvKjEqrCks=' 'sha256-yme1CtywiOlw7PZ2y68XMbWggDwEXqNovjZbNMWKR84=' 'sha256-PTbvOfcRW0Hmjmsn3TVmPrptPWYXSC20bw3v9POMpIA=' 'sha256-Q1kLQcpDSvgYX3wjbA9O9nEbL8oLt53jVAYODNTXvKQ=' 'sha256-N/5WKAG7TpsdidWiZYaY1OolWa7jgtFOpEjn5zo4Q9c='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://biquote.io https://api.frankfurter.dev https://api.twelvedata.com; manifest-src 'self'; frame-src https://fx-ro-e823e26dfb8528eb949b6cb9.okumura-daita.workers.dev https://fx-bb-144ed2f17c154b96412cb9a4.okumura-daita.workers.dev https://fx-xs-b08cb4c17b2ad9f8ced9c72e.okumura-daita.workers.dev https://www.tradingview-widget.com https://www.tradingview.com; worker-src 'self'; form-action 'self'; base-uri 'none'; object-src 'none'"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#14263e"><title>FXロット計算・リスク管理ツール 正式版 Ver.1.0</title><style>:root{font-family:system-ui,-apple-system,sans-serif;color:var(--fx-c-18263a,#18263a);background:var(--fx-c-eef2f6,#eef2f6)}*{box-sizing:border-box}body{margin:0}header{background:var(--fx-c-14263e,#14263e);color:white;padding:20px 16px}header h1{margin:0;font-size:22px}header small{color:#cbd8e7}main{max-width:850px;margin:auto;padding:12px 12px 50px}.card{background:var(--fx-surface,white);border-radius:15px;padding:17px;margin:12px 0;box-shadow:0 2px 12px var(--fx-c-172b4210,#172b4210)}h2{font-size:18px;margin:0 0 14px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}label{display:block;font-size:12px;font-weight:650;color:var(--fx-c-53647b,#53647b);margin-bottom:5px}input,select,button{font:inherit}input,select{width:100%;border:1px solid var(--fx-c-cad4e0,#cad4e0);border-radius:9px;padding:11px;background:var(--fx-surface,white);color:var(--fx-c-18263a,#18263a);min-width:0}button{border:0;background:var(--fx-c-1762b0,#1762b0);color:white;border-radius:10px;padding:11px 14px;font-weight:700;cursor:pointer}button.secondary{background:var(--fx-c-e8eff7,#e8eff7);color:var(--fx-c-16436d,#16436d)}button.danger{background:var(--fx-c-fff0ee,#fff0ee);color:var(--fx-c-a72e2e,#a72e2e)}button:disabled{opacity:.5}.field{margin-bottom:12px}.metric{background:var(--fx-c-f1f5fa,#f1f5fa);border-radius:10px;padding:12px}.metric small{display:block;color:var(--fx-c-65768b,#65768b);font-size:12px}.metric strong{font-size:20px;overflow-wrap:anywhere}.hero{background:var(--fx-c-e5f0ff,#e5f0ff);padding:16px;border-radius:12px;text-align:center}.hero strong{font-size:33px;color:var(--fx-c-104c93,#104c93)}.note{font-size:12px;color:var(--fx-c-617187,#617187);line-height:1.6}.warn{background:var(--fx-c-fff4dd,#fff4dd);color:var(--fx-c-805200,#805200);padding:11px;border-radius:9px;font-size:13px;margin:10px 0}.err{background:var(--fx-c-ffebea,#ffebea);color:var(--fx-c-a32626,#a32626);padding:11px;border-radius:9px;font-size:13px;margin:10px 0}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.row>*{flex:1}.item{border:1px solid var(--fx-c-dce4ee,#dce4ee);border-radius:10px;padding:12px;margin:8px 0}.item p{margin:6px 0}.small{font-size:13px}hr{border:0;border-top:1px solid var(--fx-c-e0e6ed,#e0e6ed);margin:16px 0}.tag{font-size:12px;background:var(--fx-c-e9f2ff,#e9f2ff);padding:4px 8px;border-radius:30px;color:var(--fx-c-125397,#125397)}.hidden{display:none!important}@media(max-width:440px){.grid3{grid-template-columns:1fr 1fr}.metric strong{font-size:17px}header h1{font-size:20px}} #creditEditor .credit-history-panel{margin-top:6px}
 
 #reverseSection .reverse-input-row{align-items:end}
 #reverseSection .reverse-input-row .field{margin-bottom:0}
@@ -20,16 +20,6 @@
 #lossMark.over-budget{--stop-fill:#b01832;--stop-ink:#fff}
 :root[data-fx-theme=dark] #lossMark.over-budget{--stop-fill:#b61c38}
 #stopHandle{-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
-#stopPlot .stop-copy-note{
- position:absolute;top:7px;left:50%;transform:translateX(-50%);pointer-events:none;
- z-index:6;max-width:calc(100% - 12px);width:max-content;
- background:var(--fx-surface,#fff);color:var(--fx-c-172e4b,#172e4b);
- border:1px solid currentColor;border-radius:8px;padding:5px 10px;
- font-size:13px;font-weight:700;line-height:1.42;text-align:center;
- overflow-wrap:anywhere;font-variant-numeric:tabular-nums
-}
-#stopPlot .stop-copy-note.low{top:auto;bottom:7px}
-#stopPlot .stop-copy-note[hidden]{display:none}
 
 .split-weight-sliders{display:grid;gap:1px;margin:6px 0 8px;padding:4px 10px;border-radius:10px;background:var(--fx-surface,#fff)}
 .split-weight-slider-row{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:9px}
@@ -809,8 +799,7 @@ html:has(#fxBrokerPanel[open]){overflow:hidden}
 <div id="lastMark" class="stop-mark stop-last" hidden><span></span></div>
 <div id="entryMark" class="stop-mark stop-entry"><span></span></div>
 <div id="lossMark" class="stop-mark stop-loss"><span></span><span class="stop-distance"><b id="stopLinePips"></b><b id="stopLineLoss"></b></span></div>
-<button id="stopHandle" type="button" class="stop-handle" aria-label="損切り価格を調整。つまみの長押しで価格をコピー。上下矢印で0.1 pips、Shiftと矢印で1 pip" disabled>↕ 損切り</button>
-<span id="stopCopyNote" class="stop-copy-note" role="status" aria-atomic="true" hidden></span>
+<button id="stopHandle" type="button" class="stop-handle" aria-label="損切り価格を調整。上下矢印で0.1 pips、Shiftと矢印で1 pip" disabled>↕ 損切り</button>
 </div>
 <div id="stopTimes" class="stop-times" aria-hidden="true" hidden></div>
 <div class="chart-split-nav"><a id="chartSplitLink" href="#splitWorkbench">分割エントリーへ <span aria-hidden="true">↓</span></a></div>
@@ -1802,49 +1791,29 @@ function guardManualAction(event){
 }
 window.addEventListener('click',guardManualAction,true);
 
-// A message inside the plot never shifts the line under the user's finger.
-const stopNote=$('stopCopyNote');
-let copyFeedback=0,copyNoteTimer;
-function resetStopNote(){
- ++copyFeedback;
- clearTimeout(copyNoteTimer);
- stopNote.hidden=true;stopNote.textContent='';
-}
-function displayStopNote(text){
- clearTimeout(copyNoteTimer);
- stopNote.classList.toggle('low',parseFloat($('stopHandle').style.top)<50);
- stopNote.textContent=text;stopNote.hidden=false;
- copyNoteTimer=setTimeout(resetStopNote,2200);
-}
+// Copy only on an explicit button action. Ignore a late response for an older draft.
+let copySequence=0;
+function invalidateCopy(){++copySequence;}
 for(const id of ['pair','side','entry','stop','split1']){
- for(const ev of ['change','input'])$(id).addEventListener(ev,resetStopNote);
+ for(const ev of ['change','input'])$(id).addEventListener(ev,invalidateCopy);
 }
-window.addEventListener('pagehide',resetStopNote);
-$('splitWorkbench').addEventListener('toggle',resetStopNote);
-$('stopPlanner').addEventListener('toggle',resetStopNote);
-async function copyTransferStop(readPrice,statusId,thumb=false){
+window.addEventListener('pagehide',invalidateCopy);
+$('splitWorkbench').addEventListener('toggle',invalidateCopy);
+$('stopPlanner').addEventListener('toggle',invalidateCopy);
+async function copyTransferStop(readPrice,statusId){
  const price=readPrice(), pair=$('pair').value, side=$('side').value, brokerName=broker.name;
  if(!price)return;
- resetStopNote();
- const sequence=copyFeedback;
- const isCurrent=()=>sequence===copyFeedback&&price===readPrice()&&pair===$('pair').value&&side===$('side').value&&brokerName===broker.name;
+ const sequence=++copySequence;
+ const isCurrent=()=>sequence===copySequence&&price===readPrice()&&pair===$('pair').value&&side===$('side').value&&brokerName===broker.name;
  try{
   await navigator.clipboard.writeText(price);
-  if(isCurrent()){
-   if(thumb)displayStopNote(price+'　コピー済み');
-   else $(statusId).textContent=price+' をコピーしました。';
-  }
+  if(isCurrent())$(statusId).textContent=price+' をコピーしました。';
  }catch{
-  if(isCurrent()){
-   if(thumb)displayStopNote('コピーできません。価格を確認してください。');
-   else $(statusId).textContent='コピーできません。表示された損切り価格を手動で入力してください。';
-  }
+  if(isCurrent())$(statusId).textContent='コピーできません。表示された損切り価格を手動で入力してください。';
  }
 }
-$('stopPlot').resetStopNote=resetStopNote;
-$('stopPlot').displayStopNote=displayStopNote;
 $('copyStop').onclick=()=>copyTransferStop(currentTransferStop,'copyStopStatus');
-$('copyChartStop').onclick=e=>copyTransferStop(chartTransferStop,'copyChartStopStatus',e?.detail==='fx-stop-hold');
+$('copyChartStop').onclick=()=>copyTransferStop(chartTransferStop,'copyChartStopStatus');
 $('splitWorkbench').addEventListener('toggle',syncChartCopy);
 
 for(const id of ['marginEquity','marginUsed'])$(id).addEventListener('input',()=>refresh());
@@ -3599,56 +3568,10 @@ const manualReady=openOfficialBook();
     const {scale:s, rect, model:m, originY}=drag;
     setStop(m,s.displayed-(y-originY)/rect.height*(s.high-s.low));
   }
-  // Keep ordinary dragging responsive, but ignore a finger's small contact jitter.
-  const holdDelay=520, chartCopy=$('copyChartStop');
-  function cancelCopyHold(){
-    if(!drag?.hold)return;
-    clearTimeout(drag.hold.timer);
-    if(drag.waiting)plot.resetStopNote();
-    drag.waiting=false;drag.hold=null;
-  }
-  function currentStop(d){
-    if(!d||drag!==d||!d.hold||d.moved||d.latched||document.hidden||!planner.open||
-       !handle.isConnected||handle.disabled||handle.closest('[inert]')||
-       d.original!==stopField.value||d.scale.pair!==pairField.value||d.scale.side!==sideField.value)return false;
-    const m=ie();
-    return m.entry===d.model.entry&&m.split===d.model.split&&Object.is(m.stop,d.model.stop);
-  }
-  function fireCopy(d,onRelease){
-    if(!currentStop(d))return;
-    if(!validStop(d.model)||!d.original){
-      d.latched=true;
-      plot.displayStopNote('つまみを動かして損切り価格を確定してください。');
-      return;
-    }
-    if(chartCopy.disabled||chartCopy.dataset.price!==d.original||chartCopy.dataset.pair!==pairField.value){
-      d.latched=true;
-      plot.displayStopNote('損切り価格と入力状態を確認してください。');
-      return;
-    }
-    // On a touch device the first transient activation may arrive on pointerup.
-    if(!onRelease&&!navigator.userActivation?.isActive){
-      d.waiting=true;plot.displayStopNote('指を離すとコピーします');return;
-    }
-    d.waiting=false;d.latched=true;
-    // Run through the same window capture guard as the ordinary copy button.
-    const action=new CustomEvent('click',{bubbles:true,cancelable:true,detail:'fx-stop-hold'});
-    if(!chartCopy.dispatchEvent(action))plot.displayStopNote('保存状態を確認してからコピーしてください。');
-  }
-  function beginCopyHold(d,e){
-    plot.resetStopNote();
-    d.hold={start:e.timeStamp,x:e.clientX};
-    d.hold.timer=setTimeout(()=>{
-      if(drag===d&&handle.hasPointerCapture(d.id))fireCopy(d,false);
-    },holdDelay);
-  }
-  const withinHold=e=>drag?.hold&&Math.abs(e.clientX-drag.hold.x)<10&&Math.abs(e.clientY-drag.originY)<drag.slop;
+  // The handle only adjusts price. A second pointer cancels the adjustment.
   document.addEventListener('pointerdown',e=>{
-    if(drag&&drag.id!==e.pointerId){drag.inhibit=true;cancelCopyHold();}
+    if(drag&&drag.id!==e.pointerId)drag.inhibit=true;
   },true);
-  document.addEventListener('visibilitychange',cancelCopyHold);
-  window.addEventListener('blur',cancelCopyHold);
-  window.addEventListener('pagehide',cancelCopyHold);
   handle.addEventListener('contextmenu',e=>e.preventDefault());
   handle.addEventListener('selectstart',e=>e.preventDefault());
   handle.addEventListener('pointerdown',e=>{
@@ -3658,13 +3581,11 @@ const manualReady=openOfficialBook();
     drag={id:e.pointerId,original:stopField.value,originY:e.clientY,model:m,scale:scaleState,rect,moved:false,
           slop:e.pointerType==='touch'?8:3};
     handle.setPointerCapture(e.pointerId);
-    beginCopyHold(drag,e);
     render();
     e.preventDefault();
   });
   handle.addEventListener('pointermove',e=>{
-    if(!drag||e.pointerId!==drag.id||drag.latched||drag.inhibit)return;
-    if(!withinHold(e))cancelCopyHold();
+    if(!drag||e.pointerId!==drag.id||drag.inhibit)return;
     if(!drag.moved&&Math.abs(e.clientY-drag.originY)<drag.slop)return;
     drag.moved=true;
     nextY=e.clientY;
@@ -3673,8 +3594,6 @@ const manualReady=openOfficialBook();
   function finish(e,rollback){
     if(!drag||e.pointerId!==drag.id)return;
     const d=drag;
-    if(!rollback&&!d.inhibit&&!d.latched&&withinHold(e)&&(d.waiting||e.timeStamp-d.hold.start>=holdDelay))fireCopy(d,true);
-    cancelCopyHold();
     if(frame){cancelAnimationFrame(frame);frame=0;}
     if((rollback||d.inhibit)&&d.moved){stopField.value=d.original;stopField.dispatchEvent(new Event('input',{bubbles:true}));}
     else if(!rollback&&d.moved)updateY(e.clientY);
@@ -3793,7 +3712,6 @@ const manualReady=openOfficialBook();
   }
   function resetDrag(){
     if(!drag)return;
-    cancelCopyHold();
     const prev=drag;drag=undefined;
     if(frame){cancelAnimationFrame(frame);frame=0;}
     if(prev.moved&&prev.model.buy===(sideField.value==='buy')&&prev.scale.pair===pairField.value){
@@ -3840,7 +3758,7 @@ const manualReady=openOfficialBook();
   new ResizeObserver(soon).observe(plot);
   $('stopAuto').onclick=()=>{++csvVersion;resetDrag();mode='auto';$('stopRefresh').hidden=false;load(true);};
   planner.addEventListener('toggle',()=>{
-    if(!planner.open){cancelCopyHold();cancelRequest();return;}
+    if(!planner.open){resetDrag();cancelRequest();return;}
     renderedPair=pairField.value;
     if(mode==='csv'&&!localSeries.has(renderedPair))mode='auto';
     load();soon();
