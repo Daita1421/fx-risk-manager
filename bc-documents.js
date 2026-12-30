@@ -1,9 +1,9 @@
 'use strict';
 // The cache is restricted to the two signed-off public HTML documents.
 // It never reads or writes the connected account store.
-const origin='https://daita1421.github.io',scope='/fx-risk-manager/',revision='c06fc70a70ab0c2e764c86f1ae9c1c9678662f9c56621c6ee36814b5dab311df',prefix='fx-bc-manual-v1:',name=prefix+revision;
+const origin='https://daita1421.github.io',scope='/fx-risk-manager/',revision='9d26124efeb0307c387b1b24186a2d6e9deea75154684bc295974ca353ac7cb0',prefix='fx-bc-manual-v1:',name=prefix+revision;
 const root=origin+scope;
-const documents=new Map([[scope,'0e20033ba3d130be2dafe52b0b8635538f92bb442b9d5aacd4497ef0030fe2b0'],[scope+'manual/','5a9a3e7f5699cd7a120b5ba88fe91599bd433504cf5b29b536ca1443859bfaae']]);
+const documents=new Map([[scope,'45e9f204385fbe8a3c7ac6ace2d29ae1dece9787a8f67f481bfd11f93558fad7'],[scope+'manual/','d8c7c57fb3e98bf114362f94a00a9647f14e957e2df7c6e3460b740c0cab823e']]);
 async function verified(response,address,expected){
  if(!response||response.status!==200||response.redirected||response.type!=='basic'||response.url!==address||
     !/^text\/html(?:;|$)/i.test(response.headers.get('content-type')||''))return false;
