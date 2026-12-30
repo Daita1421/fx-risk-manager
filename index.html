@@ -1,4 +1,4 @@
-<!doctype html><html lang="ja"><head><link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" href="fx-risk-icon-preview.png"><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-YlCfEtj3REy1bFAMnicNjSn2Xa30H/qP0tk7apJ7Ru4=' 'sha256-01SvYBbaJptnQfZQnQzLGyMUDau1MGS7MmvKjEqrCks=' 'sha256-MjJ8tdAnaL+g04ALSMrURG+tYqqD56fC1K65HJY/w3g=' 'sha256-PTbvOfcRW0Hmjmsn3TVmPrptPWYXSC20bw3v9POMpIA=' 'sha256-5mHr2HSeJq4Ebx0/poMpZ3Qffk5hhQo3R2IUC8wDsuA=' 'sha256-N/5WKAG7TpsdidWiZYaY1OolWa7jgtFOpEjn5zo4Q9c='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://biquote.io https://api.frankfurter.dev https://api.twelvedata.com; manifest-src 'self'; frame-src https://fx-ro-e823e26dfb8528eb949b6cb9.okumura-daita.workers.dev https://fx-bb-144ed2f17c154b96412cb9a4.okumura-daita.workers.dev https://fx-xs-b08cb4c17b2ad9f8ced9c72e.okumura-daita.workers.dev https://www.tradingview-widget.com https://www.tradingview.com; worker-src 'self'; form-action 'self'; base-uri 'none'; object-src 'none'"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#14263e"><title>FXロット計算・リスク管理ツール 正式版 Ver.1.0</title><style>:root{font-family:system-ui,-apple-system,sans-serif;color:var(--fx-c-18263a,#18263a);background:var(--fx-c-eef2f6,#eef2f6)}*{box-sizing:border-box}body{margin:0}header{background:var(--fx-c-14263e,#14263e);color:white;padding:20px 16px}header h1{margin:0;font-size:22px}header small{color:#cbd8e7}main{max-width:850px;margin:auto;padding:12px 12px 50px}.card{background:var(--fx-surface,white);border-radius:15px;padding:17px;margin:12px 0;box-shadow:0 2px 12px var(--fx-c-172b4210,#172b4210)}h2{font-size:18px;margin:0 0 14px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}label{display:block;font-size:12px;font-weight:650;color:var(--fx-c-53647b,#53647b);margin-bottom:5px}input,select,button{font:inherit}input,select{width:100%;border:1px solid var(--fx-c-cad4e0,#cad4e0);border-radius:9px;padding:11px;background:var(--fx-surface,white);color:var(--fx-c-18263a,#18263a);min-width:0}button{border:0;background:var(--fx-c-1762b0,#1762b0);color:white;border-radius:10px;padding:11px 14px;font-weight:700;cursor:pointer}button.secondary{background:var(--fx-c-e8eff7,#e8eff7);color:var(--fx-c-16436d,#16436d)}button.danger{background:var(--fx-c-fff0ee,#fff0ee);color:var(--fx-c-a72e2e,#a72e2e)}button:disabled{opacity:.5}.field{margin-bottom:12px}.metric{background:var(--fx-c-f1f5fa,#f1f5fa);border-radius:10px;padding:12px}.metric small{display:block;color:var(--fx-c-65768b,#65768b);font-size:12px}.metric strong{font-size:20px;overflow-wrap:anywhere}.hero{background:var(--fx-c-e5f0ff,#e5f0ff);padding:16px;border-radius:12px;text-align:center}.hero strong{font-size:33px;color:var(--fx-c-104c93,#104c93)}.note{font-size:12px;color:var(--fx-c-617187,#617187);line-height:1.6}.warn{background:var(--fx-c-fff4dd,#fff4dd);color:var(--fx-c-805200,#805200);padding:11px;border-radius:9px;font-size:13px;margin:10px 0}.err{background:var(--fx-c-ffebea,#ffebea);color:var(--fx-c-a32626,#a32626);padding:11px;border-radius:9px;font-size:13px;margin:10px 0}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.row>*{flex:1}.item{border:1px solid var(--fx-c-dce4ee,#dce4ee);border-radius:10px;padding:12px;margin:8px 0}.item p{margin:6px 0}.small{font-size:13px}hr{border:0;border-top:1px solid var(--fx-c-e0e6ed,#e0e6ed);margin:16px 0}.tag{font-size:12px;background:var(--fx-c-e9f2ff,#e9f2ff);padding:4px 8px;border-radius:30px;color:var(--fx-c-125397,#125397)}.hidden{display:none!important}@media(max-width:440px){.grid3{grid-template-columns:1fr 1fr}.metric strong{font-size:17px}header h1{font-size:20px}} #creditEditor .credit-history-panel{margin-top:6px}
+<!doctype html><html lang="ja"><head><link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" href="fx-risk-icon-preview.png"><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-YlCfEtj3REy1bFAMnicNjSn2Xa30H/qP0tk7apJ7Ru4=' 'sha256-01SvYBbaJptnQfZQnQzLGyMUDau1MGS7MmvKjEqrCks=' 'sha256-nFNzl2YSPsRsLpctwj0yTwgLuGo8yNkC3ShLaU0HidI=' 'sha256-mJA8vfjsgowNVqP6/B/qm7ooQ9Wpz24VEmbzsw/3QCA=' 'sha256-eKfgRrh8JPI89TP+z5hTVVXmCnarNftETMc0HXn+cH0=' 'sha256-I70S5gL//gx84AR2VEswq5/qPGpveP0wmNXXhsvC5F0='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://biquote.io https://api.frankfurter.dev https://api.twelvedata.com; manifest-src 'self'; frame-src https://fx-ro-e823e26dfb8528eb949b6cb9.okumura-daita.workers.dev https://fx-bb-144ed2f17c154b96412cb9a4.okumura-daita.workers.dev https://fx-xs-b08cb4c17b2ad9f8ced9c72e.okumura-daita.workers.dev https://www.tradingview-widget.com https://www.tradingview.com; worker-src 'self'; form-action 'self'; base-uri 'none'; object-src 'none'"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#14263e"><title>FXロット計算・リスク管理ツール 正式版 Ver.1.0</title><style>:root{font-family:system-ui,-apple-system,sans-serif;color:var(--fx-c-18263a,#18263a);background:var(--fx-c-eef2f6,#eef2f6)}*{box-sizing:border-box}body{margin:0}header{background:var(--fx-c-14263e,#14263e);color:white;padding:20px 16px}header h1{margin:0;font-size:22px}header small{color:#cbd8e7}main{max-width:850px;margin:auto;padding:12px 12px 50px}.card{background:var(--fx-surface,white);border-radius:15px;padding:17px;margin:12px 0;box-shadow:0 2px 12px var(--fx-c-172b4210,#172b4210)}h2{font-size:18px;margin:0 0 14px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}label{display:block;font-size:12px;font-weight:650;color:var(--fx-c-53647b,#53647b);margin-bottom:5px}input,select,button{font:inherit}input,select{width:100%;border:1px solid var(--fx-c-cad4e0,#cad4e0);border-radius:9px;padding:11px;background:var(--fx-surface,white);color:var(--fx-c-18263a,#18263a);min-width:0}button{border:0;background:var(--fx-c-1762b0,#1762b0);color:white;border-radius:10px;padding:11px 14px;font-weight:700;cursor:pointer}button.secondary{background:var(--fx-c-e8eff7,#e8eff7);color:var(--fx-c-16436d,#16436d)}button.danger{background:var(--fx-c-fff0ee,#fff0ee);color:var(--fx-c-a72e2e,#a72e2e)}button:disabled{opacity:.5}.field{margin-bottom:12px}.metric{background:var(--fx-c-f1f5fa,#f1f5fa);border-radius:10px;padding:12px}.metric small{display:block;color:var(--fx-c-65768b,#65768b);font-size:12px}.metric strong{font-size:20px;overflow-wrap:anywhere}.hero{background:var(--fx-c-e5f0ff,#e5f0ff);padding:16px;border-radius:12px;text-align:center}.hero strong{font-size:33px;color:var(--fx-c-104c93,#104c93)}.note{font-size:12px;color:var(--fx-c-617187,#617187);line-height:1.6}.warn{background:var(--fx-c-fff4dd,#fff4dd);color:var(--fx-c-805200,#805200);padding:11px;border-radius:9px;font-size:13px;margin:10px 0}.err{background:var(--fx-c-ffebea,#ffebea);color:var(--fx-c-a32626,#a32626);padding:11px;border-radius:9px;font-size:13px;margin:10px 0}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.row>*{flex:1}.item{border:1px solid var(--fx-c-dce4ee,#dce4ee);border-radius:10px;padding:12px;margin:8px 0}.item p{margin:6px 0}.small{font-size:13px}hr{border:0;border-top:1px solid var(--fx-c-e0e6ed,#e0e6ed);margin:16px 0}.tag{font-size:12px;background:var(--fx-c-e9f2ff,#e9f2ff);padding:4px 8px;border-radius:30px;color:var(--fx-c-125397,#125397)}.hidden{display:none!important}@media(max-width:440px){.grid3{grid-template-columns:1fr 1fr}.metric strong{font-size:17px}header h1{font-size:20px}} #creditEditor .credit-history-panel{margin-top:6px}
 
 #reverseSection .reverse-input-row{align-items:end}
 #reverseSection .reverse-input-row .field{margin-bottom:0}
@@ -750,7 +750,48 @@ html:has(#fxBrokerPanel[open]){overflow:hidden}
  #fxBrokerPanel[open] [role=option]{animation:fxBrokerRow 145ms cubic-bezier(.18,.77,.29,1) calc(var(--row)*13ms) backwards}
  @keyframes fxBrokerDrop{from{clip-path:inset(0 0 99% 0 round 14px)}to{clip-path:inset(0 0 0 0 round 14px)}}
  @keyframes fxBrokerRow{from{opacity:.05;transform:translateY(-7px)}to{opacity:1;transform:none}}
-}</style></head><body><nav id="fxSidebar" aria-label="FXツールのメニュー">
+}</style><style id="fx-screen-lock">/* No account pixels, keyboard focus or print surface until the local check is complete. */
+html:not([data-fx-access="open"]){background:var(--term-bg,#0e1116)!important;overscroll-behavior:none}
+html:not([data-fx-access="open"]) body {background:var(--term-bg,#0e1116)!important}
+html:not([data-fx-access="open"]) body>:not(#fxDevicePanel),
+html:not([data-fx-access="open"]) body>:not(#fxDevicePanel) *{
+ visibility:hidden!important;pointer-events:none!important;transition:none!important;animation:none!important;
+}
+html:not([data-fx-access="open"]) body>:not(#fxDevicePanel){opacity:0!important}
+html:not([data-fx-access="open"]) dialog:not(#fxDevicePanel)::backdrop{background:transparent!important}
+html:not([data-fx-access="open"]) body>iframe{visibility:hidden!important;opacity:0!important}
+#fxSidebar #fxDeviceSettings{display:flex;width:100%;align-items:center;justify-content:space-between;gap:6px;min-height:44px;margin:2px 0;padding:7px 9px;text-align:left;font:inherit;font-weight:650;color:inherit;border:0;background:transparent}
+#fxDeviceStatus{color:var(--term-accent,#195d98);font-size:.82rem;white-space:nowrap;font-weight:700}
+#fxSidebar #fxDeviceSettings:focus-visible,#fxDevicePanel button:focus-visible{outline:2px solid var(--term-accent,#195d98);outline-offset:-2px}
+#fxDevicePanel{position:fixed;inset:0;box-sizing:border-box;margin:auto;padding:0;width:min(91vw,378px);height:max-content;max-height:calc(100dvh - 36px);max-width:none;overflow:auto;overscroll-behavior:contain;border:1px solid var(--term-border,#bac9d8);border-radius:16px;box-shadow:0 16px 42px #0002;color:var(--term-text,#18263a);background:var(--term-card,#fff);text-align:left;font:inherit}
+#fxDevicePanel:not([open]),#fxDevicePanel [hidden]{display:none!important}
+#fxDevicePanel::backdrop{background:rgba(2,9,19,.68)}
+html:not([data-fx-access="open"]) #fxDevicePanel::backdrop{background:var(--term-bg,#0e1116)}
+#fxDevicePanel>div{padding:clamp(17px,5vw,24px)}
+#fxDevicePanel .fx-d-brand{margin:0 0 10px;font-size:.85rem;font-weight:700;letter-spacing:.015em;color:var(--term-accent,#195d98)}
+#fxDevicePanel h2{margin:0;padding:0;border:0;color:inherit;font-size:1.2rem;line-height:1.5;font-weight:750}
+#fxDevicePanel p{margin:.8em 0 0;line-height:1.65;color:var(--term-muted,#50647d);font-size:.9rem;overflow-wrap:anywhere;white-space:pre-line}
+#fxDevicePanel #fxDeviceInfo{color:var(--term-text,#18263a)}
+#fxDevicePanel #fxDeviceNote{font-size:.83rem}
+#fxDevicePanel #fxDeviceFeedback:empty{display:none}
+#fxDevicePanel #fxDeviceFeedback{font-size:.88rem;font-weight:650;color:var(--term-accent,#195d98)}
+#fxDevicePanel[data-problem] #fxDeviceFeedback{color:#b02237}
+[data-fx-theme=dark] #fxDevicePanel[data-problem] #fxDeviceFeedback{color:#ffb6b8}
+#fxDevicePanel .fx-d-actions{margin-top:18px;display:grid;gap:9px}
+#fxDevicePanel button{min-height:46px;margin:0;font:inherit;font-weight:700;font-size:.95rem;line-height:1.4;width:100%;touch-action:manipulation;overflow-wrap:anywhere}
+#fxDevicePanel .fx-d-quiet{background:transparent;color:var(--term-muted,#45545f);border:1px solid var(--term-border,#bac9d8)}
+#fxDevicePanel button:disabled{opacity:.65}
+@media print{html:not([data-fx-access="open"]) body>*{display:none!important}#fxDevicePanel{display:none!important}}
+</style></head><body><dialog id="fxDevicePanel" aria-labelledby="fxDeviceTitle" aria-describedby="fxDeviceInfo fxDeviceNote" closedby="none">
+<div><p class="fx-d-brand">FX Risk Terminal</p><h2 id="fxDeviceTitle" tabindex="-1">アプリをロック中</h2>
+<p id="fxDeviceInfo"></p><p id="fxDeviceNote" hidden></p>
+<p id="fxDeviceFeedback" role="status" aria-live="polite" aria-atomic="true"></p>
+<div class="fx-d-actions">
+<button id="fxDeviceAction" type="button">指紋・端末認証で開く</button>
+<button class="secondary" id="fxDeviceAlternate" type="button" hidden></button>
+<button class="fx-d-quiet" id="fxDeviceCancel" type="button" hidden>閉じる</button>
+</div></div></dialog>
+<nav id="fxSidebar" aria-label="FXツールのメニュー">
 <button type="button" id="fxMenuClose" aria-label="メニューを閉じる">×</button><h2>Menu</h2>
 <div class="fx-broker"><label for="fxBrokerSelect">FX業者</label><select id="fxBrokerSelect"></select>
 <details id="fxBrokerManage"><summary>業者を追加・名前変更</summary>
@@ -768,6 +809,7 @@ html:has(#fxBrokerPanel[open]){overflow:hidden}
 <p class="fx-menu-label">設定</p><a href="#accountSettings"><span class="fx-menu-icon" aria-hidden="true">⚙</span>口座資金・リスク設定</a>
 <a href="#backupSection"><span class="fx-menu-icon" aria-hidden="true">⇩</span>バックアップ</a>
 <a class="mt-menu" href="#mt4Settings"><svg class="fx-menu-icon mt-link-mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8.6 15.4l6.8-6.8M7 10.4l-2.4 2.4a4.67 4.67 0 0 0 6.6 6.6l2.4-2.4M10.4 7l2.4-2.4a4.67 4.67 0 0 1 6.6 6.6L17 13.6"/></svg>MT4連携</a>
+<button id="fxDeviceSettings" type="button" aria-haspopup="dialog" aria-controls="fxDevicePanel"><span>指紋・端末ロック</span><span id="fxDeviceStatus">オフ</span></button>
 <div class="fx-theme-picker"><label for="fxThemeSelect">表示テーマ</label><div class="fx-theme-select-wrap"><select id="fxThemeSelect"><option value="light">ライト</option><option value="bunko">アンバー</option><option value="dark">ダーク</option></select></div></div>
 <button type="button" id="resetTradeInputs" aria-haspopup="dialog"><svg class="fx-menu-icon" aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4m-4 4v2"/></svg>初期化</button><p id="resetTradeStatus" class="note" role="status"></p>
 <a id="fxManualLink" href="./manual/" target="_blank" rel="noopener noreferrer"><svg class="fx-menu-icon" aria-hidden="true" focusable="false" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5h5a3 3 0 0 1 3 3V20a4 4 0 0 0-3-1.5H4ZM20 5.5h-5a3 3 0 0 0-3 3V20a4 4 0 0 1 3-1.5h5Z"/></svg>マニュアル</a>
@@ -934,11 +976,353 @@ html:has(#fxBrokerPanel[open]){overflow:hidden}
 <div class="metric"><small>残高に反映する合計</small><strong id="closeTradeTotal" aria-live="polite">—</strong></div>
 <div class="field"><label for="closeTradeMemo">振り返りメモ（任意）</label><input id="closeTradeMemo"></div>
 <p class="err" id="closeTradeError" role="alert"></p>
-<div class="row"><button type="button" class="secondary" id="closeTradeCancel">キャンセル</button><button type="submit">決済を記録</button></div></form></dialog><script>
-(()=>{'use strict';const $=id=>document.getElementById(id),cur=['EUR','GBP','AUD','NZD','USD','CAD','CHF','JPY'],pairs=[];for(let i=0;i<cur.length;i++)for(let j=i+1;j<cur.length;j++)pairs.push(cur[i]+'/'+cur[j]);$('pair').innerHTML=pairs.map(p=>`<option>${p}</option>`).join('');$('risk').innerHTML=Array.from({length:9},(_,i)=>`<option value="${10+i*5}">${10+i*5}%</option>`).join('')+'<option value="custom">詳細設定</option>';
+<div class="row"><button type="button" class="secondary" id="closeTradeCancel">キャンセル</button><button type="submit">決済を記録</button></div></form></dialog><script>const fxDeviceGate=(()=>{
+'use strict';
+// The OS verifies the person. This static app checks the signed assertion locally.
+const RP=location.hostname,site=location.origin;
+const ensure=pass=>{if(!pass)throw new Error('device check failed')};
+const bytes=x=>new Uint8Array(x);
+const random=()=>crypto.getRandomValues(new Uint8Array(32));
+function pack(a){
+ let s='';for(const n of bytes(a))s+=String.fromCharCode(n);
+ return btoa(s).replaceAll('+','-').replaceAll('/','_').replace(/=+$/,'');
+}
+function unpack(s){
+ ensure(typeof s==='string'&&/^[a-zA-Z0-9_-]{1,1500}$/.test(s));
+ const out=Uint8Array.from(atob(s.replaceAll('-','+').replaceAll('_','/')),ch=>ch.charCodeAt(0));
+ ensure(pack(out)===s);
+ return out;
+}
+function parseRecord(raw){
+ const data=JSON.parse(raw);
+ ensure(data?.v===1&&data.rp===RP&&unpack(data.id).length<=1023&&unpack(data.user).length===32&&unpack(data.pub).length===91);
+ return data;
+}
+const supported=()=>self===top&&location.protocol==='https:'&&window.isSecureContext&&
+ !!(window.PublicKeyCredential&&navigator.credentials?.create&&navigator.credentials?.get&&crypto.subtle&&navigator.locks?.request);
+const keyFor=record=>crypto.subtle.importKey('spki',unpack(record.pub),{name:'ECDSA',namedCurve:'P-256'},false,['verify']);
+function checkClient(cred,nonce,action){
+ ensure(cred?.type==='public-key'&&cred.authenticatorAttachment==='platform');
+ ensure(cred.rawId.byteLength>0&&cred.rawId.byteLength<=1023&&cred.id===pack(cred.rawId));
+ const info=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(cred.response.clientDataJSON));
+ ensure(info.type==='webauthn.'+action&&info.challenge===pack(nonce)&&info.origin===site&&self===top);
+ ensure((info.crossOrigin===false||info.crossOrigin===undefined)&&info.topOrigin===undefined);
+}
+async function checkData(data,registration=false){
+ const a=bytes(data),digest=bytes(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(RP)));
+ ensure(a.length>=37&&digest.every((v,i)=>v===a[i])&&(a[32]&5)===5);
+ ensure((a[32]&16)===0||(a[32]&8)!==0);
+ ensure(Boolean(a[32]&64)===registration);
+ return a;
+}
+// Convert WebAuthn's ASN.1 DER signature to the two fixed-width integers used by Web Crypto.
+function rawSignature(value){
+ const s=bytes(value),raw=new Uint8Array(64);
+ ensure(s.length>=8&&s.length<=72&&s[0]===48&&s[1]===s.length-2);
+ let i=2;
+ for(const end of [32,64]){
+  ensure(s[i++]===2);
+  const count=s[i++];ensure(count>0&&count<=33&&i+count<=s.length&&s[i]<128);
+  const next=i+count;
+  if(s[i]===0){ensure(count>1&&s[i+1]>=128);i++}
+  ensure(next-i<=32);
+  raw.set(s.subarray(i,next),end-(next-i));i=next;
+ }
+ ensure(i===s.length);return raw;
+}
+async function enroll(signal){
+ ensure(supported());
+ const challenge=random(),user=random();
+ const c=await navigator.credentials.create({signal,publicKey:{
+   rp:{id:RP,name:'FX Risk Terminal'},challenge,
+   user:{id:user,name:'FX Risk Terminal '+pack(user).slice(0,6),displayName:'FX Risk Terminal'},
+   pubKeyCredParams:[{type:'public-key',alg:-7}],timeout:60000,attestation:'none',
+   authenticatorSelection:{authenticatorAttachment:'platform',residentKey:'required',requireResidentKey:true,userVerification:'required'},
+   hints:['client-device']
+ }});
+ checkClient(c,challenge,'create');
+ const response=c.response;
+ ensure(response.getPublicKeyAlgorithm()===-7);
+ const data=await checkData(response.getAuthenticatorData(),true);
+ const length=(data[53]<<8)|data[54];
+ ensure(length===c.rawId.byteLength&&pack(data.slice(55,55+length))===c.id);
+ const raw=JSON.stringify({v:1,rp:RP,id:c.id,pub:pack(response.getPublicKey()),user:pack(user)});
+ await keyFor(parseRecord(raw));
+ return raw;
+}
+async function prove(raw,signal){
+ ensure(supported());
+ const rec=parseRecord(raw),challenge=random();
+ const c=await navigator.credentials.get({signal,publicKey:{
+  rpId:RP,challenge,timeout:60000,userVerification:'required',hints:['client-device'],
+  allowCredentials:[{id:unpack(rec.id),type:'public-key',transports:['internal']}]
+ }});
+ checkClient(c,challenge,'get');ensure(c.id===rec.id);
+ const response=c.response;
+ ensure(response.userHandle==null||pack(response.userHandle)===rec.user);
+ const ad=await checkData(response.authenticatorData);
+ const hash=bytes(await crypto.subtle.digest('SHA-256',response.clientDataJSON));
+ const message=new Uint8Array(ad.length+hash.length);message.set(ad);message.set(hash,ad.length);
+ const key=await keyFor(rec);
+ ensure(await crypto.subtle.verify({name:'ECDSA',hash:'SHA-256'},key,rawSignature(response.signature),message));
+ ensure(!signal.aborted);
+}
+
+// These two stores contain the local public credential, never an unlocked flag.
+// A single missing copy, partial write or storage error must not remove a lock.
+const SLOT='fxrt.common.device-lock.v1';
+function dbRecord(write,value){
+ return new Promise((resolve,reject)=>{
+  const req=indexedDB.open(SLOT,1);
+  req.onupgradeneeded=()=>req.result.createObjectStore('local');
+  req.onerror=req.onblocked=()=>reject(new Error('storage'));
+  req.onsuccess=()=>{
+   const db=req.result;
+   try{
+    const tx=db.transaction('local',write?'readwrite':'readonly');
+    const table=tx.objectStore('local');
+    const result=write?(value===null?table.delete('device'):table.put(value,'device')):table.get('device');
+    tx.oncomplete=()=>resolve(write?value:result.result===undefined?null:result.result);
+    tx.onabort=tx.onerror=()=>reject(new Error('storage'));
+   }catch(e){reject(e)}finally{db.close()}
+  };
+ });
+}
+async function readRecord(){
+ const local=localStorage.getItem(SLOT),stored=await dbRecord(false);
+ ensure(local===null||stored===null||local===stored);
+ const value=stored??local;
+ if(value!==null){ensure(typeof value==='string');parseRecord(value)}
+ return value;
+}
+const exclusive=f=>navigator.locks?.request?navigator.locks.request(SLOT,f):f();
+const snapshot=()=>exclusive(readRecord);
+const bus=(()=>{try{return new BroadcastChannel(SLOT)}catch{return null}})();
+async function commit(from,next,guard){
+ ensure(!!navigator.locks?.request);
+ await exclusive(async()=>{
+  ensure(await readRecord()===from&&guard());
+  if(next!==null)parseRecord(next);
+  await dbRecord(true,next);
+  try{
+   if(next===null)localStorage.removeItem(SLOT);
+   else localStorage.setItem(SLOT,next);
+  }finally{bus?.postMessage('recheck')}
+  ensure(await readRecord()===next);
+ });
+}
+
+const el=name=>document.getElementById('fxDevice'+name);
+const root=document.documentElement,menu=el('Settings'),panel=el('Panel');
+const main=el('Action'),alt=el('Alternate'),cancel=el('Cancel'),heading=el('Title');
+const queue=[],MAX_AWAY=60000;
+let checked=false,record=null,unlocked=false,started=false,away=null,timer=null;
+let candidate=null,mode='checking',operation=null,epoch=0,refocus=null;
+const hidden=()=>document.visibilityState!=='visible';
+const sealed=()=>!checked||record!==null&&!unlocked;
+function conceal(){root.removeAttribute('data-fx-access')}
+function reveal(){
+ if(sealed()||record!==null&&(hidden()||away))return;
+ root.dataset.fxAccess='open';
+ if(started)return;
+ started=true;
+ for(const f of queue.splice(0))f();
+}
+function stop(){
+ const op=operation;
+ operation=null;
+ op?.abort();
+}
+function busy(value){
+ main.disabled=alt.disabled=cancel.disabled=value;
+ panel.setAttribute('aria-busy',String(value));
+}
+function note(text='',bad=false){
+ el('Feedback').textContent=text;
+ panel.toggleAttribute('data-problem',bad);
+}
+function badge(){el('Status').textContent=record?'オン':'オフ'}
+function show(next,message='',bad=false){
+ mode=next;
+ const locked=sealed();
+ const settings={
+   unlock:['アプリをロック中','登録した指紋などで本人確認してください。','端末の設定によっては、画面ロックのPINなども選べます。','指紋・端末認証で開く'],
+   start:['指紋・端末ロック','この端末の共通版を起動したときと、アプリを離れて1分以上たったときに本人確認します。','手入力とアプリ内の3社が対象です。直接開いた専用ページは対象外です。\n端末のPINなども使えます。パスキーはパスワード管理サービスで同期される場合があります。削除すると開けなくなるため、先に手入力の台帳をバックアップしてください。','パスキーを登録'],
+   confirm:['もう一度、本人確認','作成したパスキーで実際に開けることを確認して、ロックをオンにします。','まだロックはかかっていません。中止すると、作成したパスキーは端末側に残る場合があります。','認証してオンにする'],
+   on:['指紋・端末ロック','この端末の共通版で有効です。起動時と、アプリを離れて1分後にロックします。','パスキーを削除する前に、ここでロックをオフにしてください。','今すぐロック','ロックをオフにする'],
+   off:['ロックをオフにしますか？','本人確認が済むと、この端末の共通版は認証なしで開けるようになります。','MT4連携・取引履歴はそのままです。パスワード管理サービスのパスキーは削除されません。','認証してオフにする'],
+   unavailable:['端末認証を利用できません','画面ロックと端末のパスキー設定をご確認ください。','登録には通常のChromeで共通版を開いてください。','もう一度確認'],
+   storage:['ロック設定の確認が必要です','保存状態を確認できるまで、アプリの表示を止めています。','アプリやサイトのデータは消さず、同じ端末の通常のChromeで開き直してください。','もう一度確認']
+ }[next];
+ heading.textContent=settings[0];
+ el('Info').textContent=settings[1];el('Note').textContent=settings[2];el('Note').hidden=!settings[2];
+ main.textContent=settings[3];
+ alt.hidden=!settings[4];alt.textContent=settings[4]||'';
+ cancel.hidden=locked;cancel.textContent=next==='off'?'戻る':'閉じる';
+ busy(false);note(message,bad);
+ if(!panel.open)panel.showModal();
+ if(!hidden())main.focus({preventScroll:true});
+}
+function dismiss(){
+ if(sealed())return;
+ candidate=null;mode='rest';stop();
+ if(panel.open)panel.close();
+ if(refocus?.isConnected)refocus.focus({preventScroll:true});
+ refocus=null;
+}
+function settings(){
+ if(sealed()||hidden())return;
+ refocus=menu;candidate=null;
+ show(!supported()?'unavailable':record?'on':'start');
+}
+function closeOrBack(){
+ if(sealed()||operation)return;
+ if(mode==='off')show('on');else dismiss();
+}
+function showLocked(auto){
+ if(!checked||!record)return;
+ conceal();unlocked=false;candidate=null;refocus=null;
+ stop();show('unlock');
+ if(auto&&!hidden()&&supported())void authenticate('unlock');
+}
+function stateError(){
+ epoch++;stop();candidate=null;checked=unlocked=false;conceal();show('storage');
+}
+async function recheck(auto=false){
+ const n=++epoch;
+ stop();checked=unlocked=false;candidate=null;conceal();
+ try{
+  ensure(self===top);
+  const stored=await snapshot();
+  if(n!==epoch)return;
+  record=stored;checked=true;badge();
+  if(record!==null){showLocked(auto);return}
+  unlocked=true;dismiss();reveal();
+ }catch{if(n===epoch)stateError()}
+}
+function expired(mark=away){
+ if(!mark)return false;
+ const wall=Date.now()-mark.wall,elapsed=performance.now()-mark.clock;
+ return wall<0||elapsed<0||wall>=MAX_AWAY||elapsed>=MAX_AWAY;
+}
+function suspend(){
+ if(!checked||!record)return;
+ conceal();
+ if(away)return;
+ away={wall:Date.now(),clock:performance.now()};
+ clearTimeout(timer);
+ timer=setTimeout(()=>{if(away&&expired()&&unlocked)showLocked(false)},MAX_AWAY+5);
+}
+function resume(){
+ if(hidden()||!checked||!record)return;
+ const requireAgain=expired();
+ away=null;clearTimeout(timer);
+ if(requireAgain){showLocked(true);return}
+ if(!unlocked)return;
+ reveal();
+}
+function hardLock(){
+ if(!record||!checked)return;
+ clearTimeout(timer);away=null;epoch++;
+ showLocked(false);
+}
+function changed(){void recheck(false)}
+// No fallback based on a remembered boolean, URL parameter, PIN entered in the page, or a message.
+function ended(signal){return signal.aborted||operation?.signal!==signal}
+async function front(signal){
+ if(hidden()){
+  await new Promise(done=>{
+   const end=()=>{clearTimeout(id);document.removeEventListener('visibilitychange',end);signal.removeEventListener('abort',end);done()};
+   const id=setTimeout(end,2500);
+   document.addEventListener('visibilitychange',end);signal.addEventListener('abort',end,{once:true});
+  });
+ }
+ ensure(!hidden()&&!ended(signal)&&!expired());
+}
+async function authenticate(action){
+ if(hidden()||operation||!checked||mode!==action)return;
+ if(!supported()){show('unavailable');return}
+ const prev=record,next=candidate;
+ if(action==='unlock'&&(!prev||unlocked))return;
+ if(action==='off'&&(!prev||!unlocked))return;
+ if(action==='confirm'&&(!next||prev||!unlocked))return;
+ if(action==='start'&&(prev||!unlocked))return;
+ operation=new AbortController();
+ const {signal}=operation;
+ busy(true);note('端末の確認画面で認証してください。');
+ let writing=false;
+ try{
+  if(action==='start'){
+   const newKey=await enroll(signal);
+   await front(signal);
+   ensure(await snapshot()===null&&!ended(signal));
+   candidate=newKey;operation=null;show('confirm');return;
+  }
+  await prove(action==='confirm'?next:prev,signal);
+  await front(signal);
+  if(action==='unlock'){
+   if(await snapshot()!==prev){if(!ended(signal))changed();return}
+   await front(signal);
+   if(ended(signal))return;
+   operation=null;unlocked=true;candidate=null;dismiss();reveal();return;
+  }
+  ensure(action==='confirm'||action==='off');
+  const saved=action==='off'?null:next;
+  writing=true;
+  await commit(prev,saved,()=>!ended(signal)&&!hidden()&&!expired());
+  if(ended(signal)){changed();return}
+  record=saved;candidate=null;operation=null;badge();unlocked=true;
+  if(saved&&hidden()){showLocked(false);return}
+  show(saved?'on':'start',saved?'本人確認が完了しました。ロックはオンです。':'ロックをオフにしました。');
+ }catch{
+  if(ended(signal))return;
+  operation=null;
+  if(writing){changed();return}
+  busy(false);
+  const text=action==='start'?'登録を完了できませんでした。画面ロックとパスキーの設定を確認して、もう一度お試しください。':
+    action==='off'?'本人確認ができませんでした。ロックはオンのままです。':
+    action==='confirm'?'確認できませんでした。ロックはまだオフです。作成したパスキーでお試しください。':
+    '本人確認ができませんでした。登録したパスキーでもう一度お試しください。';
+  note(text,true);main.focus({preventScroll:true});
+ }
+}
+main.addEventListener('click',()=>{
+ if(operation||hidden())return;
+ if(mode==='storage'){void recheck(false);return}
+ if(mode==='unavailable'){if(sealed())showLocked(true);else settings();return}
+ if(mode==='on'){hardLock();return}
+ if(['start','unlock','off','confirm'].includes(mode))void authenticate(mode);
+});
+alt.addEventListener('click',()=>{if(mode==='on'&&!sealed()&&!operation)show('off')});
+cancel.addEventListener('click',closeOrBack);
+panel.addEventListener('cancel',e=>{e.preventDefault();closeOrBack()});
+panel.addEventListener('close',()=>{if(sealed()&&!panel.open){conceal();panel.showModal()}});
+menu.addEventListener('click',settings);
+document.addEventListener('visibilitychange',()=>{if(hidden())suspend();else resume()},true);
+document.addEventListener('freeze',suspend,true);
+document.addEventListener('resume',resume,true);
+window.addEventListener('pagehide',()=>{if(checked&&record)hardLock();else stop()},true);
+window.addEventListener('pageshow',event=>{if(event.persisted)void recheck(true)},true);
+window.addEventListener('storage',e=>{if(e.key===SLOT||e.key===null)changed()});
+bus?.addEventListener('message',changed);
+for(const type of ['click','pointerdown','keydown','touchstart','touchmove','touchend','contextmenu','copy','cut','submit']){
+ window.addEventListener(type,e=>{
+  if(!panel.contains(e.target)&&(sealed()||panel.open||record&&away)){
+   if(e.cancelable)e.preventDefault();e.stopImmediatePropagation();
+  }
+ },{capture:true,passive:false});
+}
+document.addEventListener('DOMContentLoaded',()=>{void recheck(true)},{once:true});
+return Object.freeze({run(fn){if(started)fn();else queue.push(fn)}});
+})();
+
 if('serviceWorker' in navigator&&location.origin==='https://daita1421.github.io'&&['/fx-risk-manager/','/fx-risk-manager/index.html'].includes(location.pathname)){
  navigator.serviceWorker.register('./bc-documents.js',{scope:'./',updateViaCache:'none'}).catch(()=>{const n=document.getElementById('mtInfo');if(n)n.textContent='画面のオフライン保存ができません。通信と保存領域を確認してください。';});
 }
+fxDeviceGate.run(()=>{
+
+(()=>{'use strict';const $=id=>document.getElementById(id),cur=['EUR','GBP','AUD','NZD','USD','CAD','CHF','JPY'],pairs=[];for(let i=0;i<cur.length;i++)for(let j=i+1;j<cur.length;j++)pairs.push(cur[i]+'/'+cur[j]);$('pair').innerHTML=pairs.map(p=>`<option>${p}</option>`).join('');$('risk').innerHTML=Array.from({length:9},(_,i)=>`<option value="${10+i*5}">${10+i*5}%</option>`).join('')+'<option value="custom">詳細設定</option>';
+
 const legacyKey='fx_risk_manager_official_v1', brokerListKey='fxrisk_broker_profiles_v1', brokerLastKey='fxrisk_broker_last_v1';
 const legacyProfile={id:'original',name:'これまでのデータ'};
 function readPreferences(k){try{return localStorage.getItem(k);}catch{return null;}}
@@ -3124,12 +3508,13 @@ mt=Object.freeze({enabled:false,hasRegistration:false,conflicts:()=>false,drain:
   }
   else if(!holder&&history.state?.fxView===1&&valid(last()))void open(last());
  });
- window.addEventListener('pageshow',e=>{
+ // A local unlock may finish after pageshow, so restore only once when the application boots.
+ const restoreLast=()=>{
   const id=last();
-  if(!e.persisted&&trusted()&&!view&&valid(id)&&!location.search&&!location.hash&&(standalone()||history.state?.fxView===1)){
-   void open(id);
-  }
- });
+  if(trusted()&&!view&&valid(id)&&!location.search&&!location.hash&&(standalone()||history.state?.fxView===1))void open(id);
+ };
+ if(document.readyState==='complete')queueMicrotask(restoreLast);
+ else window.addEventListener('pageshow',restoreLast,{once:true});
 })();
 
 // The original application interprets rates below 10% as its 20% default.
@@ -3243,7 +3628,10 @@ const manualReady=openOfficialBook();
     el.addEventListener('click',function(){cancelSelection();selectValue();});
   });
 })();
-</script><script>
+
+});
+</script><script>fxDeviceGate.run(()=>{
+
 (() => {
   'use strict';
   const $ = id => document.getElementById(id);
@@ -3825,7 +4213,10 @@ const manualReady=openOfficialBook();
   const chartResultObserver=new MutationObserver(soon);
   for(const id of ['usedLotOut','lossOut','splitLossTotal'])chartResultObserver.observe($(id),{childList:true});
 })();
-</script><script>
+
+});
+</script><script>fxDeviceGate.run(()=>{
+
 (()=>{
  const sidebar=document.getElementById('fxSidebar'),toggle=document.getElementById('fxMenuToggle'),close=document.getElementById('fxMenuClose'),main=document.querySelector('#fxLayout main');
  const wide=matchMedia('(min-width:960px)'),body=document.body;
@@ -4218,7 +4609,10 @@ window.addEventListener('resize',resetMenuGesture);
  updateMenu();route();
  if(!root.dataset.fxRestoringView&&targets.has(location.hash.slice(1)))requestAnimationFrame(()=>document.getElementById(location.hash.slice(1))?.scrollIntoView({block:'start'}));
 })();
-</script><script>
+
+});
+</script><script>fxDeviceGate.run(()=>{
+
 (()=>{
  const main=document.querySelector('#fxLayout main'), historyList=document.getElementById('history');
  const header=document.getElementById('fxHeader'), viewport=window.visualViewport;
@@ -4301,6 +4695,8 @@ window.addEventListener('resize',resetMenuGesture);
  document.addEventListener('visibilitychange',update);
  update();
 })();
+
+});
 </script><template id="fxGuideSource"><style>:host{color-scheme:light dark;--paper:#fff;--bed:#e6edf3;--ink:#142b42;--text:#233d54;--sub:#465e72;--accent:#086b68;--line:#cfdee6;--soft:#eef6f6;--weak:#f4f7fa;--call:#903524;--warm:#fff5ee;--focus:#b87010}
 @media screen and (prefers-color-scheme:dark){:host{--paper:#0e1c2c;--bed:#08131d;--ink:#eff5fe;--text:#d1e3f2;--sub:#a9c0d6;--accent:#70d8ca;--line:#314c63;--soft:#132f3d;--weak:#17293b;--call:#ffbfad;--warm:#36252a;--focus:#efb861}}
 *{box-sizing:border-box}.fx-reading{scroll-padding-top:6px;-webkit-text-size-adjust:100%;text-size-adjust:100%}.fx-reading{font-family:"Yu Gothic UI",Meiryo,"Hiragino Kaku Gothic ProN",system-ui,sans-serif;color:var(--text);background:var(--bed);margin:0;line-height:1.69;font-size:16px;letter-spacing:.012em;line-break:strict;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
@@ -4323,7 +4719,7 @@ footer{margin-top:auto}footer nav{margin-top:18px;border-top:1px solid var(--lin
 .fx-guide-back:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
 @media print{:host,.fx-reading{height:auto;overflow:visible}.fx-guide-back{position:static;display:contents}.fx-guide-back::after{display:none}}
 </style><article class="fx-reading" tabindex="0" autofocus aria-label="右にスワイプでアプリに戻る"><main><section class="sheet index" id="contents"><header class="running"><span>FX Risk Terminal</span><span>操作ガイド　／　bitcastle・BigBoss・XS</span></header><div class="matter"><p class="kicker">円建て口座　／　手入力とMT4の読み取り</p><h1>操作マニュアル</h1><p class="lead">計画を作る前に、口座と最終同期を確認します。<br>損切りを動かしたら、保有・予約を含む合計を見直します。</p><aside><b>初めての方へ</b><p>「MT4連携」はbitcastle・BigBoss・XSの円建て口座を読み取ります。注文はできません。数字は操作説明用の例です。</p></aside><h3>目的から探す</h3><nav class="toc" aria-label="目次"><a href="#start"><b>02</b><span>使う画面を確かめる</span></a><a href="#connection"><b>03</b><span>MT4と手入力を切り替える</span></a><a href="#capital"><b>04</b><span>資金と損失許容率を設定</span></a><a href="#flows"><b>05</b><span>入出金とクレジットを記録</span></a><a href="#entry"><b>06</b><span>新規エントリーと追加上限</span></a><a href="#cost"><b>07</b><span>滑り・追加費用を見込む</span></a><a href="#stop"><b>08</b><span>損切りラインを動かす</span></a><a href="#split"><b>09</b><span>2回・3回の分割を比べる</span></a><a href="#group"><b>10</b><span>保有・予約と追加案を照合</span></a><a href="#margin"><b>11</b><span>証拠金と損切り後の資金</span></a><a href="#credit"><b>12</b><span>出金時のボーナスを照合</span></a><a href="#transfer"><b>13</b><span>転記と手動ポジションの照合</span></a><a href="#history"><b>14</b><span>保有・決済と残高を照合</span></a><a href="#calendar"><b>15</b><span>カレンダーと振り返り</span></a><a href="#update"><b>16</b><span>旧版からの引き継ぎ</span></a><a href="#storage"><b>17</b><span>保存・復元と端末変更</span></a><a href="#recovery"><b>18</b><span>接続が切れたとき</span></a><a href="#trouble"><b>19</b><span>試算が止まったとき</span></a></nav></div><footer><nav aria-label="ページ間の移動"><span>操作マニュアル　2026.12.30</span><span>01 ／ 19</span><a href="#start">次へ</a></nav></footer></section>
-<section class="sheet" id="start" data-features="version navigation theme"><header class="running"><span>FX Risk Terminal</span><span>はじめに　／　bitcastle・BigBoss・XS</span></header><div class="matter"><p class="kicker">02　使う画面を確かめる</p><h2>最初に、口座と画面を確認</h2><p class="lead">開いた画面が違うと、同じ業者名でも残高や履歴は別です。</p><table><thead><tr><th scope="col">画面</th><th scope="col">データと使える機能</th></tr></thead><tbody><tr><th scope="row">手入力</th><td>手入力もbitcastle、BigBoss、XSの順です。初回の選択時だけ業者別に保存先を作り、既存の記録は引き継ぎます。</td></tr><tr><th scope="row">bitcastle・BigBoss・XSの専用画面</th><td>円建て実口座を承認済みの端末で読み取ります。パスワードや口座番号はアプリに入力しません。</td></tr></tbody></table><h3>目的の画面に移動する</h3><ol><li>上部の業者名かメニューの「FX業者」を押すと一覧が開きます。業者名の右で「MT4」と「手入力」を区別します。非表示の業者の記録は端末に残ります。</li><li>PCは左のMenu、スマホは左上の三本線を使います。バーや入力欄から右に払うか、左端を約1.5秒長押ししても開きます。アプリ内のマニュアルは、右にスワイプするか各ページ左上の「FX Risk Terminal」を押すと元の画面に戻ります。</li><li>スマホ下部の「MT4連携」は「履歴」の右にあります。Menuの「表示テーマ」でライト・アンバー・ダークから選びます。</li></ol><aside><b>前に使っていた台帳が見当たらないとき</b><p>元と同じ端末と通常のブラウザで、同じページと業者を選びます。手入力のデータは異なるアドレスへ自動では移りません。空の状態で上書き復元しないでください。</p></aside></div><footer><nav aria-label="ページ間の移動"><a href="#contents">前へ</a><a href="#contents">目次へ</a><span>02 ／ 19</span><a href="#connection">次へ</a></nav></footer></section>
+<section class="sheet" id="start" data-features="version navigation theme"><header class="running"><span>FX Risk Terminal</span><span>はじめに　／　bitcastle・BigBoss・XS</span></header><div class="matter"><p class="kicker">02　使う画面を確かめる</p><h2>最初に、口座と画面を確認</h2><p class="lead">開いた画面が違うと、同じ業者名でも残高や履歴は別です。</p><table><thead><tr><th scope="col">画面</th><th scope="col">データと使える機能</th></tr></thead><tbody><tr><th scope="row">手入力</th><td>手入力もbitcastle、BigBoss、XSの順です。初回の選択時だけ業者別に保存先を作り、既存の記録は引き継ぎます。</td></tr><tr><th scope="row">bitcastle・BigBoss・XSの専用画面</th><td>円建て実口座を承認済みの端末で読み取ります。パスワードや口座番号はアプリに入力しません。</td></tr></tbody></table><h3>目的の画面に移動する</h3><ol><li>上部の業者名かMenuの「FX業者」で「MT4」「手入力」を選びます。</li><li>左上の三本線、右払い、左端の約1.5秒長押しでMenuを開きます。マニュアルは右にスワイプするか左上の「FX Risk Terminal」で戻ります。</li><li>「MT4連携」は下部、「表示テーマ」はMenuにあります。</li></ol><h3>共通版をロックする</h3><ol><li>手入力のMenu →「指紋・端末ロック」→「パスキーを登録」→「認証してオンにする」の順に進みます。</li><li>起動時と、離れて1分後に再認証します。端末のPINなども使えます。直接開いた専用ページは対象外です。</li></ol><aside><b>前に使っていた台帳が見当たらないとき</b><p>元の端末・ブラウザ・ページ・業者を確認し、空の台帳で上書きしないでください。</p></aside></div><footer><nav aria-label="ページ間の移動"><a href="#contents">前へ</a><a href="#contents">目次へ</a><span>02 ／ 19</span><a href="#connection">次へ</a></nav></footer></section>
 <section class="sheet" id="connection" data-features="link company permissions"><header class="running"><span>FX Risk Terminal</span><span>はじめに　／　bitcastle・BigBoss・XS</span></header><div class="matter"><p class="kicker">03　MT4と手入力を切り替える</p><h2>口座に合う表示を選ぶ</h2><p class="lead">閲覧専用です。発注・変更・決済・出金はできません。</p><ol><li>PCの「ドキュメント」→「MT4 閲覧専用」で業者を選び、閲覧用でログイン。自動売買とDLLはオフにします。</li><li>「FX業者」で選択。次回は前回の同期先とテーマで開きます。</li><li>緑・実口座・JPY・更新時刻・口座末尾・現金・クレジット・保有・履歴をMT4と照合。</li></ol><table><thead><tr><th scope="col">業者</th><th scope="col">PCの右上</th><th scope="col">取引サーバー</th></tr></thead><tbody><tr><th scope="row">bitcastle</th><td>FXBCReader</td><td>bitcastle-Live</td></tr><tr><th scope="row">BigBoss</th><td>FXBBReader</td><td>BigBossMuLtd-LIVE5</td></tr><tr><th scope="row">XS</th><td>FXXSReader</td><td>XSFintech-Real1</td></tr></tbody></table><p>PCがスリープ中やMT4終了時は手入力のみ使えます。</p><h3>手入力と端末の登録</h3><p>「FX業者」→「手入力」に戻り、再び一覧で「XS」の手入力を選びます。実口座の損益は二重に記録しません。</p><p>登録を読めない場合はデータを消さず、「MT4連携」で該当の業者を開きます。</p><aside class="care"><b>初回登録は専用ページで</b><p>PCの16文字を入力し保存を選んで「再接続」。スマホの12文字をPCで照合し、承認後に再接続します。</p></aside></div><footer><nav aria-label="ページ間の移動"><a href="#start">前へ</a><a href="#contents">目次へ</a><span>03 ／ 19</span><a href="#capital">次へ</a></nav></footer></section>
 <section class="sheet" id="capital" data-features="capital risk-rate funding"><header class="running"><span>FX Risk Terminal</span><span>設定　／　bitcastle・BigBoss・XS</span></header><div class="matter"><p class="kicker">04　資金と損失許容率を設定</p><h2>使える金額を業者ごとに確認</h2><p class="lead">残高の見方を揃え、追加する前に口座ごとの上限を決めます。</p><ol><li>Menu →「口座資金・リスク設定」を開きます。手入力では開始時の現金とクレジットを分けて入力し、適用レバレッジを確認します。</li><li>連携中はMT4から取得した現金とクレジットを確認します。灰色の初期値は手入力の記録に残り、表示金額に足されません。</li><li>「損失許容率」で値を選ぶか「詳細設定」を押し、0.1〜50％を小数第1位まで入力して「適用」を押します。</li></ol><div class="result"><div>現金 95,000円 ＋ クレジット 5,000円<br>合計 100,000円 × 1.5％</div><strong>許容 1,500円</strong></div><p>業者を替えたときや開き直したときは、率と許容額を照合します。緑は通信の状態です。保存の確認中は許容額と追加上限が「—」になります。新しいタブで台帳の残高を確認できても、警告があれば率を入れ直してください。</p><aside><b>残りの許容額を見る</b><p>保有と予約の想定損失を許容額から引きます。たとえば保有800円、予約300円なら残り400円です。クレジットを出金可能額に含めないでください。</p></aside></div><footer><nav aria-label="ページ間の移動"><a href="#connection">前へ</a><a href="#contents">目次へ</a><span>04 ／ 19</span><a href="#flows">次へ</a></nav></footer></section>
 <section class="sheet" id="flows" data-features="net-contribution bonus"><header class="running"><span>FX Risk Terminal</span><span>設定　／　bitcastle・BigBoss・XS</span></header><div class="matter"><p class="kicker">05　入出金とクレジットを記録</p><h2>現金とクレジットを分ける</h2><p class="lead">連携中の残高変動はMT4を優先します。ここでの入力手順は手入力専用です。</p><h3>入出金を初期現金欄に反映する</h3><p>決済履歴のある台帳では、これまでの純入金額に新しい入金を足し、出金で減った総額を引きます。「初期口座資金・現金」を変更して欄の外を押し、「現在の現金残高」を確認します。</p><div class="result"><div>開始 0円、確定益 500円、出金 200円<br>初期現金欄は −200円 に変更</div><strong>現金 300円</strong></div><p>利益の出金で純入金額が負になることがあります。現金を超える出金は登録できません。出金手数料がある場合は残高から減った総額を一度だけ使います。</p><h3>特典の増減を記録する</h3><p>「クレジットを追加・減額する」で変更日と追加／減額を選び、正の金額を入力して記録します。損失は現金、次いでクレジットの順で充当し、利益は現金に戻ります。</p><aside class="care"><b>出金時は取消分を二重に引かない</b><p>bitcastleとBigBossの手入力には出金時の取消試算があります。<a href="#credit">取消時の扱い</a>を確認し、実際の残額と照合してください。</p></aside></div><footer><nav aria-label="ページ間の移動"><a href="#capital">前へ</a><a href="#contents">目次へ</a><span>05 ／ 19</span><a href="#entry">次へ</a></nav></footer></section>
@@ -4338,7 +4734,7 @@ footer{margin-top:auto}footer nav{margin-top:18px;border-top:1px solid var(--lin
 <section class="sheet" id="history" data-features="trade-history net-profit manual-close pending"><header class="running"><span>FX Risk Terminal</span><span>記録　／　bitcastle・BigBoss・XS</span></header><div class="matter"><p class="kicker">14　保有・決済と残高を照合</p><h2>決済を一度だけ残高に反映</h2><p class="lead">「保有」で建玉と予約を、「履歴」で決済、残高調整、クレジット調整を確認します。</p><h3>MT4の明細を読む</h3><ol><li>チケット、数量、SL、TPと時刻を照合します。予約は約定したものとして想定損失に含めます。取消・失効は売買損益に加えません。</li><li>決済は履歴を開き、売買損益・スワップ・手数料を確認します。<a href="https://docs.mql4.com/trading/orderprofit" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">MT4の売買損益</a>にスワップと手数料を符号付きで足した値が実質損益です。</li><li>「取込」と「MT4読込」が合っているか確認します。読み込まれた範囲の一致です。PC側も「全履歴」か確認します。</li></ol><div class="result"><div>売買損益 1,200円 − スワップ 30円 − 手数料 70円</div><strong>実質 ＋1,100円</strong></div><h3>手入力で記録する場合</h3><p>約定済みの内容を「保有ポジションに記録」し、決済後はその行で「決済して履歴に登録」を開きます。決済日、スワップを除く損益、スワップ（受取はプラス、支払いはマイナス）を入力して合計を確認します。</p><aside class="care"><b>二重登録を避ける</b><p>「過去の未登録取引を追加」は保有から登録していない取引専用です。連携中は現金に実質損益を再加算しません。</p></aside></div><footer><nav aria-label="ページ間の移動"><a href="#transfer">前へ</a><a href="#contents">目次へ</a><span>14 ／ 19</span><a href="#calendar">次へ</a></nav></footer></section>
 <section class="sheet" id="calendar" data-features="calendar memo classification"><header class="running"><span>FX Risk Terminal</span><span>記録　／　bitcastle・BigBoss・XS</span></header><div class="matter"><p class="kicker">15　カレンダーと振り返り</p><h2>日付から取引を振り返る</h2><p class="lead">日をまたいだ取引は、エントリーと決済を別の日に表示します。収支は決済日に確認します。</p><ol><li>Menu →「取引カレンダー」で月を選び、日付を押します。エントリー、決済、確定収支を見ます。</li><li>月はカレンダーを、日は開いた詳細を左右に払います。日の移動は土日を飛ばし、平日の祝日は表示します。「今日に戻る」で現在の月や日に戻ります。</li><li>日付が違うときは、連携中のMT4の業者時刻と、手入力での登録日を確認します。業者時刻を推測で日本時間に変換しません。</li></ol><h3>根拠と結果を別々に書く</h3><p>手動の「保有」→「エントリー根拠」で、理由と分類を残します。チャートパターンは1つ、反発・値動きは複数を選択できます。候補がなければ「候補を追加」→ 名前を入力 →「追加して選択」。その業者で再利用できます。</p><p>手動の「履歴」→「エントリー根拠・振り返り」で当初の理由を読み、「振り返りの分類」と「決済後の気づき」を保存します。損益や現金残高は変わりません。</p><aside><b>MT4から自動で入るもの</b><p>同期するのは取得できた取引情報です。自分で書いた理由や気づきは手入力の記録に残り、同期明細には自動で結び付きません。</p></aside></div><footer><nav aria-label="ページ間の移動"><a href="#history">前へ</a><a href="#contents">目次へ</a><span>15 ／ 19</span><a href="#update">次へ</a></nav></footer></section>
 <section class="sheet" id="update" data-features="migration rollback isolation"><header class="running"><span>FX Risk Terminal</span><span>保守　／　bitcastle・BigBoss・XS</span></header><div class="matter"><p class="kicker">16　旧版からの引き継ぎ</p><h2>更新前後の台帳を照合する</h2><p class="lead">普段使っているブラウザと同じ通常タブで開きます。シークレットモードでは以前の記録を読み出せません。</p><ol><li>旧版で手入力を開いている場合は、業者名、現金、クレジット、保有と履歴を確認し、JSONを保存して閉じます。</li><li>更新したアプリで同じ業者を選びます。旧版の台帳を残したまま、新版の記録用に端末内でコピーします。以降の編集は新版にだけ保存します。</li><li>残高と件数を照合した後、「口座資金・リスク設定」で許容率と許容額を確認します。専用画面の許容率や手入力は別に確認します。</li></ol><h3>旧画面に戻った場合</h3><p>旧版には更新前の台帳が表示されます。新版で追加した記録や0.1％などの設定は反映されません。旧版のまま取引数量を決めず、新版が復旧したら台帳を照合します。</p><aside class="care"><b>新旧の台帳が異なる場合</b><p>同時に編集せず、記録を両方保管してください。確認画面の「OK」は新版を採用し、旧版の差分を加算しません。区別できないときは「キャンセル」で試算を止めます。</p></aside></div><footer><nav aria-label="ページ間の移動"><a href="#calendar">前へ</a><a href="#contents">目次へ</a><span>16 ／ 19</span><a href="#storage">次へ</a></nav></footer></section>
-<section class="sheet" id="storage" data-features="storage backup revocation"><header class="running"><span>FX Risk Terminal</span><span>保守　／　bitcastle・BigBoss・XS</span></header><div class="matter"><p class="kicker">17　保存・復元と端末変更</p><h2>消す前に台帳を保護する</h2><p class="lead">業者ごとの手入力と、承認済み端末のMT4記録は別の保存先です。</p><table><thead><tr><th scope="col">区分</th><th scope="col">保存範囲</th></tr></thead><tbody><tr><th scope="row">手入力</th><td>資金・取引・メモ・許容率と保存確認の印は業者別です。手動の一時記録は端末内で暗号化されません。</td></tr><tr><th scope="row">連携記録</th><td>端末内で暗号化して前回値を保持します。閲覧鍵、同期明細、照合結果は手入力のJSONに含まれません。</td></tr><tr><th scope="row">ページを切り替えるとき</th><td>手入力は保存したサイトごとに独立します。専用画面から元の手入力を自動で読み出すことはありません。</td></tr></tbody></table><h3>手入力データのバックアップと復元</h3><ol><li>業者名を確認し、Menu →「バックアップ」→「選択中の業者をJSONでバックアップ」。各社別に保存します。</li><li>復元は上書きです。今の台帳も先に保存します。連携OFFで、対象の業者を確認して「バックアップを復元」から対応するJSONを選びます。</li><li>復元後は業者、許容率と許容額、現金、クレジット、保有と履歴件数を照合します。不一致なら再登録を止めます。</li></ol><aside class="care"><b>初期化は復旧操作ではありません</b><p>初期化は4〜8桁の暗証番号で対象台帳を消します。解除は専用画面だけ。赤い文字の「連携解除」→「確認メールを送る」→届いた4桁を確認（5分・3回まで）→「連携を解除する」。端末の登録・前回値・照合と予備費の設定が消え、再登録はPC承認が必要です。</p></aside></div><footer><nav aria-label="ページ間の移動"><a href="#update">前へ</a><a href="#contents">目次へ</a><span>17 ／ 19</span><a href="#recovery">次へ</a></nav></footer></section>
+<section class="sheet" id="storage" data-features="storage backup revocation"><header class="running"><span>FX Risk Terminal</span><span>保守　／　bitcastle・BigBoss・XS</span></header><div class="matter"><p class="kicker">17　保存・復元と端末変更</p><h2>消す前に台帳を保護する</h2><p class="lead">業者ごとの手入力と、承認済み端末のMT4記録は別の保存先です。</p><table><thead><tr><th scope="col">区分</th><th scope="col">保存範囲</th></tr></thead><tbody><tr><th scope="row">手入力</th><td>資金・取引・メモ・許容率と保存確認の印は業者別です。手動の一時記録は端末内で暗号化されません。</td></tr><tr><th scope="row">連携記録</th><td>端末内で暗号化して前回値を保持します。閲覧鍵、同期明細、照合結果は手入力のJSONに含まれません。</td></tr><tr><th scope="row">画面ロック</th><td>設定はJSONの対象外です。パスキー削除前に「指紋・端末ロック」で認証してオフにします。</td></tr></tbody></table><h3>手入力データのバックアップと復元</h3><ol><li>業者名を確認し、Menu →「バックアップ」→「選択中の業者をJSONでバックアップ」。各社別に保存します。</li><li>復元は上書きです。今の台帳も先に保存します。連携OFFで、対象の業者を確認して「バックアップを復元」から対応するJSONを選びます。</li><li>復元後は業者、許容率と許容額、現金、クレジット、保有と履歴件数を照合します。不一致なら再登録を止めます。</li></ol><aside class="care"><b>初期化は復旧操作ではありません</b><p>初期化は4〜8桁の暗証番号で対象台帳を消します。解除は専用画面だけ。赤い文字の「連携解除」→「確認メールを送る」→届いた4桁を確認（5分・3回まで）→「連携を解除する」。端末の登録・前回値・照合と予備費の設定が消え、再登録はPC承認が必要です。</p></aside></div><footer><nav aria-label="ページ間の移動"><a href="#update">前へ</a><a href="#contents">目次へ</a><span>17 ／ 19</span><a href="#recovery">次へ</a></nav></footer></section>
 <section class="sheet" id="recovery" data-features="freshness offline retry"><header class="running"><span>FX Risk Terminal</span><span>保守　／　bitcastle・BigBoss・XS</span></header><div class="matter"><p class="kicker">18　接続が切れたとき</p><h2>最終同期の時刻を確認する</h2><p class="lead">接続色だけで判断せず、残高と注文、履歴範囲も照合します。</p><table><thead><tr><th scope="col">表示</th><th scope="col">確認する順番</th></tr></thead><tbody><tr><th scope="row">緑　正常接続</th><td>業者・最終同期・口座末尾を照合します。SLや価格が不明なら、緑でも数量計算を止めます。</td></tr><tr><th scope="row">黄　同期遅延</th><td>履歴の照合中、自動同期の停止、取得の遅れを確認します。前回値で新規の試算を進めません。</td></tr><tr><th scope="row">赤　接続異常</th><td>通信を戻し、PCの電源・スリープ、専用MT4、閲覧権限、対応する読取EAを確認します。</td></tr><tr><th scope="row">灰　連携OFF</th><td>手入力の台帳です。残高が違ってもMT4の値を重ねて登録しません。</td></tr></tbody></table><h3>復帰を確認する</h3><ol><li>「5秒ごと」「10秒ごと」は表示中に自動更新し、ボタンは点滅しません。手動時は「今すぐ同期」を押します。</li><li>「正常接続」の右で、残高が同じでも正常応答ごとに緑のランプが一度光ります。動きを減らす設定では点灯のみです。</li><li>「最終同期」が進み、現金・保有・直近の履歴件数がMT4と合うか確認します。必要なら「接続テスト」「再接続」を使います。</li></ol><aside><b>前回値になる目安</b><p>保有・予約があれば取得から17秒、なければ35秒で遅延扱いです。通信が途切れたらすぐ試算を止め、前回値は使いません。</p></aside></div><footer><nav aria-label="ページ間の移動"><a href="#storage">前へ</a><a href="#contents">目次へ</a><span>18 ／ 19</span><a href="#trouble">次へ</a></nav></footer></section>
 <section class="sheet" id="trouble" data-features="blocking price-age clipping"><header class="running"><span>FX Risk Terminal</span><span>保守　／　bitcastle・BigBoss・XS</span></header><div class="matter"><p class="kicker">19　試算が止まったとき</p><h2>警告から原因を探す</h2><p class="lead">「—」は数値を確定できない状態です。0円や発注可能の意味にはなりません。</p><table><thead><tr><th scope="col">表示・状況</th><th scope="col">次に確かめること</th></tr></thead><tbody><tr><th scope="row">SL未設定・到達</th><td>MT4で保有と予約、直近の決済を確認。未設定の1件があれば全体の損失は未確定です。</td></tr><tr><th scope="row">円換算・価格待ち</th><td>気配値、接尾辞、決済通貨の対円ペアと休場を確認。価格または換算の経過が90秒を超えると数量計算を保留します。</td></tr><tr><th scope="row">0.00 lot</th><td>損失予算か参考証拠金が最小単位に届かない場合があります。<a href="#entry">上限の読み方</a>を確認します。</td></tr><tr><th scope="row">超過・余力不足</th><td>保有、予約、今回の数量、追加費用と滑りを見直します。許容率の変更や他社残高で不足を埋めないでください。</td></tr><tr><th scope="row">別画面で変更</th><td>編集する画面を一つに絞り、<a href="#group">設定を照合</a>してから再接続します。</td></tr><tr><th scope="row">保存確認中・保存エラー</th><td>別タブでも試算を中止。空き容量を確認し、案内があれば元のタブで<a href="#capital">率を再入力</a>。許容額を照合します。データ消去は避けます。</td></tr></tbody></table><aside class="care"><b>想定額は損失の保証上限ではありません</b><p>判定は円未満を含みます。損失表示は切り上げ、許容額と残りは切り捨てます。表示上1円ずれるときは「円未満」の案内を確かめます。<a href="https://www.fsa.go.jp/ordinary/iwagai/" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">金融庁の注意事項</a>も確認してください。</p></aside></div><footer><nav aria-label="ページ間の移動"><a href="#recovery">前へ</a><a href="#contents">目次へ</a><span>19 ／ 19</span><a href="#start">最初へ</a></nav></footer></section></main></article></template>
 </body></html>
