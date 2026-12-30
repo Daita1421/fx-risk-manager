@@ -5,20 +5,52 @@ const { before, after, test } = require('node:test');
 const { chromium, devices } = require('playwright');
 
 const html = readFileSync(join(__dirname, '../index.html'), 'utf8');
-const url = 'http://localhost:8123/';
-const stateKey = 'fx_risk_manager_official_v1';
+const manual = readFileSync(join(__dirname, '../manual/index.html'), 'utf8');
+// Simulate the deployed path so both broker pickers are active. All requests
+// are intercepted, including popups. Never contact an account or relay.
+const url = 'https://daita1421.github.io/fx-risk-manager/';
+const manualUrl = new URL('./manual/', url).href;
+const legacyKey = 'fx_risk_manager_official_v1';
+const stateKey = 'fx_risk_manager_official_v2';
 const profileKey = 'fxrisk_broker_profiles_v1';
+const names = ['bitcastle', 'BigBoss', 'XS'];
 const brokers = [
   { id: 'original' },
-  ...['BigBoss', 'bitcastle', '追加業者（テスト）'].map((name, i) => ({
+  ...[...names, '追加業者（テスト）'].map((name, i) => ({
     id: 'b-test-broker-' + (i + 1), name
   }))
 ];
+const bookKey = (id, base = stateKey) => id === 'original' ? base : base + ':' + id;
+const readBook = (page, key) => page.evaluate(k => JSON.parse(localStorage.getItem(k)), key);
+
+// An old ledger must exist on first launch. Writing it after migration is
+// a conflicting update from a separate, older app, tested independently.
+async function seedLegacy(context, records) {
+  await context.addInitScript(data => {
+    if (window.top !== window) return;
+    for (const [key, raw] of Object.entries(data)) {
+      if (localStorage.getItem(key) === null) localStorage.setItem(key, raw);
+    }
+  }, records);
+}
+
+async function waitForBook(page) {
+  await page.waitForFunction(() => {
+    const field = document.getElementById('initial');
+    return field && field.value !== '' && !field.disabled && !field.closest('[inert]');
+  }, null, { timeout: 5000 });
+}
+
+async function reloadBook(page) {
+  await page.reload();
+  await waitForBook(page);
+}
 
 let browser;
 before(async () => {
   browser = await chromium.launch({
-    executablePath: process.env.FX_CHROMIUM_PATH || undefined
+    executablePath: process.env.FX_CHROMIUM_PATH || undefined,
+    args: ['--disable-background-networking', '--host-resolver-rules=MAP * ~NOTFOUND']
   });
 });
 after(async () => browser?.close());
@@ -27,6 +59,7 @@ async function withApp(run, setup) {
   const context = await browser.newContext({
     ...devices['Pixel 7'],
     viewport: { width: 320, height: 800 },
+    serviceWorkers: 'block',
     permissions: ['clipboard-read', 'clipboard-write']
   });
   const errors = [];
@@ -36,8 +69,11 @@ async function withApp(run, setup) {
   try {
     await context.route('**/*', route => {
       const request = new URL(route.request().url());
-      if (request.origin === new URL(url).origin && request.pathname === '/') {
+      if (request.origin + request.pathname === url) {
         return route.fulfill({ contentType: 'text/html; charset=utf-8', body: html });
+      }
+      if (request.href === manualUrl) {
+        return route.fulfill({ contentType: 'text/html; charset=utf-8', body: manual });
       }
       return route.abort();
     });
@@ -49,6 +85,7 @@ async function withApp(run, setup) {
     }, { profileKey, brokers });
     await setup?.(context);
     await page.goto(url);
+    await waitForBook(page);
     await run(page);
     assert.deepEqual(errors, []);
   } finally {
@@ -71,11 +108,31 @@ async function open(page, id) {
 
 async function switchTo(page, id) {
   if (await value(page, 'fxBrokerQuick') === id) return;
-  await Promise.all([
-    page.waitForURL(target => target.searchParams.get('broker') === id),
-    select(page, 'fxBrokerQuick', id)
-  ]);
+  if (id === 'original') {
+    // Users can reopen a saved URL even though this ledger is no longer listed.
+    await page.goto(url + '?broker=original');
+  } else {
+    const broker = brokers.find(item => item.id === id);
+    assert.ok(broker, 'unknown test profile ' + id);
+    // Finish a focused edit before opening the picker (the keyboard can resize the viewport).
+    await page.evaluate(() => document.activeElement.blur());
+    await field(page, 'fxBrokerQuickButton').tap();
+    await page.locator('#fxBrokerPanel[open]').waitFor();
+    const rows = page.locator('#fxBrokerChoices [role="option"]');
+    await rows.first().waitFor({ state: 'visible' });
+    const labels = await rows.allTextContents();
+    assert.deepEqual(labels, [
+      ...names.map(name => name + 'MT4'),
+      ...brokers.slice(1).map(item => item.name + '手入力')
+    ]);
+    await Promise.all([
+      page.waitForURL(target => target.searchParams.get('broker') === id),
+      rows.nth(labels.indexOf(broker.name + '手入力')).tap()
+    ]);
+  }
+  await waitForBook(page);
   assert.equal(await value(page, 'fxBrokerQuick'), id);
+  assert.equal(await value(page, 'fxBrokerSelect'), id);
 }
 
 async function seedTrade(page) {
@@ -96,12 +153,12 @@ async function splitTrade(page) {
 }
 
 async function eachBroker(page, suite, run) {
-  const options = await field(page, 'fxBrokerQuick').locator('option').evaluateAll(
-    options => options.map(option => ({ id: option.value, name: option.textContent }))
+  const manualIds = await field(page, 'fxBrokerQuick').locator('option').evaluateAll(
+    items => items.map(o => o.value).filter(id => !id.startsWith('@')).sort()
   );
-  assert.equal(options.length, brokers.length);
-  for (const { id, name } of options) {
-    await suite.test(name, async () => {
+  assert.deepEqual(manualIds, brokers.map(broker => broker.id).sort());
+  for (const { id, name } of brokers) {
+    await suite.test(name || 'original ledger', async () => {
       await switchTo(page, id);
       await run(id);
     });
@@ -122,9 +179,14 @@ test('320px: stop chart, touch drag, clipboard and reverse stop', async suite =>
     const point = { x: x + width / 2, y: y + height / 2 };
     try {
       await session.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [point] });
-      await session.send('Input.dispatchTouchEvent', {
-        type: 'touchMove', touchPoints: [{ ...point, y: point.y - 28 }]
-      });
+      // A one-frame flick can leave Chromium suppressing the next unrelated tap.
+      // Use a short, controlled drag ending at exactly the same target.
+      for (const dy of [10, 21, 27, 28]) {
+        await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => resolve())));
+        await session.send('Input.dispatchTouchEvent', {
+          type: 'touchMove', touchPoints: [{ ...point, y: point.y - dy }]
+        });
+      }
       await session.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
     } finally {
       await session.detach();
@@ -205,12 +267,12 @@ test('broker switching and reloading preserve separate balances, records and spl
     page.once('dialog', dialog => dialog.accept());
     await field(page, 'addHistory').click();
     await page.waitForFunction(({ key }) => JSON.parse(localStorage.getItem(key) || '{}').history?.length === 1,
-      { key: id === 'original' ? stateKey : stateKey + ':' + id });
+      { key: bookKey(id) });
     expected.set(id, index);
   });
   for (const [id, index] of [...expected].reverse()) {
     await switchTo(page, id);
-    await page.reload();
+    await reloadBook(page);
     assert.equal(await value(page, 'fxBrokerQuick'), id);
     assert.equal(await value(page, 'initial'), String(1000001 + index));
     assert.equal(await value(page, 'credit'), String(10001 + index));
@@ -220,8 +282,7 @@ test('broker switching and reloading preserve separate balances, records and spl
     assert.equal(await value(page, 'splitMode'), index % 2 ? 'risk' : 'lot');
     assert.equal(await value(page, 'splitCount'), index % 2 ? '2' : '3');
     assert.equal(await shown(page, 'positionCount'), (index % 2 ? '2' : '3') + '件');
-    const key = id === 'original' ? stateKey : stateKey + ':' + id;
-    const saved = await page.evaluate(key => JSON.parse(localStorage.getItem(key)), key);
+    const saved = await readBook(page, bookKey(id));
     assert.equal(saved.positions[0].entry, 152 + index);
     assert.deepEqual(saved.history.map(trade => trade.memo), ['架空取引 ' + id]);
   }
@@ -303,8 +364,9 @@ test('320px: comparison uses one allocation and only the selected mode is record
     await field(page, 'addSplit').click();
     await waitText(page, 'splitSaved', '記録しました');
     const id = await value(page, 'fxBrokerQuick');
-    const key = id === 'original' ? stateKey : stateKey + ':' + id;
-    const saved = await page.evaluate(key => JSON.parse(localStorage.getItem(key)), key);
+    const key = bookKey(id);
+    await page.waitForFunction(k => JSON.parse(localStorage.getItem(k))?.positions?.length === 3, key);
+    const saved = await readBook(page, key);
     assert.equal(saved.splitMode, 'risk');
     assert.deepEqual(saved.positions.map(position => position.lot), [0.16, 0.06, 0.04]);
   });
@@ -334,18 +396,20 @@ test('comparison handles sell entries, missing lots, and a fixed conversion rate
   });
 }));
 
-test('320px: closed trades keep their original rationale and persist a separate note per broker', async suite => withApp(async page => {
+function legacyHistory(id) {
+  const original = { id: 'old', date: '2026-12-08', pnl: 2300, tradePnl: 2500, swap: -200,
+    memo: 'settlement memo', trade: { pair: 'USD/JPY', side: 'buy', entry: 150, stop: 149.5, lot: .1, entryReason: '200SMA reaction / ' + id } };
+  const manual = { id: 'manual', date: '2026-12-09', pnl: -300, memo: 'manual record' };
+  return { initial: '100000', history: [original, manual] };
+}
+
+test('320px: migrated closed trades keep their original rationale and separate notes per broker', async suite => withApp(async page => {
   const snapshots = {};
   await eachBroker(page, suite, async id => {
-    const key = id === 'original' ? stateKey : stateKey + ':' + id;
-    const rationale = '200SMA reaction / ' + id;
-    const original = { id: 'old', date: '2026-12-08', pnl: 2300, tradePnl: 2500, swap: -200,
-      memo: 'settlement memo', trade: { pair: 'USD/JPY', side: 'buy', entry: 150, stop: 149.5, lot: .1, entryReason: rationale } };
-    const manual = { id: 'manual', date: '2026-12-09', pnl: -300, memo: 'manual record' };
-    await page.evaluate(({ key, original, manual }) => {
-      localStorage.setItem(key, JSON.stringify({ initial: '100000', history: [original, manual] }));
-    }, { key, original, manual });
-    await page.reload();
+    const key = bookKey(id);
+    const [original, manual] = legacyHistory(id).history;
+    const rationale = original.trade.entryReason;
+    assert.equal(await shown(page, 'historyBalance'), '102,000円');
     const button = id => page.locator('[data-history-reason="' + id + '"]');
     const show = async id => {
       const outer = field(page, 'historySettings');
@@ -372,12 +436,14 @@ test('320px: closed trades keep their original rationale and persist a separate 
     await field(page, 'entryReasonDialog').waitFor({ state: 'hidden' });
     assert.ok(await button('old').evaluate(el => el.closest('details').open));
     assert.equal(await shown(page, 'historyBalance'), balance);
-    await page.reload();
+    await reloadBook(page);
     await show('old');
-    assert.equal(await value(page, 'entryReasonText'), rationale);
-    assert.equal(await value(page, 'afterCloseNote'), note);
+    const restoredReason = await value(page, 'entryReasonText');
+    const restoredNote = await value(page, 'afterCloseNote');
     await field(page, 'entryReasonCancel').click();
     await field(page, 'entryReasonDialog').waitFor({ state: 'hidden' });
+    assert.equal(restoredReason, rationale);
+    assert.equal(restoredNote, note);
     await show('manual');
     assert.equal(await value(page, 'entryReasonText'), '');
     await fill(page, 'afterCloseNote', 'an observation without an original rationale');
@@ -388,10 +454,56 @@ test('320px: closed trades keep their original rationale and persist a separate 
   });
   for (const [id, history] of Object.entries(snapshots)) {
     await switchTo(page, id);
-    const key = id === 'original' ? stateKey : stateKey + ':' + id;
-    assert.deepEqual(await page.evaluate(key => JSON.parse(localStorage.getItem(key)).history, key), history);
+    assert.deepEqual((await readBook(page, bookKey(id))).history, history);
+    assert.deepEqual(await readBook(page, bookKey(id, legacyKey)), legacyHistory(id));
+    assert.equal(await shown(page, 'historyBalance'), '102,000円');
   }
-}));
+  await suite.test('an older tab changing V1 cannot silently overwrite or merge V2', () => withApp(async page => {
+    const id = 'original';
+    const v1 = legacyKey, v2 = stateKey;
+    await open(page, 'accountSettings');
+    await select(page, 'risk', '15');
+    await page.waitForFunction(k => JSON.parse(localStorage.getItem(k))?.risk === '15', v2);
+    const snapshot = () => page.evaluate(keys => keys.map(k => localStorage.getItem(k)), [v1, v2]);
+    const current = (await snapshot())[1];
+    assert.deepEqual(JSON.parse(current).history, legacyHistory(id).history);
+    const older = legacyHistory(id);
+    older.history.push({ id: 'later', date: '2026-12-10', pnl: 4700, memo: 'another tab' });
+    const changed = JSON.stringify(older);
+    // A second same-origin document simulates a late write by the old client.
+    const other = await page.context().newPage();
+    await other.goto(manualUrl);
+    await other.evaluate(([key, value]) => localStorage.setItem(key, value), [v1, changed]);
+    await other.close();
+    await page.bringToFront();
+    await waitText(page, 'fxSaveNotice', '旧画面の保存内容が変わりました');
+    const locked = () => field(page, 'initial').evaluate(input => Boolean(input.closest('[inert]')));
+    assert.equal(await locked(), true);
+    assert.deepEqual(await snapshot(), [changed, current]);
+
+    for (const useCurrent of [false, true]) {
+      const [message] = await Promise.all([
+        page.waitForEvent('dialog').then(async dialog => {
+          if (useCurrent) await dialog.accept();
+          else await dialog.dismiss();
+          return dialog.message();
+        }),
+        page.reload()
+      ]);
+      assert.match(message, /旧画面に別の保存内容/);
+      if (useCurrent) await waitForBook(page);
+      else await waitText(page, 'fxSaveNotice', '新旧台帳の選択を保留中');
+      assert.equal(await locked(), !useCurrent);
+      assert.deepEqual(await snapshot(), [changed, current]);
+    }
+    await reloadBook(page);
+    assert.equal(await shown(page, 'historyBalance'), '102,000円');
+    assert.equal(await value(page, 'risk'), '15');
+    assert.deepEqual(await snapshot(), [changed, current]);
+  }, context => seedLegacy(context, { [legacyKey]: JSON.stringify(legacyHistory('original')) })));
+}, context => seedLegacy(context, Object.fromEntries(
+  brokers.map(({ id }) => [bookKey(id, legacyKey), JSON.stringify(legacyHistory(id))])
+))));
 
 test('320px: an off-scale stop exposes a display shortcut without changing the price', async () => withApp(async page => {
   await seedTrade(page);
@@ -516,7 +628,7 @@ test('320px: chart stop copy sits left of TradingView and copies the current val
   });
 });
 
-test('320px: risk presets remain and a custom rate saves without applying invalid edits', async () => {
+test('320px: risk presets and 0.1–50% custom rates persist without applying invalid edits', async () => {
  await withApp(async page => {
   await open(page,'accountSettings');
   await fill(page,'initial','100000');
@@ -532,16 +644,17 @@ test('320px: risk presets remain and a custom rate saves without applying invali
   await waitText(page,'allowOut','17,500');
   await waitText(page,'splitLossLimit','17,500');
   assert.equal(await value(page,'risk'),'17.5');
-  await page.waitForFunction(key=>JSON.parse(localStorage.getItem(key))?.risk==='17.5',stateKey);
-  await page.reload();
+  await page.waitForFunction(key => JSON.parse(localStorage.getItem(key))?.risk === '17.5', stateKey);
+  await reloadBook(page);
   await open(page,'accountSettings');
   assert.equal(await value(page,'risk'),'17.5');
   await select(page,'risk','custom');
-  for(const invalid of ['', '9.9','50.1','17.55']){
+  for (const invalid of ['', '-0.1', '0', '0.01', '50.1', '17.55']) {
    await fill(page,'riskCustom',invalid);
    await field(page,'riskCustomApply').tap();
    assert.ok(await field(page,'riskCustomError').isVisible());
    await waitText(page,'allowOut','17,500');
+   assert.equal((await readBook(page, stateKey)).risk, '17.5');
   }
   await field(page,'riskCustomCancel').tap();
   assert.ok(await field(page,'riskCustomPanel').isHidden());
@@ -549,6 +662,20 @@ test('320px: risk presets remain and a custom rate saves without applying invali
   await select(page,'risk','25');
   await waitText(page,'allowOut','25,000');
   assert.equal(await field(page,'risk').locator('option[value="17.5"]').count(),0);
+  for (const [rate, expected] of [['0.1', '100円'], ['9.9', '9,900円'], ['50', '50,000円']]) {
+    await select(page, 'risk', 'custom');
+    await fill(page, 'riskCustom', rate);
+    await field(page, 'riskCustomApply').tap();
+    assert.equal(await field(page, 'riskCustomError').isVisible(), false, 'valid rate rejected: ' + rate);
+    assert.equal(await value(page, 'risk'), rate);
+    await page.waitForFunction(([key, rate]) => JSON.parse(localStorage.getItem(key))?.risk === rate,
+      [stateKey, rate]);
+    await reloadBook(page);
+    await open(page, 'accountSettings');
+    assert.equal(await value(page, 'risk'), rate);
+    assert.equal(await shown(page, 'allowOut'), expected);
+    assert.equal(await shown(page, 'splitLossLimit'), expected);
+  }
  });
 });
 
@@ -607,6 +734,7 @@ test('320px: same-account tab sync replaces the prior reference quote and app li
   await waitText(page,'entryQuotePrice','150.125');
   const other=await page.context().newPage();
   await other.goto(url);
+  await waitForBook(other);
   await select(other,'pair','EUR/USD');
   await other.waitForFunction(key=>JSON.parse(localStorage.getItem(key))?.pair==='EUR/USD',stateKey);
   await page.waitForFunction(()=>document.getElementById('pair').value==='EUR/USD');
@@ -626,12 +754,12 @@ test('320px: same-account tab sync replaces the prior reference quote and app li
  });
 });
 
-test('320px: entry classifications carry to history and review does not change the original', async () => withApp(async page => {
-  const key = stateKey;
-  const trade = {id:'tagged',entryDay:'2026-12-08',pair:'USD/JPY',side:'buy',entry:150,stop:149.5,fx:1,lot:.1,riskPct:20,risk:5000,entryReason:'当時のメモ'};
-  await page.evaluate(({key,trade})=>localStorage.setItem(key,JSON.stringify({initial:'100000',positions:[trade]})),{key,trade});
-  await page.reload();
-  const saved=()=>page.evaluate(k=>JSON.parse(localStorage.getItem(k)),key);
+const taggedTrade = {id:'tagged',entryDay:'2026-12-08',pair:'USD/JPY',side:'buy',entry:150,stop:149.5,fx:1,lot:.1,riskPct:20,risk:5000,entryReason:'当時のメモ'};
+const oldPositions = { initial: '100000', positions: [taggedTrade] };
+
+test('320px: migrated entry classifications carry to history and review preserves the original', async () => withApp(async page => {
+  const saved = () => readBook(page, stateKey);
+  assert.deepEqual((await saved()).positions, [taggedTrade]);
   const selectTag=async text=>field(page,'reasonTagChoices').getByRole('button',{name:text,exact:true}).tap();
   const picked=id=>field(page,id).locator('li').allTextContents();
   const clickCentered=async locator=>{await locator.evaluate(el=>{for(let p=el.parentElement;p;p=p.parentElement)if(p.tagName==='DETAILS')p.open=true;el.scrollIntoView({block:'center',behavior:'instant'});});await locator.tap();};
@@ -650,8 +778,8 @@ test('320px: entry classifications carry to history and review does not change t
   await field(page,'reasonTagMove').tap();await field(page,'reasonTagAdd').tap();await fill(page,'reasonTagName','独自の反発');await field(page,'reasonTagApply').tap();await closed();
   await submit();
   const entryTags={cp:'ダブルボトム',move:['200SMA反発','水平線反発','独自の反発']};
-  assert.deepEqual((await saved()).positions[0],{...trade,entryReasonTags:entryTags});
-  await page.reload();await openPosition();assert.deepEqual(await picked('reasonPickedMove'),entryTags.move);
+  assert.deepEqual((await saved()).positions[0],{...taggedTrade,entryReasonTags:entryTags});
+  await reloadBook(page);await openPosition();assert.deepEqual(await picked('reasonPickedMove'),entryTags.move);
   await field(page,'reasonTagMove').tap();await selectTag('独自の反発');await field(page,'entryReasonCancel').tap();
   await field(page,'entryReasonDialog').waitFor({state:'hidden'});
   assert.deepEqual((await saved()).positions[0].entryReasonTags,entryTags);
@@ -671,10 +799,11 @@ test('320px: entry classifications carry to history and review does not change t
   const record=(await saved()).history[0];
   assert.deepEqual(record,{...original,afterCloseNote:'決済後の気づき',reviewReasonTags:{cp:'ダブルボトム',move:['200SMA反発','独自の反発']}});
   await switchTo(page,brokers[1].id);
-  assert.equal(await page.evaluate(k=>JSON.parse(localStorage.getItem(k)||'{}').reasonTagCatalog,stateKey+':'+brokers[1].id),undefined);
+  assert.equal((await readBook(page, bookKey(brokers[1].id))).reasonTagCatalog, undefined);
   await switchTo(page,'original');
   assert.deepEqual((await saved()).history[0],record);
-}));
+  assert.deepEqual(await readBook(page, legacyKey), oldPositions);
+}, context => seedLegacy(context, { [legacyKey]: JSON.stringify(oldPositions) })));
 
 test('320px: Amber theme dropdown can be selected and remembered without affecting trade inputs', async () => withApp(async page => {
   await field(page, 'fxMenuToggle').tap();
@@ -683,26 +812,27 @@ test('320px: Amber theme dropdown can be selected and remembered without affecti
   assert.deepEqual(await choice.locator('option').allTextContents(), ['ライト','アンバー','ダーク']);
   assert.ok((await choice.boundingBox()).height >= 44);
   const getTheme = () => page.evaluate(() => ({ theme:document.documentElement.dataset.fxTheme, body:getComputedStyle(document.documentElement).backgroundColor }));
-  assert.deepEqual(await getTheme(), { theme:'dark', body:'rgb(9, 15, 25)' });
+  assert.deepEqual(await getTheme(), { theme:'dark', body:'rgb(0, 0, 0)' });
   await choice.selectOption('light');
   assert.deepEqual(await getTheme(), { theme:'light', body:'rgb(223, 229, 232)' });
   await choice.selectOption('bunko');
   assert.deepEqual(await getTheme(), { theme:'bunko', body:'rgb(253, 248, 237)' });
   assert.equal(await choice.inputValue(), 'bunko');
   const saved = await page.evaluate(k => localStorage.getItem(k), stateKey);
-  await page.reload();
+  assert.ok(saved, 'theme comparison requires a real ledger');
+  await reloadBook(page);
   assert.deepEqual(await getTheme(), { theme:'bunko', body:'rgb(253, 248, 237)' });
   assert.equal(await page.evaluate(k => localStorage.getItem(k), stateKey), saved);
   await field(page, 'fxMenuToggle').tap();
   assert.equal(await choice.inputValue(), 'bunko');
   await choice.selectOption('dark');
-  assert.deepEqual(await getTheme(), { theme:'dark', body:'rgb(9, 15, 25)' });
+  assert.deepEqual(await getTheme(), { theme:'dark', body:'rgb(0, 0, 0)' });
 }));
 
 test('320px: terminal logo and mixed-case name fit every theme', async () => withApp(async page => {
   for (const mode of ['dark','light','bunko']) {
     await page.evaluate(value => { localStorage.setItem('fxRiskTheme', value); }, mode);
-    await page.reload();
+    await reloadBook(page);
     assert.equal(await page.locator('html').getAttribute('data-fx-theme'), mode);
     const brand = page.locator('.fx-brand-terminal');
     assert.equal(await brand.locator('.fx-brand-wordmark').textContent(), 'FX Risk Terminal');
@@ -736,21 +866,21 @@ test('320px: terminal logo and mixed-case name fit every theme', async () => wit
   }
 }));
 
-test('320px: manual is last in the menu and opens the Drive PDF separately', async () => withApp(async page => {
+test('320px: manual is last in the menu and opens the bundled HTML guide separately', async () => withApp(async page => {
   await field(page,'fxMenuToggle').tap();
   const link=field(page,'fxManualLink');
   assert.equal(await link.evaluate(el => el.parentElement.lastElementChild === el), true);
   assert.equal(await link.textContent(),'マニュアル');
-  assert.equal(await link.getAttribute('href'), 'https://drive.google.com/file/d/1_3DQuApw766M-l9lkAZq5u0AL5z5rRgq/view?usp=drivesdk');
+  assert.equal(await link.getAttribute('href'), './manual/');
   assert.equal(await link.getAttribute('target'),'_blank');
   assert.equal(await link.getAttribute('rel'),'noopener noreferrer');
   assert.ok((await link.boundingBox()).height >= 44);
   const before=page.url();
-  const dest=await link.getAttribute('href');
-  await page.context().route(dest, route => route.fulfill({contentType:'text/html',body:'PDF destination fixture'}));
   const [popup]=await Promise.all([page.waitForEvent('popup'),link.tap()]);
   await popup.waitForLoadState();
-  assert.equal(popup.url(),dest);
+  assert.equal(popup.url(), manualUrl);
+  assert.equal(await popup.locator('h1').textContent(), '操作マニュアル');
+  assert.ok(await popup.locator('#connection').count(), 'MT4 connection instructions missing');
   assert.equal(page.url(),before);
   await popup.close();
 }));
@@ -831,6 +961,16 @@ test('320px: chart stop marks a loss above the account allowance and clears at o
   const knob=field(page,'stopHandle'), warning=page.locator('#lossMark.over-budget #stopLineLoss');
   const line=field(page,'lossMark');
   const style=()=>line.evaluate(e=>{const s=getComputedStyle(e);return {color:s.borderTopColor,width:s.borderTopWidth,shadow:s.boxShadow,bold:e.classList.contains('over-budget')};});
+  const labels = () => line.evaluate(el => {
+    const [price, distance] = el.children;
+    return [price, ...distance.children].map(label => {
+      const text = document.createRange();
+      text.selectNodeContents(label);
+      const box = text.getBoundingClientRect();
+      const panel = getComputedStyle(label === price ? price : distance);
+      return { color: getComputedStyle(label).color, background: panel.backgroundColor, x: box.left };
+    });
+  });
   await waitText(page,'stopLineLoss','20,000');
   assert.equal(await warning.isVisible(),false);
   const normal=await style();
@@ -838,7 +978,13 @@ test('320px: chart stop marks a loss above the account allowance and clears at o
   assert.equal(await value(page,'stop'),'149.599');
   assert.equal(await warning.isVisible(),true);
   assert.equal((await style()).bold,true);
-  assert.deepEqual(await warning.evaluate(e=>{const s=getComputedStyle(e.parentElement);return [s.backgroundColor,s.boxShadow,s.borderTopWidth];}),['rgba(255, 237, 240, 0.7)','none','0px']);
+  assert.deepEqual(await warning.evaluate(e=>{const s=getComputedStyle(e.parentElement);return [s.backgroundColor,s.boxShadow,s.borderTopWidth];}),['rgb(182, 28, 56)','none','0px']);
+  const red = await labels();
+  assert.equal(red.length, 3);
+  for (const cell of red) {
+    assert.equal(cell.color, 'rgb(255, 255, 255)');
+    assert.equal(cell.background, 'rgb(182, 28, 56)');
+  }
   assert.ok(await warning.getAttribute('aria-label'));
   assert.notEqual((await style()).color,normal.color);
   assert.deepEqual([normal.width,normal.shadow],['2px','none']);
@@ -852,8 +998,14 @@ test('320px: chart stop marks a loss above the account allowance and clears at o
   assert.equal(await warning.isVisible(),false);
   await select(page,'risk','10');
   await warning.waitFor({state:'visible'});
+  const beforeChange = await labels();
   await select(page,'risk','25');
   await warning.waitFor({state:'hidden'});
+  const afterChange = await labels();
+  for (const [i, cell] of afterChange.entries()) {
+    assert.notEqual(cell.background, red[i].background);
+    assert.ok(Math.abs(cell.x - beforeChange[i].x) < 0.25, 'warning moved label ' + i);
+  }
   await fill(page,'entryLot','');
   await warning.waitFor({state:'hidden'});
   assert.equal((await style()).bold,false);
@@ -959,7 +1111,7 @@ test('320px: opening split entry copies a valid new entry only into an empty fir
   await summary.tap();
   await page.waitForFunction(()=>document.getElementById('splitWorkbench').open);
   assert.equal(await value(page,'split1'),'150.200');
-  await page.reload();
+  await reloadBook(page);
   await open(page,'splitWorkbench');
   assert.equal(await value(page,'split1'),'150.200');
   await select(page,'pair','EUR/JPY');
@@ -1135,6 +1287,7 @@ test('320px: chart drag and vertical swipe over risk allocation leave weights un
   }finally{await session.detach();}
 }));
 
+const oldSplit = {initial:'100000',credit:'0',risk:'28',pair:'USD/JPY',side:'buy',entry:'150',stop:'149.5',entryLot:'0.5',split1:'150',split2:'150.5',split3:'151',splitMode:'risk',splitCount:'3',weight1:'71',weight2:'6',weight3:'9'};
 test('320px: legacy risk ratios migrate to percentages; final leg is automatic and invalid totals block recording', async()=>withApp(async page=>{
   const metric=id=>value(page,id).then(Number);
   const first=await metric('weight1'),second=await metric('weight2'),third=await metric('splitThirdShare');
@@ -1167,20 +1320,22 @@ test('320px: legacy risk ratios migrate to percentages; final leg is automatic a
   await select(page,'splitCount','3');
   assert.deepEqual(await Promise.all(['weight1','weight2','splitThirdShare'].map(id=>value(page,id))),['60','30','10']);
   await page.waitForFunction(k=>JSON.parse(localStorage.getItem(k)||'{}').riskPercent3?.[0]==='60',stateKey);
-  await page.reload();
-  assert.equal(await value(page,'weight1'),'60');
-},async context=>{
-  await context.addInitScript(({k})=>{
-    if(!localStorage.getItem(k))localStorage.setItem(k,JSON.stringify({initial:'100000',credit:'0',risk:'28',pair:'USD/JPY',side:'buy',entry:'150',stop:'149.5',entryLot:'0.5',split1:'150',split2:'150.5',split3:'151',splitMode:'risk',splitCount:'3',weight1:'71',weight2:'6',weight3:'9'}));
-  },{k:stateKey});
-}));
+  await reloadBook(page);
+  assert.deepEqual(await Promise.all(['weight1','weight2','splitThirdShare'].map(id=>value(page,id))),['60','30','10']);
+  assert.deepEqual(await readBook(page, legacyKey), oldSplit);
+}, context => seedLegacy(context, { [legacyKey]: JSON.stringify(oldSplit) })));
 
-test('320px: split bottom dock link opens the section and keeps all six labels visible', async()=>withApp(async page=>{
+test('320px: split bottom dock link opens the section and all seven controls fit', async()=>withApp(async page=>{
   await seedTrade(page);
   const dock=field(page,'fxAppDock'), link=field(page,'fxDockSplit'), workbench=field(page,'splitWorkbench');
-  assert.deepEqual(await dock.locator('span').allTextContents(),['エントリー','損切り','チャート','分割','保有','履歴']);
-  assert.equal(await workbench.evaluate(e=>e.open),false);
+  const labels = dock.locator(':scope > * > span');
+  assert.deepEqual(await labels.allTextContents(),['エントリー','損切り','チャート','分割','保有','履歴','MT4連携']);
+  // The dock is intentionally hidden while an input is being edited.
   await page.evaluate(()=>document.activeElement.blur());
+  await dock.waitFor({ state: 'visible' });
+  const mt4 = dock.getByRole('link', {name: 'MT4連携', exact: true});
+  assert.equal(await mt4.getAttribute('href'), '#mt4Settings');
+  assert.equal(await workbench.evaluate(e=>e.open),false);
   await link.tap();
   await page.waitForFunction(()=>{
     const section=document.querySelector('#splitWorkbench > summary').getBoundingClientRect();
@@ -1192,14 +1347,18 @@ test('320px: split bottom dock link opens the section and keeps all six labels v
   assert.equal(await value(page,'split1'),'150');
   assert.equal(await value(page,'entry'),'150');
   assert.equal(await value(page,'stop'),'149.5');
-  for(const width of [320,412]){
+  for(const width of [320,375,390,412,430]){
     await page.setViewportSize({width,height:800});
+    assert.ok(['MT4', 'MT4連携'].includes(await labels.last().innerText()));
     assert.equal(await dock.evaluate(e=>{
       const controls=[...e.children];
       const boxes=controls.map(item=>item.getBoundingClientRect());
-      return document.documentElement.scrollWidth===innerWidth&&boxes.every((b,i)=>b.width>=44&&b.height>=44&&
+      return controls.length===7&&document.documentElement.scrollWidth===innerWidth&&boxes.every((b,i)=>b.width>=44&&b.height>=44&&
         b.top===boxes[0].top&&(!i||b.left>=boxes[i-1].right-.1)&&
         controls[i].querySelector('span').getBoundingClientRect().width<=b.width);
     }),true);
   }
+  await mt4.tap();
+  await page.waitForFunction(() => document.querySelector('#mt4Settings').open);
+  assert.equal(new URL(page.url()).hash, '#mt4Settings');
 }));
