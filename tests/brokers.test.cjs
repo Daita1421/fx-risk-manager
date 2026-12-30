@@ -866,7 +866,7 @@ test('320px: terminal logo and mixed-case name fit every theme', async () => wit
   }
 }));
 
-test('320px: manual is last in the menu and opens the bundled HTML guide separately', async () => withApp(async page => {
+test('320px: open the last menu item in place and return from any manual chapter with one swipe', async () => withApp(async page => {
   await field(page,'fxMenuToggle').tap();
   const link=field(page,'fxManualLink');
   assert.equal(await link.evaluate(el => el.parentElement.lastElementChild === el), true);
@@ -875,13 +875,50 @@ test('320px: manual is last in the menu and opens the bundled HTML guide separat
   assert.equal(await link.getAttribute('target'),'_blank');
   assert.equal(await link.getAttribute('rel'),'noopener noreferrer');
   assert.ok((await link.boundingBox()).height >= 44);
-  const before=page.url();
-  const [popup]=await Promise.all([page.waitForEvent('popup'),link.tap()]);
+  const before=await page.evaluate(()=>[location.href,history.length,scrollY]);
+  let popups=0;
+  page.on('popup',()=>popups++);
+  await link.tap();
+  const guide=page.locator('#fxManualDialog');
+  await guide.waitFor({state:'visible'});
+  assert.equal(await guide.locator('h1').textContent(),'操作マニュアル');
+  assert.equal(await guide.locator('.sheet').count(),19);
+  await guide.locator('.toc a[href="#connection"]').tap();
+  assert.ok(Math.abs((await guide.locator('#connection').boundingBox()).y-6)<2);
+  await guide.locator('#connection footer a[href="#capital"]').tap();
+  assert.ok(Math.abs((await guide.locator('#capital').boundingBox()).y-6)<2);
+  const c=await page.context().newCDPSession(page);
+  const touch=(type,x,y)=>c.send('Input.dispatchTouchEvent',{
+    type:'touch'+type,touchPoints:type==='End'?[]:[{id:1,x,y}]
+  });
+  await touch('Start',66,370);
+  await touch('Move',119,373);
+  await touch('Move',245,377);
+  await touch('End');
+  await c.detach();
+  await guide.waitFor({state:'hidden'});
+  assert.equal(popups,0);
+  assert.equal(await field(page,'fxMenuToggle').getAttribute('aria-expanded'),'false');
+  assert.deepEqual(await page.evaluate(()=>[location.href,history.length,scrollY]),before);
+  // The direct guide remains reachable in a separate tab by an explicit modified click.
+  await field(page,'fxMenuToggle').tap();
+  const direct=await link.evaluate(el=>{
+    let fallback=false;
+    el.addEventListener('click',event=>{
+      fallback=!event.defaultPrevented;
+      event.preventDefault();
+    },{once:true});
+    el.dispatchEvent(new MouseEvent('click',{bubbles:true,cancelable:true,ctrlKey:true}));
+    return fallback ? el.href : '';
+  });
+  assert.equal(direct,manualUrl);
+  assert.equal(await guide.isVisible(),false);
+  const popup=await page.context().newPage();
+  await popup.goto(direct);
   await popup.waitForLoadState();
-  assert.equal(popup.url(), manualUrl);
-  assert.equal(await popup.locator('h1').textContent(), '操作マニュアル');
-  assert.ok(await popup.locator('#connection').count(), 'MT4 connection instructions missing');
-  assert.equal(page.url(),before);
+  assert.equal(popup.url(),manualUrl);
+  assert.equal(await popup.locator('h1').textContent(),'操作マニュアル');
+  assert.ok(await popup.locator('#connection').count());
   await popup.close();
 }));
 
